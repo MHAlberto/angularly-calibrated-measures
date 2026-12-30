@@ -1,4 +1,8 @@
-# Proof review · ACMGI-001
+# Advanced proof review · ACMGI-001
+
+[Manuscript](../paper.pdf) · [Source](../latex/paper.tex) · [Build evidence](axioms.txt)
+
+The principal geometric result is the weighted bound. Two downstream questions require different arguments. Equality **in a configuration** is controlled by transition chords. Equality **of infima** also requires a compactness argument because distinct sources can collide in a limit.
 
 ## Checked by Lean
 
@@ -23,3 +27,67 @@ The formal density is scaled by π. The declaration clasificacion assigns config
 * The weighted deficit gives the radial estimate by summation. The Euclidean factor two follows from 1−R/√2 ≥ (1−|x|)/4 on a normalized edge. The duality proof uses outer angular approximations and the absence of atoms at apices.
 
 These checks are analytical. The new arguments in Sections 3, 5 and 6 have no complete Lean formalization here. Historical attribution, AI disclosures and bibliographic priority have not been independently verified.
+
+## Equality and transition chords
+
+Suppose the total aperture is exactly $\pi/2$ and every aperture is positive. Each source must be a vertex. A ray from a vertex cuts the open disk for every direction strictly inside its inward quadrant. The two tangent endpoints have angular measure zero. Consequently no positive length of a sector's angular interval can lie outside that quadrant.
+
+The disk has a strictly positive density. Equality in subadditivity therefore excludes an open overlap in the disk. Merge the closed intervals belonging to the same vertex. A genuine interior endpoint of this union defines a chord across which the supplying vertex changes. Points on the uncovered side approach every point of that chord. The finite union of sectors at the other vertices is closed and must contain the chord.
+
+An interior point of another sector on the chord would force open overlap on the first side. In making this inference, one can discard the finitely many boundary rays of the first group, which have empty interior. Hence the chord lies in a finite union of boundary rays. A line different from the chord's supporting line intersects it at most once. At least one ray must be collinear with it. Only a diagonal can join two vertices through the open disk.
+
+Two adjacent vertices would then supply half-disks meeting in an open quarter-disk. Opposite vertices must supply complementary halves. This proves the two geometric types. For even $n$ the two diagonals and two assignments of halves give four splits, in addition to four fans. For odd $n$ the halves would require a nonintegral number of lights.
+
+## Theorem 5.7 — Balanced partitions
+
+**Necessary condition.** Label the blocks before passing to the limit. Their locations belong to a finite product of compact boundaries and the light axes belong to a finite product of circles. For a chosen subsequence the function
+
+$$
+g(z)=\max_i\left((z-p_i)\cdot u_i-\|z-p_i\|\cos(a/2)\right)
+$$
+
+is continuous in all parameters for every fixed $z$. The conditions $g(z)\ge0$ for all $z\in Q$ form an intersection of closed sets. Thus coverage survives the limit even at an apex. Distinctness of the source positions can fail.
+
+If the limit is a diagonal split, each half takes exactly $n/2$ lights. A labelled block cannot divide between the endpoints. If the limit is a fan at the origin, every limiting direction is separated from the backward coordinate directions by at least a quarter turn. Eventually every off-origin source lies on an incident side and its beam misses the origin. For each fixed cover those finitely many closed sectors miss some neighborhood of the origin. The radius can depend on the cover. With at least two blocks, at most $n-1$ lights remain at the origin. Their angles must sum to at least $\pi/2$, contradicting convergence of the common aperture to $\pi/(2n)$.
+
+**Sufficiency.** Put equal groups at opposite vertices and widen every sector by $\delta$ on each side. Let $r=\sqrt2\sin(\delta)/2$ and displace sources by less than $\varepsilon<r\sin\delta$. Outside the two radius-$r$ neighborhoods the angle change is bounded by $\arcsin(\varepsilon/r)<\delta$. For a point inside the neighborhood of the opposite corner, the vector from a displaced source differs from the old diagonal vector by at most $r+\varepsilon<\sqrt2\sin\delta$. Its new direction is within $\delta$ of the diagonal. This verifies both local shields with the same choice of $\varepsilon$. The two-light case uses the exact diagonal split.
+
+| Partition | Half-sum test | Consequence |
+| --- | --- | --- |
+| $(3,3)$ | $3=3$ | Minimum $15^\circ$ |
+| $(3,2,1)$ | $3=2+1$ | Infimum $15^\circ$ without attainment |
+| $(4,1,1)$ | Neither 4 nor any subset of the ones can give 3 | Strict gap |
+| $(1,1,1)$ | Odd total | $30^\circ<\alpha\le45^\circ$ |
+
+The strict gap for the last row leaves the exact value for three distinct boundary points unresolved. A separate counting argument rules out apertures below $45^\circ$ for three **vertex** locations. It does not generalize to edge sources.
+
+## Independent check of the non-radial example
+
+The [exact script](../experiments/kernel.py) uses the nine monomials $U^i W^j$ with $i+2j\le4$, where $U=x^2+y^2$ and $W=x^2y^2$. After the common factor $B^{5/2}$ is removed, each even chord monomial contributes
+
+$$
+B^k\int_{-1}^1 v^{2k}(1-v^2)^2\,dv
+=\frac{16B^k}{(2k+1)(2k+3)(2k+5)}.
+$$
+
+A coordinate of the midpoint is quadratic in the direction. Replacing a midpoint factor by a chord variable lowers the angular degree by one. Integrating an even power restores at most that many degrees through powers of $B$. The moment therefore has angular degree at most $2\cdot8+1=17$. Substituting the rational parametrization and clearing denominators gives degree at most 34. The script checks 35 distinct rational points with positive chord length. This is an exact polynomial identity test.
+
+The matrix has rank eight and nullity one. In ascending weighted degree the primitive coefficient vector is
+
+~~~text
+42  -2067  24522  -30720  -58432  0  32032  0  0
+~~~
+
+The perturbation itself changes sign. Positivity is required of the **perturbed density**. The minimum radial density is $1/(2\pi)$, and the slack on rays meeting the support is at least one fourth of the distance to the nearest vertex. Normalize both the supremum and directional Lipschitz bounds before scaling. The finite calculation supplies one example. The infinite-dimensional conclusion uses the separate dimension argument of Theorem 6.4.
+
+## Reproducibility and limits
+
+From the article directory, run the following commands.
+
+~~~sh
+python experiments/incidence.py
+python experiments/kernel.py
+(cd lean && lake build)
+~~~
+
+The incidence computation uses floating-point geometry before exact binary elimination. The chord script uses rational arithmetic throughout. Neither script constitutes a Lean proof. The project records a manual and AI-assisted review, without claiming external peer review.

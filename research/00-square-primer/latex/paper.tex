@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,tikz,hyperref}
+\usetikzlibrary{calc}
+\definecolor{jade}{HTML}{00756E}
+\definecolor{ocean}{HTML}{195A9D}
+\definecolor{clay}{HTML}{B54416}
+\hypersetup{colorlinks=true,linkcolor=ocean,urlcolor=jade,pdftitle={How Much Light Does a Square Need?},pdfauthor={M. H. Alberto}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small ACMGI-000 \quad / \quad Geometric illumination}
+\fancyhead[R]{\small M. H. Alberto}
+\fancyfoot[L]{\small Angularly Calibrated Measures and Geometric Illumination}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\frameQ}{\draw[black,line width=.9pt] (0,0) rectangle (1,1);}
+\newcommand{\lamp}[2]{\node[circle,draw=white,line width=.6pt,fill=#2,inner sep=0pt,minimum size=6pt] at #1 {};}
+\newcommand{\captext}[1]{\par\smallskip{\small #1\par}}
+\newcommand{\fan}[1]{
+\foreach \i in {1,...,#1}{
+\pgfmathsetmacro{\a}{90*(\i-1)/#1}
+\pgfmathsetmacro{\b}{90*\i/#1}
+\ifodd\i\def\tone{jade!27}\else\def\tone{ocean!11}\fi
+\begin{scope}\clip (0,0) rectangle (1,1);
+\fill[\tone] (0,0)--(\a:1.5) arc (\a:\b:1.5)--cycle;
+\draw[jade,thick] (0,0)--(\b:1.5);
+\end{scope}}
+\frameQ\lamp{(0,0)}{jade}}
+\newcommand{\halves}{
+\fill[jade!21] (0,0)--(1,0)--(1,1)--cycle;
+\fill[clay!17] (0,0)--(0,1)--(1,1)--cycle;
+\draw[thick] (0,0)--(1,1);
+\frameQ\lamp{(0,0)}{jade}\lamp{(1,1)}{clay}}
+\begin{document}
+\begin{center}
+{\small\scshape An illustrated introduction to the square problem}\par
+{\LARGE\bfseries How Much Light Does a Square Need?}\par
+M. H. Alberto
+\end{center}
+Imagine a square room with a light fixed at one corner. Its beam can turn, but it cannot bend. A quarter turn reaches the entire floor. Now give yourself six lights. How narrow can you make each beam if you may place the lights anywhere along the walls?
+
+\begin{center}
+\begin{tikzpicture}[scale=7.3]
+\fan{6}
+\foreach \i in {1,...,6}{\node at ({15*\i-7.5}:.78) {\small $\i$};}
+\draw[clay,very thick] (.43,0) arc (0:15:.43);
+\node[clay] at (7.5:.57) {\small $15^\circ$};
+\node[below left] at (0,0) {$A$};
+\end{tikzpicture}
+\captext{\textbf{Figure 1.} Six equal beams from $A$. The sectors have equal angles and unequal areas.}
+\end{center}
+
+\textbf{The rules.} The floor is $Q=[0,1]^2$. Each source lies on the boundary. Several lights can share a source. A beam illuminates every point of $Q$ between its two bounding rays, including the rays and the source. There is no range limit. Even a tiny uncovered region makes a placement fail.
+
+\textbf{A first solution.} Divide the right angle at $A$ by six. Every point of the square has a direction from $A$ in that quarter turn, so six beams of $15^\circ$ suffice. This tells us what we can achieve. It leaves a question about all other arrangements.
+
+\textbf{Could six beams of $14^\circ$ work?} They have $84^\circ$ in total. To rule them out we need something that every beam spends in proportion to its angle. Section~\ref{disk} builds such a quantity.
+
+\newpage
+\section{Two ways to reach the same optimum}\label{fans}
+Write $\alpha_n$ for the infimum of the common apertures of $n$ lights that cover $Q$. A corner fan gives $\alpha_n\le 90^\circ/n$. The examples below show why the positions of optimal lights are worth studying separately from the number $\alpha_n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.8]
+\foreach \n/\x/\lab in {1/0/90,2/1.45/45,3/2.90/30}{
+\begin{scope}[shift={(\x,0)}]\fan{\n}
+\node[below] at (.5,-.04) {$n=\n\quad \lab^\circ$};\end{scope}}
+\end{tikzpicture}
+\captext{\textbf{Figure 2.} One, two and three lights. Each additional ray divides the available right angle.}
+\end{center}
+
+With four lights the obvious solution uses four angles of $22.5^\circ$. Another solution uses two corners. Draw the diagonal $AC$. From $A$ the lower triangle occupies exactly $45^\circ$. From $C$ the upper triangle also occupies $45^\circ$. Bisect each of these angles.
+
+\begin{center}
+\begin{tikzpicture}[scale=5.05]
+\fan{4}\node[below] at (.5,-.08) {One source, $(4)$};
+\begin{scope}[shift={(1.6,0)}]
+\halves
+\draw[jade,thick] (0,0)--(1,.414214);
+\draw[clay,thick] (1,1)--(0,.585786);
+\node[below left] at (0,0) {$A$};\node[above right] at (1,1) {$C$};
+\node[below] at (.5,-.08) {Two sources, $(2,2)$};
+\end{scope}
+\end{tikzpicture}
+\captext{\textbf{Figure 3.} The source counts differ. The common aperture stays at $22.5^\circ$.}
+\end{center}
+
+The list of source counts is a \emph{partition} of $n$. Four lights have five possible partitions. Only $(4)$ and $(2,2)$ attain the common optimum. Section~\ref{limits} explains what happens when distinct sources are allowed to approach one another.
+
+\newpage
+\section{Why put a measure on a disk?}\label{disk}
+
+Ordinary area rewards some directions more than others. From a corner, a small angle $d\theta$ sweeps out approximately $L^2d\theta/2$ of floor, where $L$ is the length of the ray inside the square. Close to a diagonal, $L$ approaches $\sqrt2$. Close to an edge, $L$ approaches $1$. The same aperture can capture twice as much area.
+
+\begin{center}
+\begin{tikzpicture}[scale=5.65]
+\fill[ocean!18] (0,0)--(1,0)--(1,{tan(10)})--cycle;
+\fill[clay!24] (0,0)--(1,{tan(40)})--(1,1)--({tan(40)},1)--cycle;
+\frameQ\lamp{(0,0)}{ocean}
+\node at (.76,.066) {\small $10^\circ$};
+\node at (.79,.79) {\small $10^\circ$};
+\begin{scope}[shift={(1.54,0)}]
+\foreach \r/\c in {0.5/68,.492/45,.47/31,.423/20,.34/13,.23/8}{
+\fill[jade!\c] (.5,.5) circle (\r);}
+\draw[jade] (.5,.5) circle (.5);
+\draw[clay,thick] (0,0)--(1,.36) (0,0)--(1,1);
+\frameQ\lamp{(0,0)}{clay}
+\node[above left] at (.5,.5) {$O$};
+\end{scope}
+\end{tikzpicture}
+\captext{\textbf{Figure 4.} Equal angles capture different areas. The rings on the right illustrate increasing density near the incircle.}
+\end{center}
+
+Translate and enlarge the room to $[-1,1]^2$. Its incircle now has radius one. Give a point $z$ of the open unit disk $D$ the density
+\[
+ \rho(z)=\frac{1}{\pi(2-\|z\|^2)\sqrt{1-\|z\|^2}}.
+\]
+Give all other points zero density. A set's mass is the integral of $\rho$ over it. The very high density near the circle compensates for short chords. The total mass is finite. Writing $y=\sqrt{1-r^2}$ gives
+\[
+ \mu(D)=2\int_0^1\frac{r\,dr}{(2-r^2)\sqrt{1-r^2}}
+       =2\int_0^1\frac{dy}{1+y^2}=\frac{\pi}{2}.
+\]
+The key is to show that a beam of aperture $a$ radians can collect at most $a$ units of this mass. The proof on the next page explains the word \emph{calibrated} in the project title.
+
+\textbf{Try a different weight.} A uniform disk of radius one has mass $\pi$. If we halve its density to give it mass $\pi/2$, its mass per radian along a diagonal from a vertex is still $\int_{\sqrt2-1}^{\sqrt2+1}t\,dt/2=\sqrt2$. This exceeds one. Matching total mass alone does not control what a single beam can collect.
+
+\newpage
+\section{A bound that follows each light}
+Take any source $P$ on the normalized square. Put $R=\|P\|$, so $1\le R\le\sqrt2$. A ray meeting the open disk cuts a chord of half-length $b$. Its midpoint $H$ is at distance $d$ from the center $O$ and at distance $s$ from $P$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.8]
+\fill[jade!9] (0,0) circle (1);\draw[jade,thick] (0,0) circle (1);
+\coordinate (P) at (-1,-1);
+\coordinate (H) at ({4/26},{-20/26});
+\draw[black!48] (-1,-1) rectangle (1,1);
+\draw[ocean,thick] (P)--node[above left] {$R$}(0,0)--node[right] {$d$}(H);
+\draw[clay,thick] (P)--node[below] {$s$}(H)--node[below] {$b$}($(H)+(11.31:{sqrt(10/26)})$);
+\draw[clay,dashed] ($(H)+(11.31:{sqrt(10/26)})$)--(1,-.6);
+\draw[rotate around={11.31:(H)}] (H) ++(0,.08)--++(.08,0)--++(0,-.08);
+\lamp{(P)}{clay}\fill (H) circle (.9pt) (0,0) circle (.9pt);
+\node[below left] at (P) {$P$};\node[above] at (0,0) {$O$};
+\node[below] at (H) {$H$};
+\end{tikzpicture}
+\hspace{6mm}
+\begin{minipage}[b]{.43\linewidth}
+\textbf{Figure 5.} A vertex ray. The same two right triangles work for any boundary source.
+\[
+ b^2=1-d^2,\qquad s^2=R^2-d^2.
+\]
+Since $s\ge b$, the whole chord is forward of the source.\par\vspace{9mm}
+\end{minipage}
+\end{center}
+Write $x$ for signed distance from $H$ along the ray. The chord integral follows by putting $x=b\sin t$ and then $v=\tan t$ on the positive half,
+\[
+ \int_{-b}^b \rho(H+xu)\,dx
+ =\frac{2}{\pi}\int_0^\infty\frac{dv}{1+b^2+v^2}
+ =\frac{1}{\sqrt{1+b^2}},
+\]
+where $u$ is the unit direction. In polar coordinates about $P$, area contributes a factor $s+x$. The odd term integrates to zero. Thus mass per radian is
+\[
+ J=\frac{s}{\sqrt{1+b^2}}=\sqrt{\frac{R^2-d^2}{2-d^2}}
+ \le\frac R{\sqrt2}\le1.
+\]
+Squaring the first inequality reduces it to $d^2(2-R^2)\ge0$. Rays missing the open disk contribute zero. Summing over a cover now gives
+\[
+ \frac{\pi}{2}\le\sum_i\frac{R_i}{\sqrt2}a_i\le\sum_i a_i.
+\]
+For equal lights, $na\ge\pi/2$. The fan in Section~\ref{fans} attains this, so $\boxed{\alpha_n=\pi/(2n)}$. Six beams of $14^\circ$ fall short by $6^\circ$.
+
+\textbf{An edge midpoint.} Here $R=1$. A beam of $30^\circ$ contributes at most $30^\circ/\sqrt2\approx21.2^\circ$ to the weighted sum. If all other sources are vertices, their combined aperture must therefore be at least $68.8^\circ$ to one decimal place.
+\newpage
+\section{A limit can hide a collision}\label{limits}
+For six lights the best common aperture is $15^\circ$. Suppose that exactly three distinct sources must carry three, two and one lights. Can we attain the same angle?
+
+\begin{center}
+\begin{tikzpicture}[scale=4.5]
+\halves
+\foreach \m in {.267949,.577350}{
+\draw[jade] (0,0)--(1,\m);
+\draw[clay] (1,1)--(0,{1-\m});}
+\node[below] at (.5,-.06) {Limit at $(3,3)$};
+\begin{scope}[shift={(1.62,0)}]
+\draw[dashed,black!45] (0,0)--(1,1);
+\frameQ
+\draw[jade,thick] (0,0)--(1,.38) (0,0)--(1,.8);
+\draw[clay,thick] (1,1)--(0,.72);
+\draw[ocean,thick] (.82,1)--(0,.18);
+\draw[->,thick,ocean] (.82,1.09)--(.99,1.09);
+\lamp{(0,0)}{jade}\lamp{(1,1)}{clay}\lamp{(.82,1)}{ocean}
+\node[below] at (.5,-.06) {Approach with $(3,2,1)$};
+\end{scope}
+\end{tikzpicture}
+\captext{\textbf{Figure 6.} Left, six exact sectors. Right, a schematic of source motion. The colored lines indicate representative directions.}
+\end{center}
+
+The equality proof in ACMGI-001 allows only one vertex fan or a split between opposite vertices. With three distinct sources neither is possible. Yet $3=2+1$, so the last two blocks can approach the same corner. Widen each beam slightly before moving it. The opposite group covers a neighborhood of the corner being moved, and away from that neighborhood the change in direction is uniformly small.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Source counts & Best common aperture & Attainment at $15^\circ$\\
+\midrule
+$(6)$ or $(3,3)$ & $15^\circ$ & Yes\\
+$(3,2,1)$ & Infimum $15^\circ$ & No\\
+$(4,1,1)$ & Strictly above $15^\circ$ & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row has no subset of counts summing to three. A limiting split is impossible. A limiting fan also fails because sources near a corner aimed inward cannot illuminate that corner from either adjoining edge. See the balanced partitions theorem in \href{https://github.com/MHAlberto/angularly-calibrated-measures/tree/main/research/01-square-illumination}{ACMGI-001}.
+
+\textbf{Why I started.} I wanted to know whether moving the lights could beat a corner. I began experimenting and used AI to explore generalizations and learn how to investigate a problem in depth. I write with AI assistance, maintain the project and review each result by hand. The project records the scope of Lean verification separately.
+\end{document}

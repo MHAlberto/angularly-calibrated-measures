@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">ACMGI</title>
+  <desc id="desc">A square with its inscribed circle and six equal sectors from the lower left corner.</desc>
+  <g fill="none" stroke="#ffffff" stroke-width="3.2">
+    <rect x="16" y="16" width="288" height="288"/>
+    <circle cx="160" cy="160" r="144"/>
+    <path stroke-width="1.6" d="M16 304L304.0000 226.8306 M16 304L304.0000 137.7231 M16 304L304.0000 16.0000 M16 304L182.2769 16.0000 M16 304L93.1694 16.0000"/>
+  </g>
+  <circle fill="#ffffff" cx="16" cy="304" r="6.5"/>
+</svg>
