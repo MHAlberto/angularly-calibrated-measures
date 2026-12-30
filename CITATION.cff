@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the specific article and repository revision used."
+title: "Angularly Calibrated Measures and Geometric Illumination"
+type: software
+authors:
+  - name: "M. H. Alberto"
+repository-code: "https://github.com/MHAlberto/angularly-calibrated-measures"

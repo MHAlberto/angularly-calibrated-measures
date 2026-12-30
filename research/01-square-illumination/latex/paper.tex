@@ -1,0 +1,1093 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{182D40}
+\definecolor{teal}{HTML}{096865}
+\definecolor{rust}{HTML}{AA4826}
+\definecolor{mist}{HTML}{E0F1EF}
+\definecolor{sea}{HTML}{A6D7D0}
+\definecolor{peach}{HTML}{F9E4D2}
+\definecolor{sand}{HTML}{F1BD94}
+\definecolor{slate}{HTML}{425B6E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  citecolor=teal,
+  urlcolor=rust,
+  pdftitle={Angular Illumination of the Square: Sharp Bounds, Calibration and Rigidity},
+  pdfauthor={M.H. Alberto},
+  pdfsubject={Convex geometry, angular coverings, Abel integral equations, and geometric rigidity}
+}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Angular Illumination of the Square}
+\fancyhead[R]{\small M.H. Alberto}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+
+\newtheoremstyle{result}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newtheoremstyle{plaindef}{8pt}{6pt}{\normalfont}{}{\bfseries}{.}{.45em}{}
+\theoremstyle{plaindef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\newcommand{\fig}[1]{Figure~\ref{fig:#1}}
+\newcommand{\thm}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\lem}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\prop}[1]{Proposition~\ref{prop:#1}}
+\newcommand{\cor}[1]{Corollary~\ref{cor:#1}}
+\newcommand{\conj}[1]{Conjecture~\ref{conj:#1}}
+\newcommand{\angcost}{\mathcal{A}}
+\newcommand{\calmeas}{\mathcal{M}}
+\newcommand{\calclass}{\mathcal{C}}
+\newcommand{\verts}{\mathcal{V}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\area}{\operatorname{Area}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\heading}[2]{%
+  \par\addvspace{14pt}\noindent
+  \refstepcounter{section}\label{sec:#1}%
+  \pdfbookmark[1]{#1. #2}{part#1}%
+  {\large\bfseries #1\quad #2}\par\nobreak\vspace{4pt}\noindent\ignorespaces
+}
+\newcommand{\subheading}[1]{%
+  \par\addvspace{8pt}\noindent{\normalsize\bfseries #1.}\enspace\ignorespaces
+}
+\newcommand{\figtext}[2]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+  \refstepcounter{figure}\label{fig:#1}\small\textbf{Figure \thefigure.}\enspace #2
+  \end{minipage}\par
+}
+\newcommand{\src}[2]{\filldraw[draw=white,fill=#2,line width=.7pt] #1 circle (.95pt);}
+
+\tikzset{
+  edge/.style={draw=ink,line width=.85pt,line join=round},
+  beam/.style={teal,line width=.9pt},
+  rbeam/.style={rust,line width=.9pt},
+  arcmark/.style={line width=.7pt,ink}
+}
+
+\raggedbottom
+
+\begin{document}
+
+\thispagestyle{opening}
+\begin{center}
+  {\fontsize{18.5}{23}\selectfont\bfseries Angular Illumination of the Square:\\[2pt]
+  Sharp Bounds, Calibration and Rigidity\par}
+  \vspace{8pt}
+  {\large M.H. Alberto\par}
+  \vspace{3pt}
+  {\small December 30, 2026\par}
+\end{center}
+\vspace{4pt}
+
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+We study the illumination of the unit square $Q=[0,1]^2$ by $n$ closed angular sectors whose apices lie on the boundary $\partial Q$, with arbitrary independent orientations and unrestricted coincidences among sources. Let $\alpha_n(Q)$ be the infimum of the common aperture for which $n$ such floodlights cover $Q$, and let $\angcost(Q)$ be the infimum of the total aperture over all finite covers. We prove that $\alpha_n(Q)=\pi/(2n)$ for every $n\ge 1$ and $\angcost(Q)=\pi/2$. The lower bound follows from a position-weighted angular inequality produced by a radial calibrated measure $\mu$ on the inscribed disk $D$, whose singular density $\rho(z)=\pi^{-1}(2-\norm{z}^2)^{-1}(1-\norm{z}^2)^{-1/2}$ is derived systematically by inverting an Abel integral equation and shown to be unique among radial $L^1(D)$ densities with unit angular moment at a vertex. From the equality conditions of this inequality we obtain a complete classification of optimal covers for arbitrary positive apertures: every optimal cover is either a single-vertex fan or an opposite-vertex diagonal split. In the equal-aperture setting, this determines the set of attainable multiplicity partitions ($\{(n)\}$ for odd $n$, and $\{(2k),(k,k)\}$ for even $n=2k$) and yields an exact count of $4$ optimal covers for odd $n$ and $8$ for even $n$. For non-attainable partitions, both behaviors occur: for $(m,1)$ ($m\ge 2$) we prove the strict gap $\alpha_{(m,1)}(Q)=\pi/(2m)>\pi/(2(m+1))$, whereas for every even $n=2k\ge 4$ we prove that the distinct-source infimum collapses without attainment to $\alpha_{(1,\dots,1)}(Q)=\pi/(2n)$, with $\alpha_{(1,\dots,1)}(Q)\le\pi/(2(n-1))$ for all $n\ge 3$. Finally, we establish Euclidean vertex-concentration stability bounds, prove strong duality $\calmeas(Q)=\angcost(Q)=\pi/2$ for angularly calibrated measures, and construct an infinite-dimensional family of strictly positive, non-radial extremal calibrated densities.
+
+\medskip\noindent
+\textbf{Keywords:} Angular illumination; floodlight covering; unit square; Abel integral equation; calibrated measures; geometric rigidity; quantitative stability.
+
+\medskip\noindent
+\textbf{Mathematics Subject Classification (2020):} Primary 52A10, 52C15; Secondary 28A75, 45E10, 52A40, 68U05.
+\end{quotation}
+
+% ============================================================================
+\heading{1}{Introduction}
+% ============================================================================
+Place $n$ directional floodlights along the perimeter of the unit square $Q=[0,1]^2$. Each floodlight illuminates the intersection of $Q$ with a closed angular wedge emanating from its boundary location; multiple lights may occupy the same point, and their directions may be chosen independently. What is the smallest common aperture $\alpha_n(Q)$ for which $n$ floodlights cover $Q$, and what is the smallest total aperture $\angcost(Q)$ achievable by any finite cover?
+
+An elementary construction places all $n$ sources at a single vertex of $Q$ and subdivides the interior right angle $\pi/2$ into $n$ equal sectors of aperture $\pi/(2n)$. Convexity ensures that these sectors cover $Q$, giving $\alpha_n(Q)\le\pi/(2n)$ and $\angcost(Q)\le\pi/2$. When $n=2k$ is even, a second construction splits $Q$ along a diagonal and assigns $k$ equal sectors of aperture $\pi/(4k)$ to each endpoint of that diagonal, attaining the same bound. The central question is whether any arrangement—allowing unequal apertures, interior edge placements, or intricate overlaps across three or four sides—can beat the total angular budget $\pi/2$.
+
+For $n=1$ and $n=2$, elementary planar geometry settles the question in the negative (\prop{elem12}): one needs only the inward tangent cones and the inscribed-angle property of the circumcircle of $Q$. Once $n\ge 3$, however, such finite-point arguments break down. Three sectors of total aperture strictly below $\pi/2$ can easily cover all four vertices together with substantial portions of $Q$, leaving only subtle interior gaps (\fig{intro-overview}(b)). Proving the sharp lower bound for arbitrary $n$ therefore requires a shift in perspective: instead of tracking the combinatorics of overlapping wedges, one seeks a positive Borel measure $\mu$ on $Q$ of total mass $\pi/2$ that is \emph{angularly calibrated}, meaning that $\mu(S\cap Q)\le a$ for every boundary sector $S$ of aperture $a$ (\fig{intro-overview}(c)).
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.25,font=\small]
+    \pgfmathsetmacro{\tth}{tan(30)}
+    \fill[mist] (0,0)--(1,0)--(1,\tth)--cycle;
+    \fill[sea] (0,0)--(1,\tth)--(1,1)--(\tth,1)--cycle;
+    \fill[mist] (0,0)--(\tth,1)--(0,1)--cycle;
+    \draw[beam] (1,\tth)--(0,0)--(\tth,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.26,0) arc (0:90:.26);
+    \node[font=\footnotesize] at (15:.55) {$\frac{\pi}{6}$};
+    \src{(0,0)}{teal}
+  \end{tikzpicture}\\[4pt]
+  {\small (a) Optimal fan ($n=3$)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.25,font=\small]
+    \pgfmathsetmacro{\ta}{tan(35)}
+    \pgfmathsetmacro{\tb}{tan(55)}
+    \pgfmathsetmacro{\tc}{tan(80)}
+    \fill[mist,opacity=.85] (0,0)--(1,\ta)--(1,1)--({1/\tb},1)--cycle;
+    \fill[sea,opacity=.75] (1,0)--(0,\ta)--(0,1)--({1-1/\tb},1)--cycle;
+    \fill[peach,opacity=.8] (0.5,0)--({0.5+1/\tc},1)--({0.5-1/\tc},1)--cycle;
+    \draw[beam] (0,0)--(1,\ta) (0,0)--({1/\tb},1);
+    \draw[beam] (1,0)--(0,\ta) (1,0)--({1-1/\tb},1);
+    \draw[rbeam] (0.5,0)--({0.5+1/\tc},1) (0.5,0)--({0.5-1/\tc},1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \src{(0,0)}{teal}\src{(1,0)}{teal}\src{(0.5,0)}{rust}
+  \end{tikzpicture}\\[4pt]
+  {\small (b) Vertices covered ($\sum a_i=\frac{\pi}{3}$)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=1.125,font=\small]
+    \draw[edge] (-1,-1) rectangle (1,1);
+    \fill[rust!55] (0,0) circle (1.0);
+    \fill[sand!65] (0,0) circle (0.84);
+    \fill[peach!75] (0,0) circle (0.64);
+    \fill[mist!95] (0,0) circle (0.40);
+    \draw[teal,line width=.75pt] (0,0) circle (1.0);
+    \draw[teal,line width=1.15pt] (-1,-1)--(1,0.35);
+    \draw[rust,line width=1.15pt] (0,-1)--(0.78,1);
+    \src{(-1,-1)}{teal}\src{(0,-1)}{rust}
+    \node[teal,font=\scriptsize,below left=-1pt] at (-1,-1) {$V_0$};
+    \node[rust,font=\scriptsize,below=1pt] at (0,-1) {$p$};
+  \end{tikzpicture}\\[4pt]
+  {\small (c) Radial calibration on $D$}
+\end{minipage}
+\figtext{intro-overview}{Overview of the angular illumination problem on the square. (a) Three equal $\pi/6$ sectors at a single vertex cover $Q$ with total aperture $\pi/2$. (b) Three $20^\circ$ sectors ($\sum a_i=\pi/3<\pi/2$) cover all four vertices yet leave unilluminated interior regions, illustrating why finite-point arguments fail for $n\ge 3$. (c) Passing to the inscribed disk $D\subset[-1,1]^2$ equipped with the singular radial density $\rho$ calibrates every vertex ray to unit angular mass while penalizing edge sources $p$.}
+\end{minipage}
+\vspace{6pt}
+
+This calibration viewpoint turns an elementary covering problem into a problem in integral geometry and analysis. Ordinary Lebesgue area fails to calibrate the square tightly because rays from a vertex have lengths varying between $1$ and $\sqrt{2}$. Passing to the inscribed disk $D$ of the centered square $[-1,1]^2$ and demanding that every ray from a vertex carry unit angular mass leads directly to an Abel integral equation. Inverting this equation produces an explicit, unique radial density $\rho(z)$ on $D$ whose boundary singularity $(1-\norm{z}^2)^{-1/2}$ compensates for shrinking chord lengths near tangency. Remarkably, the same density automatically yields a \emph{position-weighted} angular inequality (\thm{main}) that penalizes every source away from the vertices by the factor $\norm{P_i-O}/\norm{V-O}$.
+
+The weighted inequality opens the door to a complete structural theory for the square. Tracing its equality cases forces every optimal cover with positive apertures to partition the inscribed disk up to measure zero using only vertex sectors; a geometric boundary-chord argument then proves that no optimal cover can mix adjacent vertices or use more than two vertices (\thm{classification}). Thus every optimal cover is either a single-vertex fan or an opposite-vertex diagonal split. In the equal-aperture problem, this resolves the classification of attainable multiplicity partitions (\cor{lambda-class}) and proves that optimal covers are finite in number—exactly $4$ for odd $n$ and $8$ for even $n$ (\cor{finite-enum}). For non-attainable partitions, a subtle dichotomy emerges between strict gaps and non-attained collapse: for $(m,1)$ ($m\ge 2$) we prove the exact strict gap $\alpha_{(m,1)}(Q)=\pi/(2m)$ (\thm{m1-gap}), whereas for every even $n=2k\ge 4$ clustering distinct sources near opposite vertices drives the infimum down to $\alpha_{(1,\dots,1)}(Q)=\pi/(2n)$ without attaining it, while yielding $\alpha_{(1,\dots,1)}(Q)\le\pi/(2(n-1))$ for all $n\ge 3$ (\prop{collapse}). Finally, the weighted inequality delivers quantitative Euclidean stability around the vertices (\prop{euclid-stab}), strong duality $\calmeas(Q)=\angcost(Q)=\pi/2$ (\thm{duality}), and—via a polynomial dimension-counting argument—an infinite-dimensional family of strictly positive, non-radial extremal calibrated densities (\thm{nonradial}).
+
+\subheading{Relation to prior literature}
+Floodlight illumination has a rich history in computational geometry; see Urrutia's survey \cite{Urrutia2000}. Four contributions are particularly relevant, and each differs from the problem studied here in essential ways.
+
+Bose, Guibas, Lubiw, Overmars, Souvaine, and Urrutia \cite{Bose1997} proved that $n$ floodlights at prescribed points in the plane with given apertures $a_i\le\pi$ can illuminate the entire plane $\mathbb{R}^2$ if and only if $\sum_{i=1}^n a_i\ge 2\pi$. In our model the target $Q$ is bounded and the source positions on $\partial Q$ are optimization variables; boundedness reduces the threshold from $2\pi$ to $\pi/2$ and creates the distance-to-center efficiency weight.
+
+Closest to our setting is the two-floodlight problem of Estivill-Castro and Urrutia \cite{EU1995}, who minimized $a_1+a_2$ over two boundary floodlights covering a convex $m$-gon (obtaining an $O(m^2)$ algorithm and a two-gap construction for cyclic polygons; see also \cite{EOUX1995} for vertex lights in simple polygons). For the square, their optimum is $\pi/2$. Our weighted inequality shows that allowing arbitrarily many floodlights cannot improve upon this two-light total, and settles the square case of the Estivill-Castro--Urrutia problem \cite{Urrutia2000} asking whether the apices of an optimal $k$-floodlight cover of a convex polygon must lie at vertices.
+
+O'Rourke, Shermer, and Streinu \cite{OSS1995} showed that while any three vertex floodlights summing to $\pi$ illuminate every convex polygon (a theorem of Urrutia), the analogous statement fails for large $k$ even for equal apertures $\pi/k$ at distinct vertices. Their problem asks for universal sufficiency across all convex polygons with prescribed angles, whereas we minimize aperture for a fixed square while permitting coincidences.
+
+More recently, Alegr\'ia, Mantas, Papadopoulou, Savi\'c, Seara, and Suderland \cite{Alegria2026} studied uniform floodlight illumination through Voronoi diagrams of rotating rays, where each floodlight is anchored at a vertex and aligned with a prescribed edge ray (recovering the Brocard angle). Freeing both positions and orientations yields strictly smaller optimal apertures on the square (for instance, $\pi/8$ rather than $\pi/4$ when $n=4$) and a different extremal geometry.
+
+The present article reconstructs, verifies, and substantially extends the square portion of an earlier manuscript by the author, intentionally confining the investigation to the square so as to develop its full analytic and geometric structure before pursuing polygonal or higher-dimensional generalizations in subsequent work.
+
+% ============================================================================
+\heading{2}{Geometric Foundations and Elementary Bounds}
+% ============================================================================
+Let $Q=[0,1]^2$ denote the closed unit square, with center $O=(\frac{1}{2},\frac{1}{2})$, boundary $\partial Q$, and vertex set $\verts=\{V_0,V_1,V_2,V_3\}$ ordered counterclockwise as $V_0=(0,0)$, $V_1=(1,0)$, $V_2=(1,1)$, and $V_3=(0,1)$.
+
+\begin{definition}[Angular sectors and admissible covers]
+A \emph{closed angular sector} (or \emph{floodlight}) of \emph{apex} $P\in\mathbb{R}^2$, \emph{orientation} $\phi\in\mathbb{R}/2\pi\mathbb{Z}$, and \emph{aperture} $a\in[0,2\pi]$ is the set
+\[
+  S(P,\phi,a) := \{P\}\cup\bigl\{P + t(\cos\theta,\sin\theta) : t\ge 0,\ \theta\in[\phi,\phi+a]\bigr\}.
+\]
+An \emph{admissible cover} of $Q$ of size $n$ is a finite family $\mathcal{S}=\{S_1,\dots,S_n\}$ of closed angular sectors $S_i=S(P_i,\phi_i,a_i)$ with $P_i\in\partial Q$ such that $Q\subseteq\bigcup_{i=1}^n S_i$. Sources may coincide and orientations are independent.
+\end{definition}
+
+\begin{definition}[Optimal apertures and multiplicity partitions]
+For each integer $n\ge 1$, define the \emph{least common aperture} and the \emph{minimum total angular cost} by
+\begin{align*}
+  \alpha_n(Q) &:= \inf\bigl\{a\ge 0 : Q \text{ admits a cover } \{S_1,\dots,S_n\} \text{ with } a_1=\dots=a_n=a\bigr\},\\
+  \angcost(Q) &:= \inf\Bigl\{\sum_{i=1}^n a_i : n\ge 1,\ \{S_1,\dots,S_n\} \text{ is an admissible cover of } Q\Bigr\}.
+\end{align*}
+An admissible cover is \emph{optimal} if $\sum_{i=1}^n a_i=\angcost(Q)$. Given an integer partition $\lambda=(m_1,\dots,m_r)\vdash n$ with $m_1\ge\dots\ge m_r\ge 1$ and $\sum_{j=1}^r m_j=n$, a cover has \emph{multiplicity type} $\lambda$ if there exist $r$ pairwise distinct points $P_1,\dots,P_r\in\partial Q$ such that exactly $m_j$ sectors have apex $P_j$. We put
+\[
+  \alpha_\lambda(Q) := \inf\bigl\{a\ge 0 : Q \text{ admits a cover of type } \lambda \text{ with common aperture } a\bigr\}.
+\]
+\end{definition}
+
+Every Euclidean similarity $T(z)=\kappa U z + w$ ($\kappa>0$, $U\in O(2)$, $w\in\mathbb{R}^2$) preserves angles and maps closed sectors to closed sectors of identical aperture; hence $\alpha_n$, $\angcost$, and $\alpha_\lambda$ are similarity-invariant. Moreover, the dihedral symmetry group $D_4$ of $Q$ acts on admissible covers while preserving apertures, total cost, and multiplicity types.
+
+\begin{proposition}[Single-vertex fan upper bound]\label{prop:upper}
+For every integer $n\ge 1$, $\angcost(Q)\le n\alpha_n(Q)\le \pi/2$, and in particular $\alpha_n(Q)\le \pi/(2n)$.
+\end{proposition}
+\begin{proof}
+Place all $n$ sources at $V_0=(0,0)$ and set $S_k := S\bigl(V_0,(k-1)\frac{\pi}{2n},\frac{\pi}{2n}\bigr)$ for $k=1,\dots,n$. Every point $(x,y)\in Q\setminus\{V_0\}$ has polar angle $\operatorname{atan2}(y,x)\in[0,\pi/2]$, which lies in at least one interval $[(k-1)\frac{\pi}{2n},k\frac{\pi}{2n}]$, while $V_0$ belongs to every $S_k$. Hence $Q\subseteq\bigcup_{k=1}^n S_k$.
+\end{proof}
+
+In the single-vertex fan at $V_0$, the $n-1$ interior dividing rays at angles $\theta_k=k\pi/(2n)$ ($k=1,\dots,n-1$) meet the far boundary at $(1,\tan\theta_k)$ for $\theta_k\le\pi/4$ and at $(\cot\theta_k,1)$ for $\theta_k\ge\pi/4$. For $n=1,2,3,4,5,6,8,10$, this produces covers of common apertures $\frac{\pi}{2}, \frac{\pi}{4}, \frac{\pi}{6}, \frac{\pi}{8}, \frac{\pi}{10}, \frac{\pi}{12}, \frac{\pi}{16}, \frac{\pi}{20}$ (\fig{small-n}). For even $n=2k$, an equally efficient cover splits $Q$ along a diagonal and divides each $\pi/4$ half-square into $k$ equal sectors from its opposite vertex (\fig{four-and-bad}(b)). By contrast, shrinking opposite sectors below $\pi/4$ leaves an unilluminated diagonal strip (\fig{four-and-bad}(c)), and placing sectors at adjacent vertices forces redundant overlap (\fig{four-and-bad}(d)).
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.25,font=\small]
+  \begin{scope}[shift={(0,0)}]
+    \fill[mist] (0,0) rectangle (1,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.28,0) arc (0:90:.28);
+    \node at (45:.48) {$\frac{\pi}{2}$};
+    \src{(0,0)}{teal}
+    \node[below=4pt] at (.5,0) {(a) $n=1$};
+  \end{scope}
+  \begin{scope}[shift={(1.45,0)}]
+    \fill[mist] (0,0)--(1,0)--(1,1)--cycle;
+    \fill[sea] (0,0)--(1,1)--(0,1)--cycle;
+    \draw[beam] (0,0)--(1,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.26,0) arc (0:90:.26);
+    \node at (22.5:.52) {$\frac{\pi}{4}$};
+    \src{(0,0)}{teal}
+    \node[below=4pt] at (.5,0) {(b) $n=2$};
+  \end{scope}
+  \begin{scope}[shift={(2.9,0)}]
+    \pgfmathsetmacro{\tthirty}{tan(30)}
+    \fill[mist] (0,0)--(1,0)--(1,\tthirty)--cycle;
+    \fill[sea] (0,0)--(1,\tthirty)--(1,1)--(\tthirty,1)--cycle;
+    \fill[mist] (0,0)--(\tthirty,1)--(0,1)--cycle;
+    \draw[beam] (1,\tthirty)--(0,0)--(\tthirty,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.26,0) arc (0:90:.26);
+    \node at (15:.55) {$\frac{\pi}{6}$};
+    \src{(0,0)}{teal}
+    \node[below=4pt] at (.5,0) {(c) $n=3$};
+  \end{scope}
+  \begin{scope}[shift={(4.35,0)}]
+    \pgfmathsetmacro{\tfif}{tan(15)}
+    \pgfmathsetmacro{\tth}{tan(30)}
+    \fill[mist] (0,0)--(1,0)--(1,\tfif)--cycle;
+    \fill[sea] (0,0)--(1,\tfif)--(1,\tth)--cycle;
+    \fill[mist] (0,0)--(1,\tth)--(1,1)--cycle;
+    \fill[sea] (0,0)--(1,1)--(\tth,1)--cycle;
+    \fill[mist] (0,0)--(\tth,1)--(\tfif,1)--cycle;
+    \fill[sea] (0,0)--(\tfif,1)--(0,1)--cycle;
+    \draw[beam] (0,0)--(1,\tfif) (0,0)--(1,\tth) (0,0)--(1,1) (0,0)--(\tth,1) (0,0)--(\tfif,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \src{(0,0)}{teal}
+    \node[below=4pt] at (.5,0) {(d) $n=6$};
+  \end{scope}
+\end{tikzpicture}
+\figtext{small-n}{Single-vertex optimal fans for $n=1,2,3,6$, attaining common apertures $\pi/2$, $\pi/4$, $\pi/6$, and $\pi/12$.}
+\end{minipage}
+
+\vspace{8pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.05,font=\footnotesize]
+  \pgfmathsetmacro{\q}{sqrt(2)-1}
+  \begin{scope}[shift={(0,0)}]
+    \fill[mist] (0,0)--(1,0)--(1,\q)--cycle;
+    \fill[sea] (0,0)--(1,\q)--(1,1)--cycle;
+    \fill[mist] (0,0)--(1,1)--(\q,1)--cycle;
+    \fill[sea] (0,0)--(\q,1)--(0,1)--cycle;
+    \draw[beam] (1,\q)--(0,0)--(\q,1) (0,0)--(1,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.27,0) arc (0:90:.27);
+    \node at (11.25:.58) {$\frac{\pi}{8}$};
+    \src{(0,0)}{teal}
+    \node[below=4pt] at (.5,0) {(a) $n=4$, type $(4)$};
+  \end{scope}
+  \begin{scope}[shift={(1.92,0)}]
+    \fill[mist] (0,1)--(0,0)--(\q,0)--cycle;
+    \fill[sea] (0,1)--(\q,0)--(1,0)--cycle;
+    \fill[peach] (1,0)--(1,1)--({1-\q},1)--cycle;
+    \fill[sand] (1,0)--({1-\q},1)--(0,1)--cycle;
+    \draw[beam] (0,1)--(\q,0);
+    \draw[rbeam] (1,0)--({1-\q},1);
+    \draw[edge] (0,0) rectangle (1,1) (0,1)--(1,0);
+    \draw[arcmark] (0,.73) arc (-90:-45:.27) (1,.27) arc (90:135:.27);
+    \src{(0,1)}{teal}\src{(1,0)}{rust}
+    \node[below=4pt] at (.5,0) {(b) $n=4$, type $(2,2)$};
+  \end{scope}
+  \begin{scope}[shift={(3.84,0)}]
+    \pgfmathsetmacro{\ta}{tan(36)}
+    \fill[mist] (0,0)--(1,0)--(1,\ta)--cycle;
+    \fill[peach] (1,1)--(0,1)--(0,{1-\ta})--cycle;
+    \draw[beam] (0,0)--(1,\ta);
+    \draw[rbeam] (1,1)--(0,{1-\ta});
+    \draw[edge] (0,0) rectangle (1,1);
+    \node[slate,font=\footnotesize] at (.5,.5) {dark strip};
+    \src{(0,0)}{teal}\src{(1,1)}{rust}
+    \node[below=4pt] at (.5,0) {(c) Insufficient ($a=\frac{\pi}{5}$)};
+  \end{scope}
+  \begin{scope}[shift={(5.76,0)}]
+    \fill[peach,opacity=.65] (0,0) rectangle (1,1);
+    \fill[sea,opacity=.6] (0,0)--(1,0)--(1,1)--cycle;
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[beam] (0,0)--(1,1) (0,0)--(1,0);
+    \draw[rbeam] (1,0)--(0,0) (1,0)--(1,1);
+    \draw[arcmark] (.24,0) arc (0:45:.24) (1,.24) arc (90:180:.24);
+    \node[ink,font=\footnotesize] at (.63,.26) {overlap};
+    \src{(0,0)}{teal}\src{(1,0)}{rust}
+    \node[below=4pt] at (.5,0) {(d) Adjacent overlap};
+  \end{scope}
+\end{tikzpicture}
+\figtext{four-and-bad}{(a)--(b) Optimal covers for $n=4$ with aperture $\pi/8$ via a single-vertex fan and an opposite-vertex diagonal split. (c) Two opposite sectors of aperture $\pi/5<\pi/4$ leave a dark diagonal strip. (d) Combining a $\pi/4$ sector at $V_0$ with a $\pi/2$ sector at the adjacent vertex $V_1$ wastes angular budget in overlap (total cost $3\pi/4$).}
+\end{minipage}
+
+\subheading{Elementary lower bounds for $n=1$ and $n=2$}
+Before introducing the radial measure in \sect{3}, we verify that $n=1$ and $n=2$ admit short, purely synthetic proofs.
+
+\begin{proposition}[Elementary lower bounds for $n=1,2$]\label{prop:elem12}
+Every admissible cover of $Q$ by one sector satisfies $a_1\ge\pi/2$, and every admissible cover by two sectors satisfies $a_1+a_2\ge\pi/2$. Hence $\alpha_1(Q)=\pi/2$ and $\alpha_2(Q)=\pi/4$.
+\end{proposition}
+\begin{proof}
+For $n=1$, a sector with apex $P_1\in\partial Q$ must contain every inward direction of $Q$ at $P_1$. The inward tangent cone has aperture $\pi/2$ when $P_1\in\verts$ and $\pi$ when $P_1\in\partial Q\setminus\verts$, so $a_1\ge\pi/2$.
+
+For $n=2$, let $\{S_1,S_2\}$ cover $Q$ with apices $P_1,P_2\in\partial Q$. If $P_1=P_2$, then $S_1\cup S_2$ covers the inward cone at $P_1$, giving $a_1+a_2\ge\pi/2$. Assume $P_1\neq P_2$ and, without loss of generality, $a_1<\pi/2$ and $a_2<\pi/2$. Let $\Gamma$ be the circumcircle of $Q$. Because $Q$ lies inside the closed disk bounded by $\Gamma$, the inscribed-angle theorem implies two elementary inequalities:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item any opposite pair $V_k,V_{k+2}$ is a diameter of $\Gamma$, so $\angle(V_k,P,V_{k+2})\ge\pi/2$ for all $P\in\partial Q\setminus\{V_k,V_{k+2}\}$;
+\item any adjacent pair $V_k,V_{k+1}$ subtends an arc of $\pi/2$ on $\Gamma$, so $\angle(V_k,P,V_{k+1})\ge\pi/4$ for all $P\in\partial Q\setminus\{V_k,V_{k+1}\}$.
+\end{enumerate}
+Observe also that if a vertex $V\in\verts$ does not belong to $S_1$, then since $S_1$ is closed, an entire neighborhood of $V$ in $Q$ lies in $S_2$; if $P_2=V$, this forces $a_2\ge\pi/2$, contradicting $a_2<\pi/2$. Thus $P_2\in\verts\implies P_2\in S_1$, and symmetrically $P_1\in\verts\implies P_1\in S_2$.
+
+Consider now the placement of $P_1$ and $P_2$:
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \emph{Neither apex is a vertex ($P_1,P_2\notin\verts$).} Since $a_1,a_2<\pi/2$, neither sector can contain two opposite vertices by (1). Each sector therefore contains at most two vertices; since $|\verts|=4$, each contains an adjacent pair, giving $a_1\ge\pi/4$ and $a_2\ge\pi/4$ by (2).
+\item \emph{Exactly one apex is a vertex, say $P_1=V_0$ and $P_2\notin\verts$.} Since $a_1<\pi/2$, $S_1$ cannot contain both $V_1$ and $V_3$; say $V_3\notin S_1$, so $V_3\in S_2$. By the neighborhood observation above, $V_0\in S_2$ as well, whence $a_2\ge\angle(V_0,P_2,V_3)\ge\pi/4$ by (2). Because $a_2<\pi/2$ and $P_2\notin\verts$, (1) forbids $S_2$ from containing the opposite vertices $V_2$ and $V_1$ of $V_0$ and $V_3$. Hence $V_1,V_2\in S_1$, giving $a_1\ge\angle(V_1,V_0,V_2)=\pi/4$ and $a_1+a_2\ge\pi/2$.
+\item \emph{Both apices are vertices.} If $P_1=V_0$ and $P_2=V_2$ are opposite, then since $a_1<\pi/2$, $S_1$ omits at least one of $V_1,V_3$, say $V_3\notin S_1$; then $V_3\in S_2$ and $V_0\in S_2$, giving $a_2\ge\angle(V_0,V_2,V_3)=\pi/4$. Symmetrically $a_1\ge\pi/4$. If $P_1=V_0$ and $P_2=V_1$ are adjacent, then since $a_1<\pi/2$ and $V_1\in S_1$, $S_1$ must omit $V_3$, so $V_3\in S_2$ and $V_0\in S_2$, giving $a_2\ge\angle(V_0,V_1,V_3)=\pi/4$; symmetrically $V_2\in S_1$ and $V_1\in S_1$, giving $a_1\ge\angle(V_1,V_0,V_2)=\pi/4$.
+\end{itemize}
+In all cases $a_1+a_2\ge\pi/2$.
+\end{proof}
+
+\begin{remark}[Why finite-point obstructions fail for $n\ge 3$]
+The argument above extracts the lower bound solely from the four vertices and infinitesimal neighborhoods of the apices. For $n=3$, three zero-aperture rays from $V_0,V_1,V_2$ already cover $\verts$, and three sectors of total aperture strictly below $\pi/2$ can cover $\verts$ together with large subsets of $\partial Q$. Establishing $\angcost(Q)=\pi/2$ for all $n$ therefore requires an interior invariant that responds additively to every boundary sector.
+\end{remark}
+
+% ============================================================================
+\heading{3}{Calibration and the Radial Density via Abel Inversion}
+% ============================================================================
+To obtain a lower bound valid for every finite cover $\{S_1,\dots,S_n\}$ of $Q$, we seek a finite positive Borel measure $\mu$ on $Q$ satisfying two properties:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item[(i)] \emph{Calibration:} $\mu(S\cap Q)\le a$ for every closed sector $S$ with apex $P\in\partial Q$ and aperture $a\in[0,2\pi]$;
+\item[(ii)] \emph{Sharp total mass:} $\mu(Q)=\pi/2$.
+\end{enumerate}
+Whenever such a measure exists, finite subadditivity yields $\pi/2=\mu(Q)\le\sum_{i=1}^n\mu(S_i\cap Q)\le\sum_{i=1}^n a_i$ in a single stroke.
+
+Why does ordinary two-dimensional Lebesgue measure fail to produce the sharp constant? On $Q=[0,1]^2$, consider $\mu_c=c\,\mathrm{d}z$. A narrow sector of aperture $a$ at $V_0=(0,0)$ aimed symmetrically about the diagonal $y=x$ consists of rays of length $\sqrt{2}+O(a)$, so its area is $\frac{1}{2}(\sqrt{2})^2 a + O(a^2) = a + O(a^2)$. Calibration therefore forces $c\le 1$, which gives $\mu_1(Q)=\area(Q)=1<\pi/2$. The loss arises because rays from a vertex have non-uniform length inside $Q$: diagonal rays reach distance $\sqrt{2}$, whereas rays near the edges reach only distance $1$, so a constant density assigns far less mass per radian near the edges than along the diagonal.
+
+To restore rotational symmetry, apply the similarity $z\mapsto 2(z-O)$, which maps $[0,1]^2$ onto the centered square $Q=[-1,1]^2$ with center $O=(0,0)$ and open inscribed unit disk
+\[
+  D := \{z\in\mathbb{R}^2 : \norm{z}<1\}.
+\]
+Any cover of $Q$ covers $D$. We look for a radial density $\rho(z)=f(\norm{z})\ge 0$ supported on $D$ (setting $\rho=0$ on $\mathbb{R}^2\setminus D$, including $\partial D$). Fix a vertex $v$ of $[-1,1]^2$, so $\norm{v}=\sqrt{2}$. Because the two sides of $Q$ incident to $v$ are tangent to $\partial D$, the rays from $v$ entering $D$ span an open angular interval of length $\pi/2$. To achieve $\mu(D)=\pi/2$ under calibration, every entering ray from $v$ must carry angular mass density equal to $1$:
+\begin{equation}\label{eq:moment-cond}
+  J(v,u) := \int_0^\infty t\, f(\norm{v+tu})\dd t = 1.
+\end{equation}
+Let a ray from $v$ in unit direction $u$ intersect $D$ in a chord $AB$ at perpendicular distance $d\in(0,1)$ from $O$, with midpoint $H$. The chord has half-length $b=\sqrt{1-d^2}$, and the distance from $v$ to $H$ is $s=\norm{H-v}=\sqrt{2-d^2}$. Parameterizing the chord as $H+xu$ for $x\in(-b,b)$, we have $t=s+x$ and $\norm{H+xu}=\sqrt{d^2+x^2}$. Notice that $s-b=\sqrt{2-d^2}-\sqrt{1-d^2}>0$ for every $d\in[0,1)$, so $t=s+x$ is bounded both above and below by positive constants along the chord; hence $t\,f(\sqrt{d^2+x^2})\in L^1(-b,b)$ is equivalent to $f(\sqrt{d^2+x^2})\in L^1(-b,b)$. Whenever this holds, the odd term $x\,f(\sqrt{d^2+x^2})$ is integrable and cancels by symmetry, reducing \eqref{eq:moment-cond} to the chord-integral condition
+\begin{equation}\label{eq:chord-req}
+  \int_{-b}^{b} f\bigl(\sqrt{d^2+x^2}\bigr)\dd x = \frac{1}{s} = \frac{1}{\sqrt{2-d^2}}, \qquad d\in(0,1).
+\end{equation}
+
+We now convert \eqref{eq:chord-req} into a standard Abel integral equation \cite{Gorenflo1991}. Put $w:=b^2=1-d^2\in(0,1)$, and on $(0,b)$ change variables to $u:=1-(d^2+x^2)=w-x^2\in(0,w)$, so $x=\sqrt{w-u}$ and $\dd x = -\frac{\dd u}{2\sqrt{w-u}}$. Defining $F(u):=f(\sqrt{1-u})$ for $u\in(0,1)$, polar integration gives the exact $L^1$-norm equivalence
+\begin{equation}\label{eq:l1-equiv}
+  \int_D |f(\norm{z})|\dd z = 2\pi\int_0^1 r\,|f(r)|\dd r = \pi\int_0^1 |F(u)|\dd u,
+\end{equation}
+so $\rho\in L^1(D)$ if and only if $F\in L^1(0,1)$. In terms of $F$, \eqref{eq:chord-req} becomes
+\begin{equation}\label{eq:abel}
+  \int_0^w \frac{F(u)}{\sqrt{w-u}}\dd u = \frac{1}{\sqrt{1+w}}, \qquad w\in(0,1).
+\end{equation}
+
+\begin{theorem}[Abel inversion and uniqueness of the radial density]\label{thm:abel-unique}
+The Abel integral equation \eqref{eq:abel} admits a unique solution $F\in L^1(0,1)$, given for almost every $u\in(0,1)$ by $F(u)=\pi^{-1}(1+u)^{-1}u^{-1/2}$. Equivalently, among all radial densities $\rho(z)=f(\norm{z})\in L^1(D)$ supported on $D$, the unique density satisfying $J(v,u)=1$ for almost every ray from a vertex $v$ entering $D$ is
+\begin{equation}\label{eq:density}
+  \rho(z) = \frac{1}{\pi(2-\norm{z}^2)\sqrt{1-\norm{z}^2}} \qquad (z\in D),
+\end{equation}
+with $\rho(z)=0$ for $z\notin D$.
+\end{theorem}
+\begin{proof}
+Let $F\in L^1(0,1)$ satisfy \eqref{eq:abel} for almost every $w\in(0,1)$. Fix $y\in(0,1)$, multiply \eqref{eq:abel} by $(y-w)^{-1/2}$, and integrate over $w\in(0,y)$. Using the beta-integral identity $\int_u^y (y-w)^{-1/2}(w-u)^{-1/2}\dd w = \pi$ (valid for all $0<u<y$ via $w=u+(y-u)\sin^2\theta$), Tonelli's and Fubini's theorems justify exchanging the integrals:
+\begin{equation}\label{eq:abel-conv}
+  \pi\int_0^y F(u)\dd u = \int_0^y \int_0^w \frac{F(u)}{\sqrt{(y-w)(w-u)}}\dd u\dd w = \int_0^y \frac{\dd w}{\sqrt{(1+w)(y-w)}}.
+\end{equation}
+Uniqueness follows immediately: if $F_1,F_2\in L^1(0,1)$ both solve \eqref{eq:abel} a.e., then $\int_0^y (F_1-F_2)\dd u = 0$ for all $y\in(0,1)$, whence $F_1=F_2$ a.e.\ by Lebesgue differentiation.
+
+To evaluate the right-hand side of \eqref{eq:abel-conv}, substitute $t=\sqrt{(y-w)/(1+w)}$, so that $w=(y-t^2)/(1+t^2)$, $\sqrt{(1+w)(y-w)}=(1+y)t/(1+t^2)$, and $\dd w = -2(1+y)t(1+t^2)^{-2}\dd t$. As $w$ increases from $0$ to $y$, $t$ decreases from $\sqrt{y}$ to $0$, yielding
+\[
+  \int_0^y \frac{\dd w}{\sqrt{(1+w)(y-w)}} = \int_0^{\sqrt{y}} \frac{2\dd t}{1+t^2} = 2\arctan(\sqrt{y}).
+\]
+Differentiating $\pi\int_0^y F(u)\dd u = 2\arctan(\sqrt{y})$ gives $F(y) = \pi^{-1}(1+y)^{-1}y^{-1/2}$ for almost every $y\in(0,1)$, and substituting $y=1-\norm{z}^2$ produces \eqref{eq:density}. Conversely, $F(u)=\pi^{-1}(1+u)^{-1}u^{-1/2}$ is positive and lies in $L^1(0,1)$, and \lem{chord} below verifies that it satisfies \eqref{eq:abel} for every $w\in(0,1)$. By \eqref{eq:l1-equiv}, this establishes both existence and uniqueness in radial $L^1(D)$.
+\end{proof}
+
+The factors in \eqref{eq:density} have transparent geometric roles. Near the boundary $\partial D$, the inverse-square-root factor $(1-\norm{z}^2)^{-1/2}$ diverges to offset the vanishing chord length $2\sqrt{1-d^2}$ as rays from a vertex approach tangency; it remains integrable because $r\dd r/\sqrt{1-r^2}=-\dd(\sqrt{1-r^2})$. The smooth weight $(2-\norm{z}^2)^{-1}$ balances the changing midpoint distance $s=\sqrt{2-d^2}$ across chords, while $1/\pi$ sets the vertex angular mass density to $1$. We note that this Abel-inversion derivation is a mathematical reconstruction explaining why \eqref{eq:density} is forced by calibration, rather than a historical narrative of discovery; the original manuscript introduces \eqref{eq:density} directly and verifies its chord integral.
+
+\begin{proposition}[Positivity, integrability, and total mass]\label{prop:total-mass}
+The density $\rho$ is strictly positive on $D$, belongs to $L^1(D)$, and defines a finite Borel measure $\mu(E):=\int_{E\cap D}\rho(z)\dd z$ with total mass $\mu(Q)=\mu(D)=\pi/2$.
+\end{proposition}
+\begin{proof}
+Positivity on $D$ is immediate. Passing to polar coordinates about $O$ and setting $y=\sqrt{1-r^2}$ (so $r\dd r=-y\dd y$ and $2-r^2=1+y^2$), we compute
+\[
+  \mu(D) = 2\int_0^1 \frac{r\dd r}{(2-r^2)\sqrt{1-r^2}}
+  = 2\int_0^1 \frac{\dd y}{1+y^2} = \frac{\pi}{2}.
+\]
+\end{proof}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.05,font=\small]
+    \draw[edge] (-1,-1) rectangle (1,1);
+    \fill[rust!75] (0,0) circle (1.0);
+    \fill[rust!48] (0,0) circle (0.93);
+    \fill[sand!75] (0,0) circle (0.82);
+    \fill[peach!80] (0,0) circle (0.65);
+    \fill[mist!95] (0,0) circle (0.42);
+    \draw[teal,line width=.8pt] (0,0) circle (1.0);
+    \draw[slate,dashed,thin] (0,0) circle (0.42) (0,0) circle (0.65) (0,0) circle (0.82);
+    \fill[ink] (0,0) circle (1pt) node[below right=-1pt] {$O$};
+    \node[ink,font=\footnotesize] at (0,0.22) {$\rho\approx 0.16$};
+    \node[ink,font=\footnotesize] at (0,-0.74) {$\rho\uparrow\infty$};
+  \end{tikzpicture}\\[5pt]
+  {\small (a) Spatial structure of $\rho(z)$ on $D$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.55\linewidth}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \begin{axis}[
+      width=7.4cm, height=5.0cm,
+      axis lines=left,
+      xlabel={$r=\norm{z}$},
+      ylabel={$\rho(r)$},
+      xmin=0, xmax=1.05,
+      ymin=0, ymax=2.2,
+      xtick={0,0.25,0.5,0.75,1},
+      ytick={0,0.5,1,1.5,2},
+      grid=major,
+      grid style={slate!18,thin},
+      every axis label/.style={font=\small},
+      tick label style={font=\footnotesize},
+    ]
+      \addplot[teal,very thick,domain=0:0.975,samples=180]
+        {1/(3.14159265*(2 - x^2)*sqrt(1 - x^2))};
+      \addplot[rust,dashed,thick] coordinates {(1,0) (1,2.2)};
+      \node[ink,anchor=west,font=\footnotesize] at (axis cs:0.05,0.34) {$\rho(0)=\frac{1}{2\pi}$};
+      \node[rust,anchor=east,font=\footnotesize] at (axis cs:0.97,1.88) {$r=1$ (integrable)};
+    \end{axis}
+  \end{tikzpicture}\\[5pt]
+  {\small (b) Radial profile $r\mapsto \rho(r)$ on $[0,1)$}
+\end{minipage}
+\figtext{density-profile}{(a) Radial density $\rho(z)$ supported on the inscribed unit disk $D\subset[-1,1]^2$, showing mass concentration near $\partial D$. (b) Graph of $r\mapsto\rho(r)=\pi^{-1}(2-r^2)^{-1}(1-r^2)^{-1/2}$, rising from $(2\pi)^{-1}\approx 0.159$ to an integrable singularity as $r\to 1^-$.}
+\end{minipage}
+
+% ============================================================================
+\heading{4}{The Fundamental Weighted Angular Inequality}
+% ============================================================================
+Although $\rho$ was designed to calibrate rays from the four vertices, its radial symmetry makes it even stronger at non-vertex boundary points. Work in the normalized square $Q=[-1,1]^2$ with center $O=(0,0)$ and inscribed open disk $D$. Let $p\in\partial Q$ be any boundary source and set $R:=\norm{p}\in[1,\sqrt{2}]$, with $R=\sqrt{2}$ precisely at the four vertices $(\pm 1,\pm 1)$.
+
+Consider a ray $\{p+tu:t\ge 0\}$ in a unit direction $u\in S^1$ that meets $D$. Let $H$ be the foot of the perpendicular from $O$ to the line $\{p+tu:t\in\mathbb{R}\}$, and put
+\[
+  d:=\norm{H}\in[0,1), \qquad s:=\norm{H-p}, \qquad b:=\sqrt{1-d^2}>0.
+\]
+By orthogonality at $H$,
+\begin{equation}\label{eq:pythag}
+  s^2 = R^2 - d^2 \ge 1 - d^2 = b^2,
+\end{equation}
+so $s\ge b>0$. Moreover, if $p+t_0 u\in D$ for some $t_0>0$, then $R^2 + 2t_0\langle p,u\rangle + t_0^2 = \norm{p+t_0 u}^2 < 1 \le R^2$, forcing $\langle p,u\rangle < 0$. Hence $H=p+su$ lies on the forward ray with $s=-\langle p,u\rangle\ge b$, and the entire open chord $AB=\{H+xu:x\in(-b,b)\}$ is parameterized by $t=s+x\in(s-b,s+b)\subseteq(0,\infty)$ (\fig{chord-geom}).
+
+\vspace{6pt}
+\noindent\begin{minipage}[c]{.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.55]
+  \pgfmathsetmacro{\ang}{atan(.2)}
+  \pgfmathsetmacro{\dist}{.6/sqrt(1.04)}
+  \pgfmathsetmacro{\halfchord}{sqrt(1-\dist*\dist)}
+  \coordinate (P) at (-1,-.8);
+  \coordinate (O) at (0,0);
+  \coordinate (H) at ({.12/1.04},{-.6/1.04});
+  \fill[mist] (O) circle (1);
+  \draw[teal,line width=.7pt] (O) circle (1);
+  \draw[edge] (-1,-1) rectangle (1,1);
+  \begin{scope}[shift={(H)},rotate=\ang]
+    \coordinate (A) at (-\halfchord,0);
+    \coordinate (B) at (\halfchord,0);
+    \draw[slate,dashed,thin] (P)--node[pos=.53,above left=-1pt] {$R$} (O);
+    \draw[slate] (O)--node[right] {$d$} (H);
+    \draw[slate] (O)--node[above right=-1pt] {$1$} (B);
+    \draw[slate,thin] (0,.09)--(.09,.09)--(.09,0);
+    \draw[-{Stealth[length=5pt]},ink,line width=.85pt] (P)--(1.12,0) node[right] {$u$};
+    \draw[rust,line width=1.6pt] (A)--(B);
+    \node[below=1pt,font=\footnotesize] at ({.5*\halfchord},0) {$b$};
+    \node[below=1pt,font=\footnotesize] at ({-.5*\halfchord},0) {$b$};
+    \node[below=2pt,font=\footnotesize] at (H) {$H$};
+    \node[below left=0pt,font=\footnotesize] at (A) {$A$};
+    \node[above right=4pt,font=\footnotesize] at (B) {$B$};
+  \end{scope}
+  \foreach \point in {O,H,A,B} \fill[ink] (\point) circle (.65pt);
+  \node[above=1pt,font=\footnotesize] at (O) {$O$};
+  \filldraw[draw=white,fill=rust,line width=.6pt] (P) circle (1.25pt);
+  \node[left=3pt,font=\footnotesize] at (P) {$p$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}
+\small
+\refstepcounter{figure}\label{fig:chord-geom}\textbf{Figure \thefigure.}\enspace
+A chord $AB$ of the inscribed disk $D$ along a ray from $p\in\partial Q$ in direction $u$, with midpoint $H$, $d=\norm{H}$, $b=\sqrt{1-d^2}$, $R=\norm{p}$, and $s=\norm{H-p}=\sqrt{R^2-d^2}\ge b$.
+\par\medskip
+At signed coordinate $x\in(-b,b)$ from $H$, the radial Jacobian in polar coordinates about $p$ is $t=s+x$. Because $\norm{H+xu}^2=d^2+x^2$ is even in $x$, the linear term $x\rho(H+xu)$ cancels identically.
+\end{minipage}
+\vspace{6pt}
+
+\begin{lemma}[Chord integral]\label{lem:chord}
+For every chord of $D$ at distance $d\in[0,1)$ from $O$, with half-length $b=\sqrt{1-d^2}>0$ and midpoint $H$,
+\[
+  \int_{-b}^{b} \rho(H+xu)\dd x = \frac{1}{\sqrt{1+b^2}} = \frac{1}{\sqrt{2-d^2}}.
+\]
+\end{lemma}
+\begin{proof}
+Since $\norm{H+xu}^2=d^2+x^2$, we have $1-\norm{H+xu}^2=b^2-x^2$ and $2-\norm{H+xu}^2=1+b^2-x^2$. By symmetry,
+\[
+  \int_{-b}^{b} \rho(H+xu)\dd x = \frac{2}{\pi}\int_0^b \frac{\dd x}{(1+b^2-x^2)\sqrt{b^2-x^2}}.
+\]
+Substituting $x=b\sin t$ ($t\in(0,\pi/2)$) eliminates the square root and yields $\frac{2}{\pi}\int_0^{\pi/2}(1+b^2\cos^2 t)^{-1}\dd t$. The further substitution $v=\tan t$ ($\dd t=(1+v^2)^{-1}\dd v$, $\cos^2 t=(1+v^2)^{-1}$) transforms this into
+\[
+  \frac{2}{\pi}\int_0^\infty \frac{\dd v}{1+b^2+v^2} = \frac{2}{\pi}\left[\frac{1}{\sqrt{1+b^2}}\arctan\frac{v}{\sqrt{1+b^2}}\right]_0^\infty = \frac{1}{\sqrt{1+b^2}} = \frac{1}{\sqrt{2-d^2}}.
+\]
+\end{proof}
+
+\begin{lemma}[Radial moment bound]\label{lem:moment}
+For every $p\in\partial Q$ with $R=\norm{p}$ and every $u\in S^1$, set $J(p,u):=\int_0^\infty t\,\rho(p+tu)\dd t$.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item If the ray $\{p+tu:t\ge 0\}$ intersects $D$ at perpendicular distance $d\in[0,1)$ from $O$, then
+\[
+  J(p,u) = \sqrt{\frac{R^2-d^2}{2-d^2}} \le \frac{R}{\sqrt{2}} \le 1.
+\]
+Equality $J(p,u)=R/\sqrt{2}$ holds if and only if $R=\sqrt{2}$ or $d=0$; equality $J(p,u)=1$ holds if and only if $R=\sqrt{2}$.
+\item If the ray $\{p+tu:t\ge 0\}$ misses the open disk $D$ (including any tangent ray), then $J(p,u)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Because $\rho=0$ on $\mathbb{R}^2\setminus D$, any ray missing $D$ has $J(p,u)=0$. If the ray meets $D$, then $p+tu\in D$ precisely for $t=s+x$ with $x\in(-b,b)$. Since $0\le |x|\le b\le s$, \lem{chord} ensures that both $s\rho(H+xu)$ and $x\rho(H+xu)$ belong to $L^1(-b,b)$. Splitting the integral and canceling the odd term gives
+\[
+  J(p,u) = \int_{-b}^{b}(s+x)\rho(H+xu)\dd x = s\int_{-b}^{b}\rho(H+xu)\dd x = \frac{s}{\sqrt{2-d^2}} = \sqrt{\frac{R^2-d^2}{2-d^2}}.
+\]
+Comparing squares yields
+\begin{equation}\label{eq:slack-sq}
+  \frac{R^2}{2} - \frac{R^2-d^2}{2-d^2} = \frac{d^2(2-R^2)}{2(2-d^2)} \ge 0,
+\end{equation}
+since $R^2\le 2$ and $2-d^2>1$. Taking square roots gives $J(p,u)\le R/\sqrt{2}\le 1$, with the stated equality cases read directly from \eqref{eq:slack-sq}.
+\end{proof}
+
+\begin{theorem}[Fundamental weighted angular inequality]\label{thm:main}
+Let $Q=[0,1]^2$ have center $O$ and let $V$ be any vertex of $Q$. If closed sectors $S_1,\dots,S_n$ with apices $P_1,\dots,P_n\in\partial Q$ and apertures $a_1,\dots,a_n\in[0,2\pi]$ cover $Q$, then
+\begin{equation}\label{eq:weighted}
+  \frac{\pi}{2} \ \le\ \sum_{i=1}^n \frac{\norm{P_i-O}}{\norm{V-O}}\,a_i \ \le\ \sum_{i=1}^n a_i.
+\end{equation}
+In particular, $\angcost(Q)=\pi/2$ and $\alpha_n(Q)=\pi/(2n)$ for every integer $n\ge 1$. Moreover, if $a_i>0$ for all $i$ and $\sum_{i=1}^n a_i=\pi/2$, then every source $P_i$ lies at a vertex of $Q$.
+\end{theorem}
+\begin{proof}
+Rescale $Q$ to $[-1,1]^2$ via $z\mapsto 2(z-O)$, writing $p_i=2(P_i-O)$ so that $\norm{p_i}/\sqrt{2}=\norm{P_i-O}/\norm{V-O}\le 1$. Let $\widetilde{S}_i$ be the transformed sector with apex $p_i$ and angular interval $I_i$ of length $a_i$ (if $a_i=2\pi$, take $I_i=[0,2\pi)$ so rays are not double-counted). Writing $u_\theta=(\cos\theta,\sin\theta)$, polar integration about $p_i$ (justified by Tonelli's theorem since $\rho\ge 0$) and \lem{moment} yield
+\begin{equation}\label{eq:sector-bound}
+  \mu(\widetilde{S}_i) = \int_{I_i}\int_0^\infty t\,\rho(p_i+tu_\theta)\dd t\dd\theta
+  = \int_{I_i} J(p_i,u_\theta)\dd\theta \le \frac{\norm{p_i}}{\sqrt{2}}\,a_i.
+\end{equation}
+Because $D\subset [-1,1]^2\subseteq\bigcup_{i=1}^n\widetilde{S}_i$, \prop{total-mass} and finite subadditivity of $\mu$ give
+\[
+  \frac{\pi}{2} = \mu(D) \le \sum_{i=1}^n \mu(\widetilde{S}_i) \le \sum_{i=1}^n \frac{\norm{p_i}}{\sqrt{2}}\,a_i \le \sum_{i=1}^n a_i,
+\]
+which is \eqref{eq:weighted}. Combining this with \prop{upper} gives $\angcost(Q)=\pi/2$ and $\alpha_n(Q)=\pi/(2n)$. If $a_i>0$ for all $i$ and $\sum_{i=1}^n a_i=\pi/2$, equality holds throughout \eqref{eq:weighted}, forcing $\norm{P_i-O}=\norm{V-O}$ for every $i$, and hence $P_i\in\verts$.
+\end{proof}
+
+Geometrically, moving a source inward along an edge from a vertex ($R=\sqrt{2}$) toward an edge midpoint ($R=1$) penalizes its angular efficiency in two ways (\fig{non-vertex}): the inscribed disk subtends a larger angle $2\arcsin(1/R)>\pi/2$ from $p$, and off-center rays cross $D$ at shorter midpoint distances $s=\sqrt{R^2-d^2}$, lowering $J(p,u)$ strictly below $1$ across every entering direction.
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=2.25,font=\small]
+  \begin{scope}[shift={(0,0)}]
+    \fill[peach,opacity=.55] (-1,-1) rectangle (1,1);
+    \fill[mist,opacity=.55] (0,0) circle (1);
+    \draw[teal,line width=.7pt] (0,0) circle (1);
+    \draw[edge] (-1,-1) rectangle (1,1);
+    \draw[rbeam] (0,-1)--(-1,-1) (0,-1)--(1,-1);
+    \draw[slate,dashed] (0,-1)--(0,0);
+    \draw[arcmark] (.25,-1) arc (0:180:.25);
+    \node[ink,font=\footnotesize] at (0,-.52) {$R=1$};
+    \src{(0,-1)}{rust}
+    \node[below=5pt] at (0,-1.05) {(a) Midpoint: weight $1/\sqrt{2}\approx 0.707$};
+  \end{scope}
+  \begin{scope}[shift={(3.0,0)}]
+    \fill[mist] (0,0) circle (1);
+    \draw[teal,line width=.7pt] (0,0) circle (1);
+    \draw[edge] (-1,-1) rectangle (1,1);
+    \fill[sand,opacity=.48] (0.5,-1)--(-1,-1)--(-1,1)--(1,1)--(1,{-.333})--cycle;
+    \draw[rbeam] (0.5,-1)--(-1,-1) (0.5,-1)--(1,{-.333});
+    \draw[slate,dashed] (0.5,-1)--(0,0);
+    \node[ink,font=\footnotesize] at (.02,-.56) {$R=\frac{\sqrt{5}}{2}$};
+    \src{(0.5,-1)}{rust}
+    \node[below=5pt] at (0,-1.05) {(b) Edge point: weight $\sqrt{5/8}\approx 0.791$};
+  \end{scope}
+\end{tikzpicture}
+\figtext{non-vertex}{Loss of angular efficiency away from the vertices: the inscribed disk $D$ subtends angle $2\arcsin(1/R)>\pi/2$ (shaded), and every ray entering $D$ satisfies $J(p,u)\le R/\sqrt{2}<1$.}
+\end{minipage}
+
+% ============================================================================
+\heading{5}{Classification of Optimal Covers and Multiplicity Gaps}
+% ============================================================================
+\thm{main} shows that vertex placement is \emph{necessary} for optimality, but it is far from sufficient: sectors placed at vertices can still waste angle outside $Q$ or overlap inside $D$. Tracing all equality conditions in the proof of \thm{main} yields a complete classification of optimal covers for arbitrary positive apertures.
+
+\begin{theorem}[Complete classification of optimal covers]\label{thm:classification}
+Let $\mathcal{S}=\{S_1,\dots,S_n\}$ be an admissible cover of $Q=[0,1]^2$ with positive apertures $a_1,\dots,a_n>0$ satisfying $\sum_{i=1}^n a_i=\pi/2$. Then every sector $S_i$ has apex in $\verts$, lies inside the closed inward quadrant at its apex, and $\mathcal{S}$ belongs to one of exactly two geometric types:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \emph{Type~I (Single-vertex fan):} All $n$ sources coincide at a single vertex $V_k\in\verts$, and the sectors partition the inward right angle $[0,\pi/2]$ at $V_k$ into $n$ intervals of lengths $a_1,\dots,a_n$ with pairwise disjoint interiors.
+\item \emph{Type~II (Opposite-vertex diagonal split):} The sources occupy a pair of opposite vertices $\{V_k,V_{k+2}\}$ (indices modulo $4$). The sectors at $V_k$ partition one of the two $\pi/4$ half-squares bounded by the diagonal $V_kV_{k+2}$ (so $\sum_{P_i=V_k}a_i=\pi/4$), and the sectors at $V_{k+2}$ partition the complementary half-square (so $\sum_{P_i=V_{k+2}}a_i=\pi/4$).
+\end{enumerate}
+In particular, no optimal cover can assign positive-aperture sources to two adjacent vertices, to three vertices, or to all four vertices.
+\end{theorem}
+\begin{proof}
+Work in the normalized square $Q=[-1,1]^2$ with inscribed open disk $D$ and vertices $V_0,V_1,V_2,V_3$ in cyclic order. Since $\sum_{i=1}^n a_i=\pi/2$, equality holds at every step in the proof of \thm{main}:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(E1)] Every source $p_i$ lies in $\verts$.
+\item[(E2)] For each $i$, $\int_{I_i}J(p_i,u_\theta)\dd\theta=a_i$. Since $J(p_i,u_\theta)=1$ on the open inward quadrant of length $\pi/2$ at $p_i$ and $0$ outside it, the closed interval $I_i$ of length $a_i>0$ must lie inside the closed inward quadrant at $p_i$.
+\item[(E3)] $\mu\bigl(\bigcup_{i=1}^n(S_i\cap D)\bigr)=\sum_{i=1}^n\mu(S_i\cap D)$, so $\mu(S_i\cap S_j\cap D)=0$ for all $i\neq j$. Because $\rho>0$ everywhere on $D$, $\area(S_i\cap S_j\cap D)=0$; since each $\interior(S_i)\cap D$ is open, $\interior(S_i)\cap\interior(S_j)\cap D=\emptyset$ for all $i\neq j$.
+\end{enumerate}
+
+For each $k\in\{0,1,2,3\}$, put $W_k:=\bigcup_{p_i=V_k}(S_i\cap D)$ and let $A_k\subseteq[0,\pi/2]$ be the union of the local inward angular intervals of the sectors at $V_k$. Merging contiguous intervals expresses $A_k$ as a finite union of pairwise disjoint closed nondegenerate subintervals of $[0,\pi/2]$.
+
+Suppose some $W_k$ is neither empty nor all of $D$. Then $A_k$ is a proper nonempty subset of $[0,\pi/2]$, so it possesses an endpoint $\theta^*\in(0,\pi/2)$ such that an open interval on one side of $\theta^*$ lies in $A_k$ while an open interval on the opposite side is disjoint from $A_k$. Let $r^*$ be the ray from $V_k$ at angle $\theta^*$; then $C^*:=r^*\cap D$ is a nondegenerate open chord of $D$. Points of $D$ sufficiently close to $C^*$ on one side lie in $\interior(W_k)$, while points on the opposite side lie outside $W_k$ and hence in $\bigcup_{\ell\neq k}W_\ell$. By closure of each $S_j$, we have $C^*\subseteq\bigcup_{p_j\neq V_k}(S_j\cap C^*)$. Because each $a_j\le\pi/2<\pi$, each $S_j$ is convex, so $S_j\cap C^*$ is a relatively closed subinterval of $C^*$ (possibly empty or a singleton). A finite union of relatively closed subintervals covering the open segment $C^*$ must contain at least one compact nondegenerate subsegment $\gamma\subseteq S_j\cap C^*$ for some $j$ with $p_j=V_\ell\neq V_k$. Since $a_j>0$, we have $S_j=\overline{\interior(S_j)}$, so (E3) forbids $S_j$ from containing any point of $\interior(W_k)$ on the $W_k$-side of $C^*$; hence $\gamma\subseteq\partial S_j$. Since $\partial S_j$ consists of two rays from $V_\ell$, at least one of those rays contains a nondegenerate subsegment of $C^*$. Thus the line containing $C^*$ passes through both $V_k$ and $V_\ell$.
+
+As $V_k\neq V_\ell$ are vertices of $Q$, the line $V_kV_\ell$ is either an edge of $Q$ (disjoint from $D$, contradicting $\gamma\subset D$) or a diagonal of $Q$. Consequently $V_\ell=V_{k+2}$ and $\theta^*=\pi/4$. Hence every $A_k$ must be one of $\emptyset$, $[0,\pi/4]$, $[\pi/4,\pi/2]$, or $[0,\pi/2]$. If some $A_k=[0,\pi/2]$, then $W_k=D$ and all other $W_\ell$ vanish, giving Type~I. Otherwise every nonempty $W_k$ is a half-disk cut by a diagonal. Two adjacent vertices cannot both be active: for example, at $V_0=(-1,-1)$ the two half-disks are $\{y\le x\}\cap D$ and $\{y\ge x\}\cap D$, while at $V_1=(1,-1)$ they are $\{y\le -x\}\cap D$ and $\{y\ge -x\}\cap D$, and every pair of one from each intersects in a nonempty open quarter-disk inside $D$, violating (E3). Thus the active vertices form a single opposite pair $\{V_k,V_{k+2}\}$, yielding Type~II.
+\end{proof}
+
+\subheading{Attainable multiplicity partitions and exact enumeration}
+Define the set of partitions $\lambda\vdash n$ that \emph{attain} the optimal common aperture $\pi/(2n)$:
+\[
+  \Lambda_n := \Bigl\{\lambda\vdash n : Q \text{ admits a cover of type } \lambda \text{ with common aperture } \frac{\pi}{2n}\Bigr\}.
+\]
+\thm{classification} settles both the structure of $\Lambda_n$ and the cardinality of the optimal equal-aperture configuration space.
+
+\begin{corollary}[Classification of $\Lambda_n$]\label{cor:lambda-class}
+For every integer $n\ge 1$, $\Lambda_n=\{(n)\}$ if $n$ is odd, and $\Lambda_n=\{(2k),(k,k)\}$ if $n=2k$ is even. In particular, $\alpha_{(n)}(Q)=\pi/(2n)$ for all $n\ge 1$ and $\alpha_{(k,k)}(Q)=\pi/(4k)$ for all $k\ge 1$.
+\end{corollary}
+\begin{proof}
+In a Type~I cover of equal aperture $\pi/(2n)$, all $n$ sources share one vertex, giving $\lambda=(n)$. In a Type~II cover of equal aperture $\pi/(2n)$, each of the two opposite vertices carries a half-square of angle $\pi/4$ and therefore hosts $(\pi/4)/(\pi/(2n))=n/2$ sources, which is an integer if and only if $n=2k$ is even, giving $\lambda=(k,k)$.
+\end{proof}
+
+\begin{corollary}[Exact $D_4$-enumeration and contrast with unequal apertures]\label{cor:finite-enum}
+Viewing equal-aperture floodlights as indistinguishable sectors, there are exactly $4$ optimal equal-aperture covers of $Q$ for odd $n$ (forming $1$ $D_4$-orbit of single-vertex fans) and exactly $8$ for even $n=2k$ (forming $2$ $D_4$-orbits: $4$ single-vertex fans and $4$ opposite-vertex diagonal splits). In contrast, when unequal positive apertures summing to $\pi/2$ are permitted, for every $n\ge 2$ the space of optimal covers contains continuous families: an $(n-1)$-dimensional open simplex at each vertex for Type~I, and for each split $n=m_1+m_2$ ($m_1,m_2\ge 1$) an $(n-2)$-dimensional product of open simplices for Type~II.
+\end{corollary}
+
+\subheading{Attainment versus infimum: strict gaps and non-attained collapse}
+For partitions $\lambda\notin\Lambda_n$, $\alpha_\lambda(Q)$ is defined as an infimum over covers with pairwise distinct sources. Whether distinct sources approaching vertices can drive $\alpha_\lambda(Q)$ down to $\pi/(2n)$ without attaining it depends sharply on the partition: we prove a strict gap for $(m,1)$ ($m\ge 2$), followed by exact non-attained collapse for even-size balanced splits and pairwise distinct sources.
+
+\begin{lemma}[Boundary subtended angles]\label{lem:subtended}
+Work in $Q=[0,1]^2$.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For $V_0=(0,0)$, any inward ray at angle $\theta\in(0,\pi/2)$ exiting $\partial Q$ at $X_\theta$, and any $P\in\partial Q\setminus\{V_0,X_\theta\}$, we have $\angle(V_0,P,X_\theta)\ge\pi/4$.
+\item Let $P_1=(x,0)$ ($0<x<1$) lie on the open bottom edge, and let $S$ be a closed sector with apex $P_2\in\partial Q\setminus\{P_1\}$ and aperture $a<\pi/4$ such that $P_1\in S$. Then the set $U_S:=\{\theta\in(0,\pi):X_\theta\in S\}$ of inward directions at $P_1$ whose exit points lie in $S$ has Lebesgue measure $|U_S|\le\pi/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) By reflection across $y=x$, assume $\theta\in(0,\pi/4]$, so $X_\theta=(1,y_0)$ with $y_0=\tan\theta\in(0,1]$. We check the four edges for $P\in\partial Q\setminus\{V_0,X_\theta\}$:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Bottom edge} $P=(x,0)$ ($x\in(0,1]$): $\langle V_0-P, X_\theta-P\rangle = -x(1-x)\le 0$, so $\angle(V_0,P,X_\theta)\ge\pi/2>\pi/4$.
+\item \emph{Left edge} $P=(0,y)$ ($y\in(0,1]$): $\cos\angle(V_0,P,X_\theta)=(y-y_0)/\sqrt{1+(y-y_0)^2}<1/\sqrt{2}$ since $y-y_0<1$ and $t\mapsto t/\sqrt{1+t^2}$ is increasing, so $\angle>\pi/4$.
+\item \emph{Right edge} $P=(1,y)$ ($y\in[0,1]\setminus\{y_0\}$): if $y<y_0$, then $\langle V_0-P, X_\theta-P\rangle = -y(y_0-y)\le 0$ and $\angle\ge\pi/2$; if $y>y_0$, then $\cos\angle(V_0,P,X_\theta)=y/\sqrt{1+y^2}\le 1/\sqrt{2}$ (as $y\le 1$), so $\angle\ge\pi/4$.
+\item \emph{Top edge} $P=(x,1)$ ($x\in[0,1]$): the vectors $V_0-P=(-x,-1)$ and $X_\theta-P=(1-x,y_0-1)$ have dot product $1-y_0-x+x^2$ and 2D determinant $1-xy_0>0$ (since $P\neq X_\theta$ rules out $x=y_0=1$). Hence $\cot\angle(V_0,P,X_\theta)=(1-y_0-x+x^2)/(1-xy_0)\le 1$ because $(1-xy_0)-(1-y_0-x+x^2)=(x+y_0)(1-x)\ge 0$, so $\angle\ge\pi/4$.
+\end{itemize}
+
+(2) Let $P_1=(x,0)$ with $0<x<1$, and let $S$ be a closed sector at $P_2\neq P_1$ of aperture $a<\pi/4$ containing $P_1$. We check the edge containing $P_2$: Discard the at most one direction for which $X_\theta=P_2$. This does not change the measure of $U_S$. The directional inclusions below apply after this deletion, and angle comparisons use points distinct from the apex.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Bottom edge} $P_2=(x_2,0)$: by symmetry assume $x_2>x$ (including $x_2=1$). Since $P_1\in S$ (direction $\pi$ from $P_2$) and $a<\pi/4$, the inward directions of $S$ lie in $[\pi-a,\pi)$, so every non-apex point $(x',y')\in S\cap Q$ satisfies $x'\le x_2$ and $y'\le(x_2-x')\tan a < x_2-x'$. At $x'=0$, $y'<x_2\le 1$; hence every exit point $X_\theta\in S$ ($\theta\in(0,\pi)$) lies on the left edge $x'=0$, giving $U_S\subseteq(\pi/2,\pi)$ and $|U_S|\le\pi/2$.
+\item \emph{Top edge} $P_2=(x_2,1)$ ($x_2\in[0,1]$): the vector $P_1-P_2=(x-x_2,-1)$ satisfies $|x-x_2|<1$, so the ray $P_2P_1$ makes a minimum angle $\operatorname{arccot}(|x-x_2|)>\pi/4$ with the two directions along the top edge. Since $a<\pi/4$, $S$ meets the top edge only at $P_2$. Moreover, for any $L=(0,y_L)$ on the left edge and $R=(1,y_R)$ on the right edge, the downward sector between $P_2L$ and $P_2R$ contains the sector between $P_2(0,0)$ and $P_2(1,0)$, so by concavity of $\arctan$ on $[0,1]$,
+\[
+  \angle(L,P_2,R) \ge \angle\bigl((0,0),P_2,(1,0)\bigr) = \arctan(x_2)+\arctan(1-x_2) \ge \frac{\pi}{4}.
+\]
+Thus $S$ cannot intersect both vertical edges; all exit points $X_\theta\in S$ lie on a single vertical edge, giving $U_S\subseteq(0,\pi/2)$ or $U_S\subseteq(\pi/2,\pi)$, hence $|U_S|\le\pi/2$.
+\item \emph{Open right edge} $P_2=(1,y_2)$ ($0<y_2<1$; the left edge is symmetric): for every $t\in[0,x]$, we have $1-t\le 1$ and $1-x<1$, whence
+\[
+  \angle\bigl((t,1),P_2,P_1\bigr) = \arctan\frac{1-y_2}{1-t} + \arctan\frac{y_2}{1-x} > \arctan(1-y_2)+\arctan(y_2) \ge \frac{\pi}{4}.
+\]
+Thus $S$ contains no point $(t,1)$ of the top edge with $t\in[0,x]$ (in particular, $(0,1)\notin S$). If $S$ misses the left edge, every $X_\theta\in S$ lies on the right edge or on the top edge with $x'>x$, so $U_S\subseteq(0,\pi/2)$. If $S$ meets the left edge at some $(0,y_L)$, then $S$ cannot also meet the top edge at $t>x$ (otherwise, since $S$ is a convex cone with apex $P_2$ and aperture $a<\pi/4$, the ray $P_2(0,1)$ lies in the positive hull of $P_2(t,1)$ and $P_2(0,y_L)$, forcing $(0,1)\in S$), nor can it meet the right edge above $y_2$ (which makes angle $>\pi/2$ with $P_2P_1$) or below $y_2$ (since $\angle((1,0),P_2,(0,y_L))\ge\pi/2-\arctan y_2>\pi/4$). Hence every $X_\theta\in S$ lies on the left edge, giving $U_S\subseteq(\pi/2,\pi)$ and $|U_S|\le\pi/2$.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Exact optimal aperture for $(m,1)$ partitions]\label{thm:m1-gap}
+For every integer $m\ge 2$, $\alpha_{(m,1)}(Q)=\pi/(2m)$. Consequently, for every $n\ge 3$, $\alpha_{(n-1,1)}(Q)=\frac{\pi}{2(n-1)}>\frac{\pi}{2n}=\alpha_n(Q)$.
+\end{theorem}
+\begin{proof}
+Placing $m$ floodlights of aperture $\pi/(2m)$ at $V_0$ (covering $Q$) and the remaining light at any $P_2\neq V_0$ gives $\alpha_{(m,1)}(Q)\le\pi/(2m)$. Conversely, suppose an admissible cover of type $(m,1)$ with distinct sources $P_1,P_2\in\partial Q$ achieves common aperture $a<\pi/(2m)$. Since $m\ge 2$, we have $a<\pi/4$ and $ma<\pi/2$. Let $S$ be the single sector at $P_2$.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item If $P_1\in\verts$ (say $P_1=V_0$), the $m$ closed sectors at $V_0$ cover an angular subset of $[0,\pi/2]$ of measure at most $ma<\pi/2$, leaving an open interval $(\theta_1,\theta_2)\subset(0,\pi/2)$ uncovered. Choosing $\theta\in(\theta_1,\theta_2)$ with $X_\theta\neq P_2$, the open segment $(V_0,X_\theta)$ lies in $S$; by closure of $S$, $V_0,X_\theta\in S$, so $a\ge\angle(V_0,P_2,X_\theta)\ge\pi/4$ by \lem{subtended}(1), contradicting $a<\pi/4$.
+\item If $P_1\in\partial Q\setminus\verts$ (say $P_1=(x,0)$, $0<x<1$), the $m$ sectors at $P_1$ cover an angular subset of $(0,\pi)$ of measure at most $ma<\pi/2$, leaving an uncovered set $U\subset(0,\pi)$ of measure $|U|\ge\pi-ma>\pi/2$. For every $\theta\in U$, $(P_1,X_\theta)\subset S$, so $P_1\in S$ and $U\subseteq U_S$. By \lem{subtended}(2), $|U_S|\le\pi/2$, contradicting $|U|>\pi/2$.
+\end{itemize}
+\end{proof}
+
+In contrast to \thm{m1-gap}, when sources can be grouped near two opposite vertices (or when one source at $V_2$ shields a neighborhood of $V_0$), distinct sources approaching the vertices do drive the infimum down to $\pi/(2n)$ without attaining it.
+
+\begin{proposition}[Non-attained collapse and asymptotic distinct-source bound]\label{prop:collapse}
+Work in $Q=[0,1]^2$.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For every integer $n\ge 3$, $\alpha_{(1,\dots,1)}(Q)\le\frac{\pi}{2(n-1)}$. In particular, $\lim_{n\to\infty} n\,\alpha_{(1,\dots,1)}(Q)=\pi/2$.
+\item Let $n=2k\ge 4$ be even and let $\lambda=(m_1,\dots,m_r)\vdash 2k$ be any partition whose parts can be partitioned into two subsets each summing to $k$ (in particular, $\lambda=(1,\dots,1)$ for every even $n\ge 4$). Then $\alpha_\lambda(Q)=\frac{\pi}{2n}$. Whenever $\lambda\notin\{(2k),(k,k)\}$, this infimum is not attained.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Fix $0<\delta<\pi/8$ and set $a:=\frac{\pi}{2(n-1)}+\delta$. Place one sector at $V_2=(1,1)$ aimed symmetrically toward $V_0=(0,0)$ with aperture $a$; this sector contains the closed disk $\overline{B(V_0,r_0)}$ of radius $r_0:=\sqrt{2}\sin(a/2)>0$. Place the remaining $n-1$ distinct sources at $P_j=(\varepsilon_j,0)$ ($j=1,\dots,n-1$) on the bottom edge with $0<\varepsilon_1<\dots<\varepsilon_{n-1}<r_0\sin(\delta/2)$, and assign to $P_j$ the angular interval $[(j-1)\frac{\pi}{2(n-1)}-\frac{\delta}{2},\, j\frac{\pi}{2(n-1)}+\frac{\delta}{2}]$ of length $a$. Every point $z\in Q\cap B(V_0,r_0)$ is covered by the sector at $V_2$. For every $z\in Q\setminus B(V_0,r_0)$, $\norm{z-V_0}\ge r_0$, so the polar angle of $z$ from $P_j$ differs from its polar angle from $V_0$ by at most $\arcsin(\varepsilon_j/r_0)<\delta/2$; hence $z$ is covered by one of the $n-1$ sectors at $P_1,\dots,P_{n-1}$. Letting $\delta\downarrow 0$ yields $\alpha_{(1,\dots,1)}(Q)\le\frac{\pi}{2(n-1)}$, and combining with $\alpha_{(1,\dots,1)}(Q)\ge\frac{\pi}{2n}$ gives $\lim_{n\to\infty} n\,\alpha_{(1,\dots,1)}(Q)=\pi/2$.
+
+(2) Let $\lambda=(m_1,\dots,m_r)\vdash 2k$ admit a split into two index sets $I_1,I_2$ with $\sum_{j\in I_1}m_j=\sum_{j\in I_2}m_j=k$. Fix $\delta\in(0,\frac{\pi}{8})$ and set $a:=\frac{\pi}{4k}+2\delta$. Choose $|I_1|$ pairwise distinct points on the bottom edge within distance $\varepsilon$ of $V_0=(0,0)$ (hosting the multiplicities $\{m_j:j\in I_1\}$, totaling $k$ sectors) and $|I_2|$ pairwise distinct points on the top edge within distance $\varepsilon$ of $V_2=(1,1)$ (hosting $\{m_j:j\in I_2\}$, totaling $k$ sectors). Assign to the $k$ sectors near $V_0$ the intervals $[(\ell-1)\frac{\pi}{4k}-\delta,\,\ell\frac{\pi}{4k}+\delta]$ ($\ell=1,\dots,k$) and to the $k$ sectors near $V_2$ the intervals $[\pi+(\ell-1)\frac{\pi}{4k}-\delta,\,\pi+\ell\frac{\pi}{4k}+\delta]$ ($\ell=1,\dots,k$). For $\varepsilon$ small enough relative to $r_0:=\frac{1}{2}\sqrt{2}\sin\delta$, the $\ell=k$ sector near $V_2$ (whose angular interval extends $\delta$ past the diagonal direction $\frac{5\pi}{4}$) covers $Q\cap B(V_0,r_0)$, and symmetrically the $\ell=k$ sector near $V_0$ covers $Q\cap B(V_2,r_0)$. Choosing $\varepsilon<r_0\sin\delta$, every point of $Q\setminus(B(V_0,r_0)\cup B(V_2,r_0))$ lies in $\{y\le x\}$ (covered by the $k$ sectors near $V_0$) or $\{y\ge x\}$ (covered by the $k$ sectors near $V_2$). Letting $\delta\downarrow 0$ gives $\alpha_\lambda(Q)\le\frac{\pi}{4k}=\frac{\pi}{2n}$, matching \thm{main}. If $\lambda\notin\{(2k),(k,k)\}$, then $\lambda\notin\Lambda_n$ by \cor{lambda-class}, so the infimum is not attained.
+\end{proof}
+
+For general partitions $\lambda=(m_1,\dots,m_r)\vdash n$ ($m_1\ge\dots\ge m_r$), a single-vertex fan using $m_1$ lights gives $\alpha_\lambda(Q)\le\pi/(2m_1)$, an opposite-vertex diagonal split using $m_1$ and $m_2$ lights ($r\ge 2$) gives $\alpha_\lambda(Q)\le\pi/(4m_2)$, and clustering all but one group near $V_0$ while placing a single shielding light at $V_2$ yields $\alpha_\lambda(Q)\le\pi/(2(n-m_r))$ whenever $m_r=1$. Table~\ref{tab:partitions} summarizes the resulting bounds across representative partition families for $n=1,\dots,10$.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Multiplicity partition analysis for $n=1,\dots,10$ (representative families).}
+\label{tab:partitions}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Partition $\lambda\vdash n$ & $\lambda\in\Lambda_n$? & Value / bounds for $\alpha_\lambda(Q)$ & Basis \\
+\midrule
+$(n)$ ($n\ge 1$) & Yes & $\alpha_{(n)}=\frac{\pi}{2n}$ (attained) & Single-vertex fan (\prop{upper}, \thm{main}). \\
+$(k,k)$ ($n=2k$) & Yes & $\alpha_{(k,k)}=\frac{\pi}{4k}$ (attained) & Opposite-vertex diagonal split (\cor{lambda-class}). \\
+$(n-1,1)$ ($n\ge 3$) & No & $\alpha_{(n-1,1)}=\frac{\pi}{2(n-1)}$ (attained) & Exact strict gap (\thm{m1-gap}). \\
+$(1,\dots,1)$ ($n=2k\ge 4$) & No & $\alpha_{(1,\dots,1)}=\frac{\pi}{2n}$ (not attained) & Opposite-vertex clustering (\prop{collapse}(2)). \\
+$(1,\dots,1)$ ($n\ge 3$ odd) & No & $\frac{\pi}{2n}\le \alpha_{(1,\dots,1)}\le \frac{\pi}{2(n-1)}$ & Shielded clustering (\prop{collapse}(1)); $n=3$ is \conj{111}. \\
+$(n-2,2)$ ($n\ge 5$) & No & $\frac{\pi}{2n}\le \alpha_{(n-2,2)}\le \min\!\bigl(\frac{\pi}{2(n-2)},\frac{\pi}{8}\bigr)$ & Not in $\Lambda_n$ (\cor{lambda-class}); $n=4$ is $(2,2)\in\Lambda_4$. \\
+$(n-2,1,1)$ ($n\ge 4$) & No & $\frac{\pi}{2n}\le \alpha_{(n-2,1,1)}\le \frac{\pi}{2(n-1)}$ & Equality $\frac{\pi}{8}$ (not attained) at $n=4$ (\prop{collapse}(2)). \\
+Balanced $(k,\dots,k)$ ($r\ge 3$) & No & $\frac{\pi}{2rk}\le \alpha_\lambda\le \frac{\pi}{4k}$ & Equality $\frac{\pi}{2rk}$ (not attained) for even $r$ (\prop{collapse}(2)). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.25,font=\small]
+    \pgfmathsetmacro{\tth}{tan(30)}
+    \fill[mist] (0,0)--(1,0)--(1,\tth)--cycle;
+    \fill[sea] (0,0)--(1,\tth)--(1,1)--(\tth,1)--cycle;
+    \fill[mist] (0,0)--(\tth,1)--(0,1)--cycle;
+    \draw[beam] (1,\tth)--(0,0)--(\tth,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \src{(0,0)}{teal}\src{(1,1)}{rust}
+  \end{tikzpicture}\\[4pt]
+  {\small (a) $(3,1)$: $\alpha=\frac{\pi}{6}$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.25,font=\small]
+    \pgfmathsetmacro{\ta}{tan(35)}
+    \pgfmathsetmacro{\tb}{tan(70)}
+    \fill[mist] (0,0)--(1,0)--(1,\ta)--cycle;
+    \fill[sea] (0,0)--(1,\ta)--(1,1)--({1/\tb},1)--cycle;
+    \draw[beam] (0,0)--(1,\ta) (0,0)--({1/\tb},1);
+    \draw[rust,thick,dashed] (0,0)--(0.18,1);
+    \draw[rbeam] (1,1)--(0,0) (1,1)--(0.18,1);
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[arcmark] (.74,.74) arc (225:180:.37);
+    \node[rust,font=\footnotesize] at (.51,.84) {$\ge\frac{\pi}{4}$};
+    \src{(0,0)}{teal}\src{(1,1)}{rust}
+  \end{tikzpicture}\\[4pt]
+  {\small (b) $(2,1)$ obstruction}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=2.25,font=\small]
+    \fill[mist] (0,0)--(1,0)--(.5,.5)--cycle;
+    \fill[sea] (1,0)--(1,1)--(.5,.5)--cycle;
+    \fill[peach] (1,1)--(0,1)--(.5,.5)--cycle;
+    \fill[sand] (0,1)--(0,0)--(.5,.5)--cycle;
+    \draw[edge] (0,0) rectangle (1,1);
+    \draw[slate,thick] (0,0)--(1,1) (1,0)--(0,1);
+    \foreach \pt in {(0,0),(1,0),(1,1),(0,1)} {\src{\pt}{ink}}
+  \end{tikzpicture}\\[4pt]
+  {\small (c) $n=2$ arrangement ($4$ cells)}
+\end{minipage}
+\figtext{mult-and-f2}{(a) Optimal $(3,1)$ cover with aperture $\pi/6$: three lights at $V_0$ cover $Q$, while the fourth light at $V_2$ is redundant. (b) Obstruction for $(2,1)$ when $a<\pi/4$: any uncovered ray from $V_0$ (dashed) subtends angle $\ge\pi/4$ at every $P_2\neq V_0$. (c) The $4$-cell arrangement of the elementary $\pi/4$ vertex sectors for $n=2$.}
+\end{minipage}
+
+\begin{conjecture}\label{conj:111}
+For three pairwise distinct boundary sources, $\alpha_{(1,1,1)}(Q)=\pi/4$.
+\end{conjecture}
+Numerical grid searches over three-vertex placements $(V_0,V_1,V_2)$ confirm that no common aperture below $45^\circ$ covers $Q$, supporting \conj{111}, though a complete analytic proof for arbitrary distinct boundary triples remains open.
+
+\subheading{Computational audit of the $\mathbb{F}_2$ incidence discretization}
+Prior experimental work examined a linear system $Mx=\mathbf{1}$ over $\mathbb{F}_2$ associated with vertex sectors, reporting kernel dimension $5$ with $8$ weight-two solutions for $n=2$ and kernel dimension $3$ with $4$ weight-three solutions for $n=3$. To verify what this system counts, consider at each vertex $V_k\in\verts$ the $n$ elementary sectors of aperture $\pi/(2n)$ partitioning the inward right angle, yielding $4n$ candidate sectors whose $4(n-1)$ interior dividing rays partition $(0,1)^2$ into polygonal cells. Let $M$ be the binary cell-sector incidence matrix.
+
+Reconstructing $M$ computationally for $n=1,\dots,6$ (Table~\ref{tab:f2}) confirms the reported values for $n=2$ and $n=3$ and reveals a clean parity law: for odd $n$, $\dim\ker_{\mathbb{F}_2}(M)=3$ (spanned by differences of the $4$ single-vertex fans), whereas for even $n$, the two diagonal splits contribute $2$ additional independent null vectors, raising the nullity to $5$. Importantly, an $\mathbb{F}_2$-solution of $Mx=\mathbf{1}$ only enforces that each cell is covered an \emph{odd} number of times; verifying $Mx=\mathbf{1}$ over $\mathbb{R}$ confirms that every Hamming-weight-$n$ $\mathbb{F}_2$-solution in Table~\ref{tab:f2} is in fact an exact geometric partition. Nevertheless, $M$ restricts attention to $4n$ pre-selected vertex sectors; it is \thm{classification}, not the finite matrix audit, that establishes completeness across all continuous placements and orientations.
+Compare cells across each dividing ray away from intersections. In a kernel vector, adjacent coefficients at its vertex agree unless another ray coincides with it. Only diagonals coincide, and only for even $n$. Thus odd $n$ gives four fan coefficients with one sum constraint. Even $n$ gives eight half-fan coefficients, two independent equations equating jumps across the diagonals, and one independent constraint on a reference cell. These suffice since a generic path crosses one line at a time. The nullities are $3$ and $5$.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Computational audit of the $4n$-sector vertex-fan incidence matrix $M$ for $n=1,\dots,6$.}
+\label{tab:f2}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ & Cells & Columns ($4n$) & $\operatorname{rank}_{\mathbb{F}_2}(M)$ & $\dim\ker_{\mathbb{F}_2}(M)$ & $\mathbb{F}_2$ sols.\ (wt.\ $n$) & Exact covers (wt.\ $n$) \\
+\midrule
+$1$ & $1$  & $4$  & $1$  & $3$ & $4$ & $4$ (type $(1)$) \\
+$2$ & $4$  & $8$  & $3$  & $5$ & $8$ & $8$ (types $(2)$ and $(1,1)$) \\
+$3$ & $29$ & $12$ & $9$  & $3$ & $4$ & $4$ (type $(3)$) \\
+$4$ & $32$ & $16$ & $11$ & $5$ & $8$ & $8$ (types $(4)$ and $(2,2)$) \\
+$5$ & $93$ & $20$ & $17$ & $3$ & $4$ & $4$ (type $(5)$) \\
+$6$ & $84$ & $24$ & $19$ & $5$ & $8$ & $8$ (types $(6)$ and $(3,3)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\heading{6}{Rigidity, Quantitative Stability and Calibrated Measures}
+% ============================================================================
+The weighted inequality \eqref{eq:weighted} governs not only exact optima, but also near-optimal covers and the dual space of calibrated measures.
+
+\subheading{Quantitative vertex-concentration stability}
+If a cover has total aperture within $\varepsilon$ of $\pi/2$, almost all of its angular budget must concentrate near the four vertices.
+
+\begin{proposition}[Radial and Euclidean stability]\label{prop:euclid-stab}
+Let $\{S_1,\dots,S_n\}$ be an admissible cover of $Q=[0,1]^2$ with apices $P_i\in\partial Q$ and apertures $a_i\ge 0$ satisfying $\sum_{i=1}^n a_i \le \pi/2 + \varepsilon$ ($\varepsilon\ge 0$). Then:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $\displaystyle\sum_{i=1}^n \left(1 - \frac{\norm{P_i-O}}{\norm{V-O}}\right)a_i \le \varepsilon$, and for every $\eta\in(0,1)$,
+\begin{equation}\label{eq:markov-stab}
+  \sum_{i:\,\norm{P_i-O}\le (1-\eta)\norm{V-O}} a_i \le \frac{\varepsilon}{\eta}.
+\end{equation}
+\item In terms of the Euclidean distance $\dist(P_i,\verts)=\min_{V\in\verts}\norm{P_i-V}\in[0,\tfrac{1}{2}]$,
+\begin{equation}\label{eq:euclid-stab}
+  \sum_{i=1}^n \dist(P_i,\verts)\,a_i \le 2\varepsilon,
+\end{equation}
+so for every $\delta\in(0,\tfrac{1}{2}]$, the total aperture placed at distance at least $\delta$ from $\verts$ is at most $2\varepsilon/\delta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Subtracting \eqref{eq:weighted} from $\sum_{i=1}^n a_i\le\pi/2+\varepsilon$ gives $\sum_{i=1}^n(1-\norm{P_i-O}/\norm{V-O})a_i\le\varepsilon$, and Markov's inequality immediately yields \eqref{eq:markov-stab}. For (2), pass to $p_i=2(P_i-O)\in\partial[-1,1]^2$ with $R_i=\norm{p_i}\in[1,\sqrt{2}]$. By symmetry write $p_i=(x,-1)$ with $x\in[-1,1]$, so $\dist(P_i,\verts)=\frac{1}{2}(1-|x|)$ and $2-R_i^2=1-x^2=(1-|x|)(1+|x|)\ge 1-|x|=2\dist(P_i,\verts)$. Since $R_i\le\sqrt{2}$,
+\[
+  1 - \frac{\norm{P_i-O}}{\norm{V-O}} = 1 - \frac{R_i}{\sqrt{2}} = \frac{2-R_i^2}{\sqrt{2}(\sqrt{2}+R_i)} \ge \frac{2-R_i^2}{4} \ge \frac{1}{2}\dist(P_i,\verts).
+\]
+Multiplying by $a_i$ and summing proves \eqref{eq:euclid-stab}, and Markov's inequality gives the tail bound (\fig{stability}).
+\end{proof}
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{0.41\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=3.55,font=\small]
+    \fill[mist] (0,0) rectangle (1,1);
+    \fill[white] (.5,.5) circle (.622);
+    \draw[slate,dashed,thick] (.5,.5) circle (.622);
+    \draw[edge] (0,0) rectangle (1,1);
+    \foreach \vx/\vy/\ax/\ay/\bx/\by in {
+      0/0/0/.13/.13/0,
+      1/0/1/.13/.87/0,
+      1/1/1/.87/.87/1,
+      0/1/0/.87/.13/1%
+    }{
+      \draw[teal,line width=2.2pt] (\ax,\ay)--(\vx,\vy)--(\bx,\by);
+    }
+    \fill[peach,opacity=.45] (.09,0)--(1,0)--(1,.93)--cycle;
+    \draw[rbeam] (.09,0)--(1,.93);
+    \src{(.09,0)}{rust}
+    \fill[ink] (.5,.5) circle (.55pt) node[below right=1pt,font=\footnotesize] {$O$};
+    \draw[slate,->,thin] (.5,.5)--({.5+.622*cos(145)},{.5+.622*sin(145)});
+    \node[slate,font=\footnotesize,above right=-2pt] at (.16,.72) {$(1-\eta)\frac{\sqrt{2}}{2}$};
+  \end{tikzpicture}\\[5pt]
+  {\small (a) Vertex-concentration zone}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \begin{axis}[
+      width=7.1cm, height=4.8cm,
+      axis lines=left,
+      xlabel={$\delta=\dist(P,\verts)$},
+      ylabel={$1-\frac{\norm{P-O}}{\norm{V-O}}$},
+      xmin=0, xmax=0.53,
+      ymin=0, ymax=0.33,
+      xtick={0,0.25,0.5},
+      ytick={0,0.1,0.2,0.3},
+      grid=major,
+      grid style={slate!18,thin},
+      every axis label/.style={font=\small},
+      tick label style={font=\footnotesize},
+    ]
+      \addplot[teal,very thick,domain=0:0.5,samples=80]
+        {1 - sqrt((0.5-x)^2 + 0.25)/(sqrt(2)/2)};
+      \addplot[rust,dashed,thick,domain=0:0.5] {0.5*x};
+      \node[teal,anchor=south east,font=\footnotesize] at (axis cs:0.49,0.285) {exact};
+      \node[rust,anchor=north west,font=\footnotesize] at (axis cs:0.22,0.10) {$\delta/2$};
+    \end{axis}
+  \end{tikzpicture}\\[5pt]
+  {\small (b) Deficit lower bound}
+\end{minipage}
+\figtext{stability}{(a) In a cover with excess $\varepsilon$, sources outside the teal vertex zones $\norm{P-O}>(1-\eta)\norm{V-O}$ carry total aperture at most $\varepsilon/\eta$. (b) Exact radial deficit along an edge compared with the linear lower bound $\frac{1}{2}\dist(P,\verts)$ of \prop{euclid-stab}.}
+\end{minipage}
+
+\subheading{Duality and non-radial extremal calibrated measures}
+\begin{definition}[Angularly calibrated measures]
+Let $\calclass(Q)$ be the set of all finite positive Borel measures $\mu$ on $Q$ such that $\mu(S\cap Q)\le a$ for every closed sector $S$ with apex $P\in\partial Q$ and aperture $a\in[0,2\pi]$. Set $\calmeas(Q):=\sup_{\mu\in\calclass(Q)}\mu(Q)$, and call $\mu\in\calclass(Q)$ \emph{extremal} if $\mu(Q)=\calmeas(Q)$.
+\end{definition}
+
+\begin{theorem}[Strong duality and structural properties of $\calclass(Q)$]\label{thm:duality}
+For the square $Q$, strong duality holds: $\calmeas(Q)=\angcost(Q)=\pi/2$. Moreover, $\calclass(Q)$ is a convex, weak-$*$ compact set of finite Radon measures on $Q$, and every extremal measure $\mu\in\calclass(Q)$ satisfies $\mu(S\cap Q)=a$ for every closed sector $S$ of aperture $a$ at any vertex $V\in\verts$ contained in the closed inward quadrant at $V$, while assigning measure zero to every line segment in $Q$.
+\end{theorem}
+\begin{proof}
+Weak duality $\calmeas(Q)\le\angcost(Q)$ follows directly from subadditivity of any $\mu\in\calclass(Q)$ over any admissible cover, while the radial measure of \prop{total-mass} belongs to $\calclass(Q)$ by \eqref{eq:sector-bound} and attains $\mu(Q)=\pi/2=\angcost(Q)$.
+
+Convexity of $\calclass(Q)$ is immediate, and every $\mu\in\calclass(Q)$ satisfies $\mu(Q)\le\pi/2$. Let $\mu_k\in\calclass(Q)$ converge weak-$*$ to a finite positive Radon measure $\mu$ on $Q$. For any open sector $S^\circ=\{P+t(\cos\theta,\sin\theta):t>0,\,\theta\in(\phi,\phi+b)\}$ with $P\in\partial Q$ and $b\in(0,2\pi)$, the set $S^\circ\cap Q$ is open in $Q$, so lower semicontinuity of weak-$*$ convergence on open sets gives $\mu(S^\circ\cap Q)\le\liminf_k\mu_k(S^\circ\cap Q)\le b$. In particular, for any $P\in\partial Q$, choosing a distinct boundary point $P'\in\partial Q\setminus\{P\}$ and enclosing $P$ in open sectors at $P'$ of aperture $\delta\downarrow 0$ yields $\mu(\{P\})=0$. Now let $S=S(P,\phi,a)$ be any closed boundary sector. If $a=2\pi$, then $\mu(S\cap Q)=\mu(Q)\le\pi/2<2\pi$. If $a\in[0,2\pi)$, then $(S\setminus\{P\})\cap Q=\bigcap_{\delta>0}(S^\circ_\delta\cap Q)$ where $S^\circ_\delta$ is the open sector at $P$ of aperture $\min(a+\delta,2\pi)$ centered on $S$, so $\mu(S\cap Q)=\mu((S\setminus\{P\})\cap Q)\le\lim_{\delta\downarrow 0}(a+\delta)=a$. Thus $\calclass(Q)$ is weak-$*$ closed and hence weak-$*$ compact by Banach--Alaoglu.
+
+If $\mu\in\calclass(Q)$ is extremal and $S$ is a closed sector of aperture $a$ at $V\in\verts$ contained in the closed inward quadrant at $V$, its complement in that quadrant is covered by at most two closed sectors of total aperture $\pi/2-a$, so $\pi/2=\mu(Q)\le\mu(S\cap Q)+(\pi/2-a)$, forcing $\mu(S\cap Q)=a$. Finally, any line segment $L\subset Q$ extends to a line meeting $\partial Q$ at some point $P$, so $L$ lies inside a zero-aperture sector at $P$ and therefore $\mu(L)=0$.
+\end{proof}
+
+Although \thm{abel-unique} establishes uniqueness of $\rho$ among radial $L^1(D)$ densities, the full extremal face $\{\mu\in\calclass(Q):\mu(Q)=\pi/2\}$ is infinite-dimensional: $C^1$ non-radial extremal calibrated densities exist.
+
+\begin{theorem}[Existence of non-radial extremal calibrated densities]\label{thm:nonradial}
+There exists an infinite-dimensional convex family of strictly positive, non-radial densities $\tilde{\rho}\in L^1(D)$ on the inscribed disk $D\subset[-1,1]^2$ such that $\tilde{\mu}(\mathrm{d}z)=\tilde{\rho}(z)\dd z\in\calclass([-1,1]^2)$ and $\tilde{\mu}(D)=\pi/2$.
+\end{theorem}
+\begin{proof}
+Fix $r_0=1/2$, and for each integer $d\ge 1$ let $\mathcal{P}_d$ denote the space of $D_4$-invariant real polynomials $P(x,y)$ of total degree at most $2d$ (symmetric polynomials in $x^2,y^2$ of degree at most $d$ in $(x^2,y^2)$). Its dimension is
+\[
+  \dim\mathcal{P}_d = \sum_{k=0}^d \left(\lfloor k/2\rfloor + 1\right) = \left\lfloor\frac{(d+2)^2}{4}\right\rfloor,
+\]
+which grows quadratically in $d$. For each $P\in\mathcal{P}_d$, define the $C^1$ compactly supported perturbation
+\[
+  h_P(z) := P(z)\bigl(r_0^2-\norm{z}^2\bigr)^2\,\mathbf{1}_{B(0,r_0)}(z).
+\]
+Fix the vertex $V_0=(-1,-1)$ and a unit direction $u=(\cos\theta,\sin\theta)$ intersecting $B(0,r_0)$. Putting $s_0=-\langle V_0,u\rangle=\cos\theta+\sin\theta$ and $b_0^2=r_0^2-2+s_0^2>0$, parameterize the chord of $B(0,r_0)$ by $z(\tau)=V_0+(s_0+\tau)u$ for $\tau\in(-b_0,b_0)$. Because each coordinate of $z(\tau)$ is a polynomial of degree at most $2$ in $(\cos\theta,\sin\theta)$ and degree $1$ in $\tau$, expanding $(s_0+\tau)P(z(\tau))$ in powers of $\tau$ and integrating term by term using $\int_{-b_0}^{b_0}\tau^{2k}(b_0^2-\tau^2)^2\dd\tau = c_k b_0^{2k+5}$ (with odd powers vanishing) gives
+\[
+  J_{h_P}(V_0,u) := \int_0^\infty t\,h_P(V_0+tu)\dd t = b_0^5\,Q_P(\cos\theta,\sin\theta),
+\]
+where $Q_P(\cos\theta,\sin\theta)$ is a trigonometric polynomial in $\theta$ of degree at most $4d+1$. The space of trigonometric polynomials of degree at most $4d+1$ has dimension $8d+3$. Since $\lfloor(d+2)^2/4\rfloor > 8d+3$ for all $d\ge 29$, the linear map $P\mapsto Q_P$ has a kernel of arbitrarily large dimension as $d\to\infty$.
+
+For any $P$ in the kernel of $P\mapsto Q_P$, the perturbation $h=h_P$ satisfies $J_h(V_0,u)=0$ for all $u\in S^1$, and by $D_4$-invariance, $J_h(V_k,u)=0$ for all four vertices $V_k\in\verts$ and all $u\in S^1$. Integrating $J_h(V_0,u_\theta)=0$ over $\theta\in[0,\pi/2]$ gives $\int_D h(z)\dd z=0$. Moreover, if $h$ is nonzero it cannot be radial, as \thm{abel-unique} would then force $h\equiv 0$.
+
+Because $h\in C_c^1(\mathbb{R}^2)$ is supported at distance at least $1/2$ from $\partial[-1,1]^2$, the map $(p,u)\mapsto J_h(p,u)$ is $C^1$ on $(\mathbb{R}^2\setminus\overline{B(0,1/2)})\times S^1$. Applying the mean value theorem along the edge connecting $p\in\partial[-1,1]^2$ to its nearest vertex $V_k\in\verts$ gives a constant $L_h<\infty$ such that $|J_h(p,u)|\le L_h\dist(p,\verts)$ for all $(p,u)\in\partial[-1,1]^2\times S^1$. On the other hand, if a ray $(p,u)$ misses $B(0,1/2)$, then $J_h(p,u)=0$; if it meets $B(0,1/2)$, then it enters $D$ with $d<1/2$, and \lem{moment} together with $2-R^2\ge\dist(p,\verts)$ on $[-1,1]^2$ (from \prop{euclid-stab}) gives
+\[
+  1 - J_\rho(p,u) = \frac{2-R^2}{(2-d^2)\bigl(1+\sqrt{(R^2-d^2)/(2-d^2)}\bigr)} \ge \frac{2-R^2}{4} \ge \frac{1}{4}\dist(p,\verts).
+\]
+
+Since $\dim\ker(P\mapsto Q_P)\to\infty$ as $d\to\infty$, we may choose a linearly independent sequence $\{h_k\}_{k=1}^\infty$ of such perturbations normalized so that $\norm{h_k}_\infty\le 1$ and $L_{h_k}\le 1$ for every $k\ge 1$. Fix $0<c_0<\eta<\min\bigl(\frac{1}{2\pi},\frac{1}{4}\bigr)$ and define the infinite-dimensional convex family
+\[
+  \mathcal{F} := \Bigl\{\rho + c_0 h_1 + \sum_{k=2}^N c_k h_k : N\ge 2,\ c_k\ge 0,\ c_0+\sum_{k=2}^N c_k\le\eta\Bigr\}.
+\]
+For every $\tilde{\rho}=\rho+h\in\mathcal{F}$, the triangle inequality gives $\norm{h}_\infty\le\eta<(2\pi)^{-1}=\inf_D\rho$ (so $\tilde{\rho}>0$ strictly everywhere on $D$) and $L_h\le\eta<1/4$ (so $J_{\tilde{\rho}}(p,u)=J_\rho(p,u)+J_h(p,u)\le 1$ for all $(p,u)\in\partial[-1,1]^2\times S^1$). Furthermore $\int_D\tilde{\rho}(z)\dd z=\pi/2$, polar integration over any boundary sector yields $\tilde{\mu}\in\calclass([-1,1]^2)$, and $h\neq 0$ (since $c_0>0$ and $\{h_k\}$ is linearly independent), so every $\tilde{\rho}\in\mathcal{F}$ is non-radial.
+\end{proof}
+
+% ============================================================================
+\heading{7}{Open Problems}
+% ============================================================================
+Several questions about the square remain open beyond the results established above.
+
+\begin{openproblem}[General multiplicity partitions]\label{prob:general-lambda}
+Determine $\alpha_\lambda(Q)$ for partitions $\lambda\vdash n$ not covered by \cor{lambda-class}, \thm{m1-gap}, and \prop{collapse}. In particular, prove \conj{111} ($\alpha_{(1,1,1)}(Q)=\pi/4$) and characterize precisely which partitions $\lambda\notin\Lambda_n$ exhibit a strict gap $\alpha_\lambda(Q)>\pi/(2n)$ versus non-attained collapse $\alpha_\lambda(Q)=\pi/(2n)$.
+\end{openproblem}
+
+\begin{openproblem}[Odd distinct sources and separated sources]\label{prob:asymptotics}
+For odd $n\ge 5$, determine whether $\alpha_{(1,\dots,1)}(Q)$ equals $\pi/(2n)$ or stays strictly above it. More generally, determine the exact behavior of $\alpha_n(Q;\delta)$ when pairwise distinct sources must satisfy a minimum separation $\norm{P_i-P_j}\ge\delta>0$.
+\end{openproblem}
+
+\begin{openproblem}[Extremal radial measures charging the corners]\label{prob:radial-all-Q}
+\thm{abel-unique} establishes uniqueness of $\rho$ among radial $L^1$ densities supported on $D$. Does there exist any radial extremal calibrated measure $\mu\in\calclass([-1,1]^2)$ assigning positive mass to $[-1,1]^2\setminus\overline{D}$?
+\end{openproblem}
+
+\begin{openproblem}[Singular extremal calibrated measures]\label{prob:singular}
+\thm{duality} excludes atoms and line segments from carrying positive mass, and smooth curves with nonzero curvature fail calibration near tangent rays. Do there exist extremal calibrated measures in $\calclass(Q)$ that are singular with respect to two-dimensional Lebesgue measure?
+\end{openproblem}
+
+\begin{openproblem}[Purely geometric proof of \thm{main}]\label{prob:geom-proof}
+Find an elementary geometric or combinatorial proof of $\alpha_n(Q)=\pi/(2n)$ for all $n\ge 3$ that avoids measure-theoretic integration and Abel inversion.
+\end{openproblem}
+
+\begin{openproblem}[Quantitative stability of optimal configurations]\label{prob:orient-stab}
+\prop{euclid-stab} bounds the distance of sources to $\verts$ in terms of the angular excess $\varepsilon$. Establish a sharp quantitative stability bound measuring the distance (in symmetric-difference area of sectors or source-orientation parameters) from a cover of aperture $\frac{\pi}{2n}+\varepsilon$ to the finite set of $4$ (odd $n$) or $8$ (even $n$) optimal configurations of \cor{finite-enum}.
+\end{openproblem}
+
+\begin{openproblem}[Restricted boundary subsets]\label{prob:restricted}
+Given a closed subset $\Gamma\subset\partial Q$ (such as a single edge, two adjacent edges, or $\partial Q$ minus $\delta$-neighborhoods of $\verts$), determine $\angcost(Q;\Gamma)$ and $\alpha_n(Q;\Gamma)$ when all sources are restricted to $\Gamma$.
+\end{openproblem}
+
+% ============================================================================
+\heading{8}{Concluding Remarks and Declaration on the Use of Artificial Intelligence}
+% ============================================================================
+The illumination of the unit square illustrates how an elementary planar covering problem naturally calls forth analytic tools of increasing depth. Once $n\ge 3$, finite-point obstructions give way to measure-theoretic calibration; demanding exact calibration from the vertices reduces the construction to an Abel integral equation whose unique radial solution on the inscribed disk simultaneously yields the sharp weighted inequality, complete geometric classification of optimal covers, strict multiplicity gaps, Euclidean stability, and strong duality—while leaving behind a rich infinite-dimensional face of non-radial extremal measures.
+
+\subheading{Declaration on the use of artificial intelligence}
+This article was developed with substantial assistance from artificial intelligence systems, documented transparently as follows. The original problem formulation, the conjecture $\alpha_n(Q)=\pi/(2n)$, the radial density \eqref{eq:density}, the weighted angular inequality \eqref{eq:weighted}, and the initial multiplicity framework originate from the author's earlier manuscript \emph{Angular Illumination of the Square, Convex Polygons, and Polyhedra} (M.H.\ Alberto). Artificial intelligence models were used extensively during the reconstruction, extension, and critical revision of this work: \emph{Astra~6.3} (in its High and Medium modalities) assisted with mathematical exploration, proof strategies, analytical calculations (including Abel inversion, optimal-cover classification, multiplicity gap proofs, and non-radial perturbation constructions), and referee-level auditing, while \emph{Sol~6.2 Instant} assisted with rapid technical queries and structural organization. Symbolic and numerical scripts in Python (SymPy, NumPy, SciPy) were used to audit the $\mathbb{F}_2$ incidence matrices and verify integrals and perturbation bounds; every theorem, proposition, lemma, and corollary in the text is proved analytically.
+
+The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted inequality, vertex localization, the common optimum and the $(k,k)$ construction. The formal density is multiplied by $\pi$, which cancels in the bound. The full classification, Abel uniqueness, multiplicity gaps, collapse, stability and calibrated-measure theory remain analytical arguments. The author assumes responsibility for the mathematical content.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+
+\bibitem{Alegria2026}
+C. Alegr\'ia, I. Mantas, E. Papadopoulou, M. Savi\'c, C. Seara, and M. Suderland.
+\href{https://doi.org/10.1007/s00453-025-01368-y}{The Voronoi diagram of rotating rays with applications to floodlight illumination}.
+\emph{Algorithmica} \textbf{88} (2026), article~27.
+\href{https://arxiv.org/abs/2304.11429v1}{arXiv:2304.11429v1}.
+
+\bibitem{Bose1997}
+P. Bose, L. J. Guibas, A. Lubiw, M. Overmars, D. Souvaine, and J. Urrutia.
+\href{https://doi.org/10.1142/S0218195997000090}{The floodlight problem}.
+\emph{International Journal of Computational Geometry \& Applications} \textbf{7} (1997), 153--163.
+
+\bibitem{EOUX1995}
+V. Estivill-Castro, J. O'Rourke, J. Urrutia, and D. Xu.
+[Illumination of polygons with vertex lights].
+\emph{Information Processing Letters} \textbf{56} (1995), no.~1, 9--13.
+
+\bibitem{EU1995}
+V. Estivill-Castro and J. Urrutia.
+\href{https://doi.org/10.1007/3-540-60220-8_51}{Two-floodlight illumination of convex polygons}.
+In \emph{Algorithms and Data Structures (WADS 1995)}, Lecture Notes in Computer Science \textbf{955}, Springer, 1995, 62--73.
+
+\bibitem{Gorenflo1991}
+R. Gorenflo and S. Vessella.
+\emph{Abel Integral Equations: Analysis and Applications}.
+Lecture Notes in Mathematics \textbf{1461}, Springer-Verlag, Berlin, 1991.
+
+\bibitem{OSS1995}
+J. O'Rourke, T. Shermer, and I. Streinu.
+\href{https://cccg.ca/proceedings/1995/Paper26.pdf}{Illuminating convex polygons with vertex floodlights}.
+In \emph{Proceedings of the 7th Canadian Conference on Computational Geometry (CCCG 1995)}, 1995, 151--156.
+
+\bibitem{Urrutia2000}
+J. Urrutia.
+Art gallery and illumination problems.
+In J.-R. Sack and J. Urrutia (eds.), \emph{Handbook of Computational Geometry}, Elsevier, Amsterdam, 2000, 973--1027.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
