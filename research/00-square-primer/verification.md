@@ -27,4 +27,4 @@ Run [grid.py](experiments/grid.py) with Python 3. The two fixed direction interv
 
 The fan and diagonal split exhibit covers. The rings visualize the radial density qualitatively. The displaced sources in Figure 18 illustrate a limit. A proof that the small perturbations actually cover the entire square needs a uniform angular estimate, given in the [review of ACMGI-001](../01-square-illumination/notes/review.md).
 
-The explanatory paper has no separate Lean build. Its formal dependencies are listed in the [main proof entry point](../01-square-illumination/lean/Iluminacion.lean).
+The explanatory paper has no separate Lean build. Its formal dependencies are listed in the [main proof entry point](../01-square-illumination/lean/ACMGI.lean).

@@ -1,9 +1,9 @@
-name = "iluminacion"
+name = "acmgi"
 version = "0.1.0"
-defaultTargets = ["Iluminacion"]
+defaultTargets = ["ACMGI"]
 
 [[lean_lib]]
-name = "Iluminacion"
+name = "ACMGI"
 
 [[require]]
 name = "mathlib"

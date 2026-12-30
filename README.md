@@ -17,7 +17,7 @@ If you had six lights to illuminate an entire square, would you put them togethe
 | ID | Article | PDF | Verification |
 | --- | --- | --- | --- |
 | ACMGI-000 | [How Much Light Does a Square Need?](research/00-square-primer/) | [Read PDF](research/00-square-primer/paper.pdf) | [Worked checks](research/00-square-primer/verification.md) |
-| ACMGI-001 | [Angular Illumination of the Square](research/01-square-illumination/) | [Read PDF](research/01-square-illumination/paper.pdf) | [Proof review](research/01-square-illumination/notes/review.md) · [Lean 4](research/01-square-illumination/lean/Iluminacion.lean) |
+| ACMGI-001 | [Angular Illumination of the Square](research/01-square-illumination/) | [Read PDF](research/01-square-illumination/paper.pdf) | [Proof review](research/01-square-illumination/notes/review.md) · [Lean 4](research/01-square-illumination/lean/ACMGI.lean) |
 | ACMGI-002 | [Angular Illumination of Convex Polygons](research/02-convex-polygons/) | Planned | Pending |
 
 Start with **ACMGI-000** for twenty figures, worked examples and a [grid experiment](research/00-square-primer/experiments/grid.py). **ACMGI-001** develops the measure on the inscribed disk and studies the geometry of equality.

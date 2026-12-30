@@ -6,17 +6,29 @@ The principal geometric result is the weighted bound. Two downstream questions r
 
 ## Checked by Lean
 
-The entry point [Iluminacion.lean](../lean/Iluminacion.lean) reports the dependencies of thirteen results. The proofs use the standard Lean principles of propositional extensionality, classical choice and quotient soundness.
+The [root module](../lean/ACMGI.lean) imports the proofs and prints their logical dependencies. Run `lake build` inside `lean`, then `lake env lean ACMGI.lean` to repeat the audit. The [recorded output](axioms.txt) uses only propositional extensionality, classical choice and quotient soundness.
 
-| Claim | Declaration in Luz |
-| --- | --- |
-| Weighted lower bound and total aperture inequality | suma_ponderada, suma_angular |
-| Positive lights in equality cases have vertex sources | solo_vertices |
-| Lower bound for each partition and common optimum | cota_familia, minimo_particiones, conjetura |
-| Opposite pair of equal multiplicities | optimo_doble |
-| Small cases | uno, dos, tres, cuatro |
+All names below belong to the namespace `ACMGI`. Points are complex numbers and angles are in radians. A light includes its apex. A partition labels positive blocks whose sizes sum to the number of lamps. The equivalence in `HasPattern` allows arbitrary reordering while requiring different blocks to have distinct origins. An `IsLeast` statement includes a feasible witness. An equality involving `alphaFor` alone concerns an infimum.
 
-The formal density is scaled by π. The declaration clasificacion assigns configurations to multiplicity families. It does not prove the classification of optimal covers in Section 5.
+| Scope | Declarations | Proof |
+| --- | --- | --- |
+| Weighted inequality and vertex localization | `weighted_bound`, `only_vertices` | [Rigidity](../lean/ACMGI/Rigidity.lean) |
+| Common optimum and small cases | `square_optimum`, `one_light` through `four_lights` | [Optimum](../lean/ACMGI/Optimum.lean) |
+| Equal groups at opposite vertices | `balanced_optimum` | [Opposite](../lean/ACMGI/Opposite.lean) |
+| 5.5, including attainment | `two_origin_bound`, `two_origin_minimum`, `two_origin_optimum` | [TwoOrigins](../lean/ACMGI/TwoOrigins.lean) |
+| 5.8, sufficient direction | `balanced_infimum` | [Balanced](../lean/ACMGI/Balanced.lean) |
+| 5.9, including attainment | `four_visits`, `three_distinct_minimum`, `three_distinct_optimum` | [Visits](../lean/ACMGI/Visits.lean) |
+| Distinct sources, upper bound and limit | `distinct_upper`, `distinct_asymptotic` | [Distinct](../lean/ACMGI/Distinct.lean) |
+| 6.1, both estimates | `radial_stability`, `euclidean_stability` | [Stability](../lean/ACMGI/Stability.lean) |
+| Primal and dual attainment and equality | `total_minimum`, `dual_maximum`, `strong_duality` | [Duality](../lean/ACMGI/Duality.lean) |
+
+### Proof routes and limits
+
+The chord and ray integrals bound the mass of a sector by its aperture times the normalized distance factor. Summing over a cover and using that each factor is at most one yields the total bound. Equality forces every positive beam to have factor one. The corner fan reaches the bound for every positive number of lights. The intermediate density is scaled by π. Dividing the transported measure by π gives a calibrated measure of mass π/2. Subadditivity bounds any calibrated mass by any covering cost, so both extrema agree.
+
+For a balanced partition, assign whole blocks to the two ends of a diagonal. Each point has a supplying lamp whose apex differs from that point. Widening the beams gives an open neighborhood of valid perturbations at each point. Compactness of the square gives one tolerance for all points. Separate the blocks along horizontal edges within this tolerance and let the widening tend to zero. For distinct sources use a fan of n lamps and one extra lamp aimed back at its apex. Multiplying the resulting upper bound by n+1 gives (π/2)(1+1/n), which tends to the universal lower bound.
+
+**Remaining work.** The chord calculation does not establish signed Abel uniqueness. Vertex localization does not classify transitions or count all equality cases. The alternative proof of 5.5 bypasses the standalone angular lemma 5.4. General nonattainment and the necessity direction of 5.8 still require proofs. Dual attainment leaves the structural properties of maximizers and the infinite-dimensional perturbation argument open in Lean. The incidence experiments remain separate.
 
 ## Analytical checks and revisions
 
@@ -26,7 +38,7 @@ The formal density is scaled by π. The declaration clasificacion assigns config
 * Section 6. The squared cutoff gives a globally C¹ perturbation supported in the closed half-radius disk. Its support can touch the circle. The proof only needs bounded derivatives away from the source locations. The dimension estimate for d ≥ 29 suffices without the undocumented symbolic computation at d=4.
 * The weighted deficit gives the radial estimate by summation. The Euclidean factor two follows from 1−R/√2 ≥ (1−|x|)/4 on a normalized edge. The duality proof uses outer angular approximations and the absence of atoms at apices.
 
-These checks are analytical. The new arguments in Sections 3, 5 and 6 have no complete Lean formalization here. Historical attribution, AI disclosures and bibliographic priority have not been independently verified.
+These checks are analytical. Historical attribution, AI disclosures and bibliographic priority have not been independently verified.
 
 ## Equality and transition chords
 
@@ -44,13 +56,15 @@ Theorem 5.5 proves a necessary disjunction even when individual apertures differ
 
 The important point is that the second group need not form a single sector. Delete the at most one missed ray from the first source that passes through the second. Every remaining missed segment avoids the second source and maps continuously to its direction circle. The segment is covered by the second group up to its endpoints by closedness. All images contain the common direction back to the first origin, so they fit in one connected component of the angular union. If $B<45^\circ$, this is a proper arc of length below $45^\circ$. Lemma 5.4 rules out that arc for a vertex first origin and for an open-edge first origin separately.
 
+Lean uses a different argument. If the first group costs less than a right angle, every available inward quadrant contains a missed direction avoiding the second apex. The resulting segments reach two opposite sides. Otherwise choose one unreached side in each coordinate. The first apex belongs to the reachable set, so the quadrant pointing toward both chosen sides is available, a contradiction. Two such segments meet at the first apex. Their union is connected and avoids the second apex. Distance from one endpoint bearing takes every value up to the angular separation of the endpoints. Each second-group beam contributes an interval of length at most its aperture by the triangle inequality. The endpoints on opposite sides subtend at least a quarter of a straight angle, giving the required bound.
+
 For equal apertures $a$ this gives $ma\ge90^\circ$ or $ka\ge45^\circ$. Full fans and diagonal splits attain the smaller threshold. The switch occurs at $m=2k$. The formula assumes that the two source positions can be chosen. A fixed pair need not realize the bound.
 
 ## Three distinct sources
 
 Theorem 5.9 resolves the three-source question in the earlier draft. The previous review restricted the counting argument to vertex sources. That restriction was unnecessary. The circumcircle argument in Section 2 applies at any boundary point distinct from the two target vertices. For example, on the edge opposite a target side, the viewing angle is $\arctan t+\arctan(1-t)\ge45^\circ$ for $0\le t\le1$.
 
-Count only pairs consisting of a light and a vertex different from its own origin. With apertures below $45^\circ$ each light contributes at most one pair. At a vertex occupied by a single lamp, an external beam must reach the vertex or the single lamp would have to cover a full quarter disk by itself. Consequently at least four pairs are necessary. Three lights cannot do this. Two opposite $45^\circ$ lights and any third distinct light of the same aperture attain the bound. This proof and the two-origin argument are analytical and have not been checked in Lean.
+Count only pairs consisting of a light and a vertex different from its own origin. With apertures below $45^\circ$ each light contributes at most one pair. At a vertex occupied by a single lamp, an external beam must reach the vertex or the single lamp would have to cover a full quarter disk by itself. Consequently at least four pairs are necessary. Three lights cannot do this. Two opposite $45^\circ$ lights and any third distinct light of the same aperture attain the bound. The formal proof uses the opposite-side estimate for any pair of distinct target corners.
 
 ## Theorem 5.8 — Balanced partitions
 

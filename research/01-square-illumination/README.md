@@ -8,10 +8,10 @@ For $n$ lights at boundary points of a square, the minimum common aperture is $\
 
 | Question | Method | Evidence |
 | --- | --- | --- |
-| How small can the angles be? | Weighted disk measure | [Lean](lean/Iluminacion/Rigidez.lean) |
+| How small can the angles be? | Weighted disk measure | [Lean](lean/ACMGI/Rigidity.lean) |
 | Which configurations attain equality? | Transition chords | [Analytical review](notes/review.md#equality-and-transition-chords) |
-| What if two origins carry $m\ge k$ lights? | Project all missing segments from the second point | [Theorem 5.5](notes/review.md#two-origin-formula) |
-| What if all three sources are distinct? | Count visits to the four corners | [Theorem 5.9](notes/review.md#three-distinct-sources) |
+| What if two origins carry $m\ge k$ lights? | Project all missing segments from the second point | [Theorem 5.5](lean/ACMGI/TwoOrigins.lean) |
+| What if all three sources are distinct? | Count visits to the four corners | [Theorem 5.9](lean/ACMGI/Visits.lean) |
 | Can distinct origins merge in the limit? | Compactness and a local corner test | [Balanced partitions](notes/review.md#theorem-58--balanced-partitions) |
 | What does the binary incidence matrix count? | Cell clipping and elimination | [Python](experiments/incidence.py) |
 | Can calibration survive a non-radial perturbation? | Polynomial moments | [Exact rational check](experiments/kernel.py) |
@@ -27,4 +27,4 @@ python experiments/incidence.py
 python experiments/kernel.py
 ```
 
-Lean and Mathlib are pinned to 4.28.0. The original Spanish identifiers in the Lean sources are mapped to English mathematical statements in the review. The two Python scripts depend only on the standard library.
+Lean and Mathlib are pinned to 4.28.0. The [verification guide](notes/review.md#checked-by-lean) maps English declarations to the manuscript and records outstanding claims. The two Python scripts depend only on the standard library.
