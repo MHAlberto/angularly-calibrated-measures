@@ -38,7 +38,21 @@ An interior point of another sector on the chord would force open overlap on the
 
 Two adjacent vertices would then supply half-disks meeting in an open quarter-disk. Opposite vertices must supply complementary halves. This proves the two geometric types. For even $n$ the two diagonals and two assignments of halves give four splits, in addition to four fans. For odd $n$ the halves would require a nonintegral number of lights.
 
-## Theorem 5.7 — Balanced partitions
+## Two-origin formula
+
+Theorem 5.5 proves a necessary disjunction even when individual apertures differ. If the totals at the two distinct origins are $A$ and $B$, then $A\ge90^\circ$ or $B\ge45^\circ$. The labels may be exchanged.
+
+The important point is that the second group need not form a single sector. Delete the at most one missed ray from the first source that passes through the second. Every remaining missed segment avoids the second source and maps continuously to its direction circle. The segment is covered by the second group up to its endpoints by closedness. All images contain the common direction back to the first origin, so they fit in one connected component of the angular union. If $B<45^\circ$, this is a proper arc of length below $45^\circ$. Lemma 5.4 rules out that arc for a vertex first origin and for an open-edge first origin separately.
+
+For equal apertures $a$ this gives $ma\ge90^\circ$ or $ka\ge45^\circ$. Full fans and diagonal splits attain the smaller threshold. The switch occurs at $m=2k$. The formula assumes that the two source positions can be chosen. A fixed pair need not realize the bound.
+
+## Three distinct sources
+
+Theorem 5.9 resolves the three-source question in the earlier draft. The previous review restricted the counting argument to vertex sources. That restriction was unnecessary. The circumcircle argument in Section 2 applies at any boundary point distinct from the two target vertices. For example, on the edge opposite a target side, the viewing angle is $\arctan t+\arctan(1-t)\ge45^\circ$ for $0\le t\le1$.
+
+Count only pairs consisting of a light and a vertex different from its own origin. With apertures below $45^\circ$ each light contributes at most one pair. At a vertex occupied by a single lamp, an external beam must reach the vertex or the single lamp would have to cover a full quarter disk by itself. Consequently at least four pairs are necessary. Three lights cannot do this. Two opposite $45^\circ$ lights and any third distinct light of the same aperture attain the bound. This proof and the two-origin argument are analytical and have not been checked in Lean.
+
+## Theorem 5.8 — Balanced partitions
 
 **Necessary condition.** Label the blocks before passing to the limit. Their locations belong to a finite product of compact boundaries and the light axes belong to a finite product of circles. For a chosen subsequence the function
 
@@ -57,9 +71,7 @@ If the limit is a diagonal split, each half takes exactly $n/2$ lights. A labell
 | $(3,3)$ | $3=3$ | Minimum $15^\circ$ |
 | $(3,2,1)$ | $3=2+1$ | Infimum $15^\circ$ without attainment |
 | $(4,1,1)$ | Neither 4 nor any subset of the ones can give 3 | Strict gap |
-| $(1,1,1)$ | Odd total | $30^\circ<\alpha\le45^\circ$ |
-
-The strict gap for the last row leaves the exact value for three distinct boundary points unresolved. A separate counting argument rules out apertures below $45^\circ$ for three **vertex** locations. It does not generalize to edge sources.
+| $(1,1,1)$ | Odd total | Minimum $45^\circ$ by Theorem 5.9 |
 
 ## Independent check of the non-radial example
 

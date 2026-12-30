@@ -4,13 +4,15 @@
 
 [Paper](paper.pdf) · [LaTeX](latex/paper.tex) · [Advanced proof review](notes/review.md) · [Lean dependencies](notes/axioms.txt) · [Illustrated introduction](../00-square-primer/)
 
-For $n$ lights at boundary points of a square, the minimum common aperture is $\pi/(2n)$. For prescribed source multiplicities, Theorem 5.7 distinguishes equality of infima from the existence of an optimal arrangement.
+For $n$ lights at boundary points of a square, the minimum common aperture is $\pi/(2n)$. For prescribed source multiplicities, Theorem 5.8 distinguishes equality of infima from the existence of an optimal arrangement.
 
 | Question | Method | Evidence |
 | --- | --- | --- |
 | How small can the angles be? | Weighted disk measure | [Lean](lean/Iluminacion/Rigidez.lean) |
 | Which configurations attain equality? | Transition chords | [Analytical review](notes/review.md#equality-and-transition-chords) |
-| Can distinct origins merge in the limit? | Compactness and a local corner test | [Balanced partitions](notes/review.md#theorem-57--balanced-partitions) |
+| What if two origins carry $m\ge k$ lights? | Project all missing segments from the second point | [Theorem 5.5](notes/review.md#two-origin-formula) |
+| What if all three sources are distinct? | Count visits to the four corners | [Theorem 5.9](notes/review.md#three-distinct-sources) |
+| Can distinct origins merge in the limit? | Compactness and a local corner test | [Balanced partitions](notes/review.md#theorem-58--balanced-partitions) |
 | What does the binary incidence matrix count? | Cell clipping and elimination | [Python](experiments/incidence.py) |
 | Can calibration survive a non-radial perturbation? | Polynomial moments | [Exact rational check](experiments/kernel.py) |
 

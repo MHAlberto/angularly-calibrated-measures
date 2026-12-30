@@ -51,7 +51,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{conjecture}[theorem]{Conjecture}
+
 
 \newtheoremstyle{plaindef}{8pt}{6pt}{\normalfont}{}{\bfseries}{.}{.45em}{}
 \theoremstyle{plaindef}
@@ -65,7 +65,7 @@
 \newcommand{\lem}[1]{Lemma~\ref{lem:#1}}
 \newcommand{\prop}[1]{Proposition~\ref{prop:#1}}
 \newcommand{\cor}[1]{Corollary~\ref{cor:#1}}
-\newcommand{\conj}[1]{Conjecture~\ref{conj:#1}}
+
 \newcommand{\angcost}{\mathcal{A}}
 \newcommand{\calmeas}{\mathcal{M}}
 \newcommand{\calclass}{\mathcal{C}}
@@ -105,18 +105,18 @@
 
 \thispagestyle{opening}
 \begin{center}
-  {\fontsize{18.5}{23}\selectfont\bfseries Angular Illumination of the Square:\\[2pt]
+  {\fontsize{17.28}{22}\selectfont\bfseries Angular Illumination of the Square:\\[2pt]
   Sharp Bounds, Calibration and Rigidity\par}
   \vspace{8pt}
   {\large M.H. Alberto\par}
   \vspace{3pt}
-  {\small December 30, 2026\par}
+  {\small ACMGI-001 \enspace $\cdot$ \enspace December 30, 2026\par}
 \end{center}
 \vspace{4pt}
 
 \begin{quotation}\small\noindent
 \textbf{Abstract.}
-We study the illumination of the unit square $Q=[0,1]^2$ by $n$ closed angular sectors whose apices lie on the boundary $\partial Q$, with arbitrary independent orientations and unrestricted coincidences among sources. Let $\alpha_n(Q)$ be the infimum of the common aperture for which $n$ such floodlights cover $Q$, and let $\angcost(Q)$ be the infimum of the total aperture over all finite covers. We prove that $\alpha_n(Q)=\pi/(2n)$ for every $n\ge 1$ and $\angcost(Q)=\pi/2$. The lower bound follows from a position-weighted angular inequality produced by a radial calibrated measure $\mu$ on the inscribed disk $D$, whose singular density $\rho(z)=\pi^{-1}(2-\norm{z}^2)^{-1}(1-\norm{z}^2)^{-1/2}$ is derived systematically by inverting an Abel integral equation and shown to be unique among radial $L^1(D)$ densities with unit angular moment at a vertex. From the equality conditions of this inequality we obtain a complete classification of optimal covers for arbitrary positive apertures: every optimal cover is either a single-vertex fan or an opposite-vertex diagonal split. In the equal-aperture setting, this determines the set of attainable multiplicity partitions ($\{(n)\}$ for odd $n$, and $\{(2k),(k,k)\}$ for even $n=2k$) and yields an exact count of $4$ optimal covers for odd $n$ and $8$ for even $n$. For non-attainable partitions, both behaviors occur: for $(m,1)$ ($m\ge 2$) we prove the strict gap $\alpha_{(m,1)}(Q)=\pi/(2m)>\pi/(2(m+1))$, whereas for every even $n=2k\ge 4$ we prove that the distinct-source infimum collapses without attainment to $\alpha_{(1,\dots,1)}(Q)=\pi/(2n)$, with $\alpha_{(1,\dots,1)}(Q)\le\pi/(2(n-1))$ for all $n\ge 3$. Finally, we establish Euclidean vertex-concentration stability bounds, prove strong duality $\calmeas(Q)=\angcost(Q)=\pi/2$ for angularly calibrated measures, and construct an infinite-dimensional family of strictly positive, non-radial extremal calibrated densities. More generally, for every partition with at least two parts, the infimum equals the unrestricted optimum exactly when the parts can be separated into two groups of equal sum.
+We determine the least common aperture $\alpha_n(Q)=\pi/(2n)$ of $n$ boundary floodlights covering the unit square and the least total aperture $\angcost(Q)=\pi/2$. A radial measure on the inscribed disk yields a position-weighted inequality. We derive its density by Abel inversion, classify the equality cases and distinguish attainment from equality of infima. For a partition with at least two parts, the infimum equals $\alpha_n(Q)$ exactly when the parts admit two groups of equal sum. For two distinct origins with multiplicities $m\ge k\ge1$ the exact value is $\min\{\pi/(2m),\pi/(4k)\}$. Three pairwise distinct origins require aperture $\pi/4$. We also prove quantitative concentration near the vertices and construct an infinite-dimensional family of non-radial extremal calibrated densities.
 
 \medskip\noindent
 \textbf{Keywords:} Angular illumination; floodlight covering; unit square; Abel integral equation; calibrated measures; geometric rigidity; quantitative stability.
@@ -132,7 +132,7 @@ Place $n$ directional floodlights along the perimeter of the unit square $Q=[0,1
 
 An elementary construction places all $n$ sources at a single vertex of $Q$ and subdivides the interior right angle $\pi/2$ into $n$ equal sectors of aperture $\pi/(2n)$. Convexity ensures that these sectors cover $Q$, giving $\alpha_n(Q)\le\pi/(2n)$ and $\angcost(Q)\le\pi/2$. When $n=2k$ is even, a second construction splits $Q$ along a diagonal and assigns $k$ equal sectors of aperture $\pi/(4k)$ to each endpoint of that diagonal, attaining the same bound. The central question is whether any arrangement—allowing unequal apertures, interior edge placements, or intricate overlaps across three or four sides—can beat the total angular budget $\pi/2$.
 
-For $n=1$ and $n=2$, elementary planar geometry settles the question in the negative (\prop{elem12}): one needs only the inward tangent cones and the inscribed-angle property of the circumcircle of $Q$. Once $n\ge 3$, however, such finite-point arguments break down. Three sectors of total aperture strictly below $\pi/2$ can easily cover all four vertices together with substantial portions of $Q$, leaving only subtle interior gaps (\fig{intro-overview}(b)). Proving the sharp lower bound for arbitrary $n$ therefore requires a shift in perspective: instead of tracking the combinatorics of overlapping wedges, one seeks a positive Borel measure $\mu$ on $Q$ of total mass $\pi/2$ that is \emph{angularly calibrated}, meaning that $\mu(S\cap Q)\le a$ for every boundary sector $S$ of aperture $a$ (\fig{intro-overview}(c)).
+For one and two lights, tangent cones and the circumcircle suffice (\prop{elem12}). For three lights, testing the corners alone can give a false positive (\fig{intro-overview}(b)). Adding small neighborhoods of the corners yields a sharp test when the three origins are distinct (\thm{111}). To handle arbitrary finite covers, we construct a positive Borel measure $\mu$ of mass $\pi/2$ with $\mu(S\cap Q)\le a$ for each boundary sector $S$ of aperture $a$ (\fig{intro-overview}(c)).
 
 \vspace{6pt}
 \noindent\begin{minipage}{\linewidth}
@@ -186,13 +186,13 @@ For $n=1$ and $n=2$, elementary planar geometry settles the question in the nega
   \end{tikzpicture}\\[4pt]
   {\small (c) Radial calibration on $D$}
 \end{minipage}
-\figtext{intro-overview}{Overview of the angular illumination problem on the square. (a) Three equal $\pi/6$ sectors at a single vertex cover $Q$ with total aperture $\pi/2$. (b) Three $20^\circ$ sectors ($\sum a_i=\pi/3<\pi/2$) cover all four vertices yet leave unilluminated interior regions, illustrating why finite-point arguments fail for $n\ge 3$. (c) Passing to the inscribed disk $D\subset[-1,1]^2$ equipped with the singular radial density $\rho$ calibrates every vertex ray to unit angular mass while penalizing edge sources $p$.}
+\figtext{intro-overview}{Overview of the angular illumination problem on the square. (a) Three equal $\pi/6$ sectors at a single vertex cover $Q$ with total aperture $\pi/2$. (b) Three $20^\circ$ sectors ($\sum a_i=\pi/3<\pi/2$) cover all four vertices yet leave unilluminated interior regions, showing the limitations of checking the corners alone. (c) Passing to the inscribed disk $D\subset[-1,1]^2$ equipped with the singular radial density $\rho$ gives unit mass per radian along every vertex ray entering the open disk while penalizing edge sources $p$.}
 \end{minipage}
 \vspace{6pt}
 
 This calibration viewpoint turns an elementary covering problem into a problem in integral geometry and analysis. Ordinary Lebesgue area fails to calibrate the square tightly because rays from a vertex have lengths varying between $1$ and $\sqrt{2}$. Passing to the inscribed disk $D$ of the centered square $[-1,1]^2$ and demanding that every ray from a vertex carry unit angular mass leads directly to an Abel integral equation. Inverting this equation produces an explicit, unique radial density $\rho(z)$ on $D$ whose boundary singularity $(1-\norm{z}^2)^{-1/2}$ compensates for shrinking chord lengths near tangency. Remarkably, the same density automatically yields a \emph{position-weighted} angular inequality (\thm{main}) that penalizes every source away from the vertices by the factor $\norm{P_i-O}/\norm{V-O}$.
 
-The weighted inequality opens the door to a complete structural theory for the square. Tracing its equality cases forces every optimal cover with positive apertures to partition the inscribed disk up to measure zero using only vertex sectors; a geometric boundary-chord argument then proves that no optimal cover can mix adjacent vertices or use more than two vertices (\thm{classification}). Thus every optimal cover is either a single-vertex fan or an opposite-vertex diagonal split. In the equal-aperture problem, this resolves the classification of attainable multiplicity partitions (\cor{lambda-class}) and proves that optimal covers are finite in number—exactly $4$ for odd $n$ and $8$ for even $n$ (\cor{finite-enum}). For non-attainable partitions, a subtle dichotomy emerges between strict gaps and non-attained collapse: for $(m,1)$ ($m\ge 2$) we prove the exact strict gap $\alpha_{(m,1)}(Q)=\pi/(2m)$ (\thm{m1-gap}), whereas for every even $n=2k\ge 4$ clustering distinct sources near opposite vertices drives the infimum down to $\alpha_{(1,\dots,1)}(Q)=\pi/(2n)$ without attaining it, while yielding $\alpha_{(1,\dots,1)}(Q)\le\pi/(2(n-1))$ for all $n\ge 3$ (\prop{collapse}). Finally, the weighted inequality delivers quantitative Euclidean stability around the vertices (\prop{euclid-stab}), strong duality $\calmeas(Q)=\angcost(Q)=\pi/2$ (\thm{duality}), and—via a polynomial dimension-counting argument—an infinite-dimensional family of strictly positive, non-radial extremal calibrated densities (\thm{nonradial}).
+Equality forces the positive sectors to partition the open disk up to sets of measure zero. A transition chord then forces either a fan at one vertex or a diagonal split between opposite vertices (\thm{classification}). For equal apertures this leaves four configurations for odd $n$ and eight for even $n$. In \sect{5} we also determine the optimum for every pair of multiplicities and characterize the partitions for which the global infimum survives a distinctness constraint. Section~\ref{sec:6} gives stability estimates, strong duality and explicit non-radial examples.
 
 \subheading{Relation to prior literature}
 Floodlight illumination has a rich history in computational geometry; see Urrutia's survey \cite{Urrutia2000}. Four contributions are particularly relevant, and each differs from the problem studied here in essential ways.
@@ -377,8 +377,8 @@ Consider now the placement of $P_1$ and $P_2$:
 In all cases $a_1+a_2\ge\pi/2$.
 \end{proof}
 
-\begin{remark}[Why finite-point obstructions fail for $n\ge 3$]
-The argument above extracts the lower bound solely from the four vertices and infinitesimal neighborhoods of the apices. For $n=3$, three zero-aperture rays from $V_0,V_1,V_2$ already cover $\verts$, and three sectors of total aperture strictly below $\pi/2$ can cover $\verts$ together with large subsets of $\partial Q$. Establishing $\angcost(Q)=\pi/2$ for all $n$ therefore requires an interior invariant that responds additively to every boundary sector.
+\begin{remark}[Corner tests and local coverage]
+Three rays based at vertices can contain all four corners while covering zero area. Checking a full neighborhood of each occupied corner gives a stronger condition. This distinction will be used in \thm{111}.
 \end{remark}
 
 % ============================================================================
@@ -700,7 +700,7 @@ Viewing equal-aperture floodlights as indistinguishable sectors, there are exact
 \end{corollary}
 
 \subheading{Attainment versus infimum: strict gaps and non-attained collapse}
-For partitions $\lambda\notin\Lambda_n$, $\alpha_\lambda(Q)$ is defined as an infimum over covers with pairwise distinct sources. Whether distinct sources approaching vertices can drive $\alpha_\lambda(Q)$ down to $\pi/(2n)$ without attaining it depends sharply on the partition: we prove a strict gap for $(m,1)$ ($m\ge 2$), followed by exact non-attained collapse for even-size balanced splits and pairwise distinct sources.
+For a prescribed partition the source locations of different blocks must be distinct. A sequence of admissible covers may lose this property in the limit. We first determine the optimum for every two-block partition. We then characterize exactly when the unrestricted optimum survives as an infimum.
 
 \begin{lemma}[Boundary subtended angles]\label{lem:subtended}
 Work in $Q=[0,1]^2$.
@@ -737,19 +737,32 @@ Thus $S$ contains no point $(t,1)$ of the top edge with $t\in[0,x]$ (in particul
 \end{itemize}
 \end{proof}
 
-\begin{theorem}[Exact optimal aperture for $(m,1)$ partitions]\label{thm:m1-gap}
-For every integer $m\ge 2$, $\alpha_{(m,1)}(Q)=\pi/(2m)$. Consequently, for every $n\ge 3$, $\alpha_{(n-1,1)}(Q)=\frac{\pi}{2(n-1)}>\frac{\pi}{2n}=\alpha_n(Q)$.
+\begin{theorem}[Exact optimum at two distinct origins]\label{thm:m1-gap}
+For integers $m\ge k\ge1$, the infimum is attained and
+\[
+ \alpha_{(m,k)}(Q)=\min\left\{\frac{\pi}{2m},\frac{\pi}{4k}\right\}.
+\]
+In particular $\alpha_{(m,1)}(Q)=\pi/(2m)$ for $m\ge2$.
 \end{theorem}
 \begin{proof}
-Placing $m$ floodlights of aperture $\pi/(2m)$ at $V_0$ (covering $Q$) and the remaining light at any $P_2\neq V_0$ gives $\alpha_{(m,1)}(Q)\le\pi/(2m)$. Conversely, suppose an admissible cover of type $(m,1)$ with distinct sources $P_1,P_2\in\partial Q$ achieves common aperture $a<\pi/(2m)$. Since $m\ge 2$, we have $a<\pi/4$ and $ma<\pi/2$. Let $S$ be the single sector at $P_2$.
-\begin{itemize}
-\setlength{\itemsep}{2pt}
-\item If $P_1\in\verts$ (say $P_1=V_0$), the $m$ closed sectors at $V_0$ cover an angular subset of $[0,\pi/2]$ of measure at most $ma<\pi/2$, leaving an open interval $(\theta_1,\theta_2)\subset(0,\pi/2)$ uncovered. Choosing $\theta\in(\theta_1,\theta_2)$ with $X_\theta\neq P_2$, the open segment $(V_0,X_\theta)$ lies in $S$; by closure of $S$, $V_0,X_\theta\in S$, so $a\ge\angle(V_0,P_2,X_\theta)\ge\pi/4$ by \lem{subtended}(1), contradicting $a<\pi/4$.
-\item If $P_1\in\partial Q\setminus\verts$ (say $P_1=(x,0)$, $0<x<1$), the $m$ sectors at $P_1$ cover an angular subset of $(0,\pi)$ of measure at most $ma<\pi/2$, leaving an uncovered set $U\subset(0,\pi)$ of measure $|U|\ge\pi-ma>\pi/2$. For every $\theta\in U$, $(P_1,X_\theta)\subset S$, so $P_1\in S$ and $U\subseteq U_S$. By \lem{subtended}(2), $|U_S|\le\pi/2$, contradicting $|U|>\pi/2$.
-\end{itemize}
+The first candidate uses a full fan at a vertex, with the other $k$ lights placed at a second point. For the second, split the square along a diagonal. Use $k$ lights at each endpoint for complementary half-squares and duplicate $m-k$ lights at the first endpoint.
+
+For the reverse inequality we prove a statement allowing unequal apertures. Write $A,B$ for the total apertures at distinct points $P_1,P_2$. We claim that
+\[
+                     A<\pi/2\quad\Longrightarrow\quad B\ge\pi/4.
+\]
+Suppose instead that $A<\pi/2$ and $B<\pi/4$. Let $U$ be the strictly inward directions at $P_1$ missed by its lights. Remove the at most one direction whose ray contains $P_2$. For every remaining direction $\theta$, the open segment from $P_1$ to its exit point $X_\theta$ must be covered from $P_2$. By closedness the same holds for the entire segment.
+
+The second group may have gaps between its angular intervals. Nevertheless, radial projection of each such segment onto the direction circle at $P_2$ is continuous since the segment avoids $P_2$. Its image is connected and contains the direction of $P_1$. All these images therefore lie in the \emph{same} connected component of the union of the second group's direction arcs. This component is a closed arc, possibly a singleton, of length at most $B$. Write $S$ for its sector at $P_2$. It contains $P_1$ and every retained $X_\theta$.
+
+At a vertex $P_1$, the retained set has length at least $\pi/2-A>0$. Any retained direction contradicts \lem{subtended}(1). On an open edge its length is at least $\pi-A>\pi/2$, contradicting \lem{subtended}(2). This proves the claim. In the equal-aperture case, $ma\ge\pi/2$ or $ka\ge\pi/4$, as required.
 \end{proof}
 
-In contrast to \thm{m1-gap}, when sources can be grouped near two opposite vertices (or when one source at $V_2$ shields a neighborhood of $V_0$), distinct sources approaching the vertices do drive the infimum down to $\pi/(2n)$ without attaining it.
+\begin{remark}[Change of optimal construction]
+At $m=2k$ the two constructions have the same cost. For $(3,2)$ a diagonal split attains $\pi/8$, whereas for $(5,2)$ the larger fan attains $\pi/10$. These examples concern the maximum aperture per light. They allow unused angular coverage.
+\end{remark}
+
+For three or more distinct origins the geometry of a limiting configuration also matters.
 
 \begin{proposition}[Non-attained collapse and asymptotic distinct-source bound]\label{prop:collapse}
 Work in $Q=[0,1]^2$.
@@ -820,8 +833,8 @@ $(n)$ ($n\ge 1$) & Yes & $\alpha_{(n)}=\frac{\pi}{2n}$ (attained) & Single-verte
 $(k,k)$ ($n=2k$) & Yes & $\alpha_{(k,k)}=\frac{\pi}{4k}$ (attained) & Opposite-vertex diagonal split (\cor{lambda-class}). \\
 $(n-1,1)$ ($n\ge 3$) & No & $\alpha_{(n-1,1)}=\frac{\pi}{2(n-1)}$ (attained) & Exact strict gap (\thm{m1-gap}). \\
 $(1,\dots,1)$ ($n=2k\ge 4$) & No & $\alpha_{(1,\dots,1)}=\frac{\pi}{2n}$ (not attained) & Opposite-vertex clustering (\prop{collapse}(2)). \\
-$(1,\dots,1)$ ($n\ge 3$ odd) & No & $\frac{\pi}{2n}< \alpha_{(1,\dots,1)}\le \frac{\pi}{2(n-1)}$ & Shielded clustering (\prop{collapse}(1)); $n=3$ is \conj{111}. \\
-$(n-2,2)$ ($n\ge 5$) & No & $\frac{\pi}{2n}< \alpha_{(n-2,2)}\le \min\!\bigl(\frac{\pi}{2(n-2)},\frac{\pi}{8}\bigr)$ & Use either the larger fan or two lights per diagonal half, duplicating as needed. \\
+$(1,\dots,1)$ ($n\ge 3$ odd) & No & $\frac{\pi}{2n}< \alpha_{(1,\dots,1)}\le \frac{\pi}{2(n-1)}$ & Shielded clustering (\prop{collapse}(1)); $n=3$ is \thm{111}. \\
+$(n-2,2)$ ($n\ge 5$) & No & $\alpha_{(n-2,2)}=\min\!\bigl(\frac{\pi}{2(n-2)},\frac{\pi}{8}\bigr)$ & Two-origin formula (\thm{m1-gap}). \\
 $(n-2,1,1)$ ($n\ge 4$) & No & $\frac{\pi}{2n}\le \alpha_{(n-2,1,1)}\le \frac{\pi}{2(n-1)}$ & Cluster $n-1$ lights in two blocks as in \prop{collapse}(1). Equality on the left only for $n=4$. \\
 Balanced $(k,\dots,k)$ ($r\ge 3$) & No & $\frac{\pi}{2rk}\le \alpha_\lambda\le \frac{\pi}{4k}$ & Equality $\frac{\pi}{2rk}$ (not attained) for even $r$ (\prop{collapse}(2)). \\
 \bottomrule
@@ -877,10 +890,19 @@ Balanced $(k,\dots,k)$ ($r\ge 3$) & No & $\frac{\pi}{2rk}\le \alpha_\lambda\le \
 \figtext{mult-and-f2}{(a) Optimal $(3,1)$ cover with aperture $\pi/6$: three lights at $V_0$ cover $Q$, while the fourth light at $V_2$ is redundant. (b) Obstruction for $(2,1)$ when $a<\pi/4$: any uncovered ray from $V_0$ (dashed) subtends angle $\ge\pi/4$ at every boundary point $P_2$ distinct from both endpoints. (c) The $4$-cell arrangement of the elementary $\pi/4$ vertex sectors for $n=2$.}
 \end{minipage}
 
-\begin{conjecture}\label{conj:111}
-For three pairwise distinct boundary sources, $\alpha_{(1,1,1)}(Q)=\pi/4$.
-\end{conjecture}
-For three distinct vertex sources, an aperture below $\pi/4$ is impossible. Each vertex must be covered from another vertex, since one light at the vertex cannot cover a neighborhood there and the other sectors are closed. Yet a light of aperture below $\pi/4$ sees at most one other vertex. Three such lights cannot account for four vertices. Arbitrary boundary triples still require a separate argument.
+\begin{theorem}[Three distinct origins]\label{thm:111}
+The minimum common aperture for three pairwise distinct boundary origins is
+$\alpha_{(1,1,1)}(Q)=\pi/4$.
+\end{theorem}
+\begin{proof}
+Two opposite vertices with one light of aperture $\pi/4$ each suffice by a diagonal split. Add a third light at any other boundary point.
+
+Conversely suppose $a<\pi/4$. Count pairs $(i,V)$ with $V$ a vertex in sector $S_i$ and $V\ne P_i$. Each vertex occurs in at least one pair. Indeed, an unoccupied vertex must be covered from elsewhere. At an occupied vertex, if both other sectors missed the vertex, their closed union would miss a whole relative neighborhood. The unique light there would have to cover a quarter turn.
+
+Each sector occurs in at most one pair. From any boundary point distinct from the two endpoints, two adjacent vertices subtend at least $\pi/4$, and opposite vertices at least $\pi/2$, as in \prop{elem12}. This also holds when the source is on an open edge. The number of pairs would be at least four and at most three, a contradiction.
+\end{proof}
+
+For $n=3$, a fan gives $30^\circ$ for $(3)$. The other two partitions, $(2,1)$ and $(1,1,1)$, both have minimum $45^\circ$ by \thm{m1-gap} and \thm{111}. At $n=4$, $(4)$ and $(2,2)$ attain $22.5^\circ$, while $(2,1,1)$ and $(1,1,1,1)$ approach it without attaining it. The remaining partition $(3,1)$ has minimum $30^\circ$.
 
 \subheading{Computational audit of the $\mathbb{F}_2$ incidence discretization}
 Prior experimental work examined a linear system $Mx=\mathbf{1}$ over $\mathbb{F}_2$ associated with vertex sectors, reporting kernel dimension $5$ with $8$ weight-two solutions for $n=2$ and kernel dimension $3$ with $4$ weight-three solutions for $n=3$. To verify what this system counts, consider at each vertex $V_k\in\verts$ the $n$ elementary sectors of aperture $\pi/(2n)$ partitioning the inward right angle, yielding $4n$ candidate sectors whose $4(n-1)$ interior dividing rays partition $(0,1)^2$ into polygonal cells. Let $M$ be the binary cell-sector incidence matrix.
@@ -1076,7 +1098,7 @@ and the inequalities at nonvertex sources.
 Several questions about the square remain open beyond the results established above.
 
 \begin{openproblem}[General multiplicity partitions]\label{prob:general-lambda}
-Determine the exact values of $\alpha_\lambda(Q)$ in the strict-gap cases of \thm{balance} beyond \thm{m1-gap}. In particular, prove or refute \conj{111}.
+Determine the exact values in the strict-gap cases of \thm{balance} with $n\ge5$ and at least three origins. For instance, is the upper bound $\pi/8$ sharp for $(3,1,1)$?
 \end{openproblem}
 
 \begin{openproblem}[Odd distinct sources and separated sources]\label{prob:asymptotics}
@@ -1106,12 +1128,12 @@ Given a closed subset $\Gamma\subset\partial Q$ (such as a single edge, two adja
 % ============================================================================
 \heading{8}{Concluding Remarks and Declaration on the Use of Artificial Intelligence}
 % ============================================================================
-The illumination of the unit square illustrates how an elementary planar covering problem naturally calls forth analytic tools of increasing depth. Once $n\ge 3$, finite-point obstructions give way to measure-theoretic calibration; demanding exact calibration from the vertices reduces the construction to an Abel integral equation whose unique radial solution on the inscribed disk simultaneously yields the sharp weighted inequality, complete geometric classification of optimal covers, strict multiplicity gaps, Euclidean stability, and strong duality—while leaving behind a rich infinite-dimensional face of non-radial extremal measures.
+A corner count settles the three-distinct-source case. Connectedness of projected segments controls two arbitrary source groups. For unrestricted covers the calibrated disk accounts for all directions simultaneously. Its equality cases fix the geometry of optimal covers, while the compactness argument separates an actual optimum from a limit of covers whose origins collide.
 
 \subheading{Declaration on the use of artificial intelligence}
 This article was developed with substantial assistance from artificial intelligence systems, documented transparently as follows. The original problem formulation, the conjecture $\alpha_n(Q)=\pi/(2n)$, the radial density \eqref{eq:density}, the weighted angular inequality \eqref{eq:weighted}, and the initial multiplicity framework originate from the author's earlier manuscript \emph{Angular Illumination of the Square, Convex Polygons, and Polyhedra} (M.H.\ Alberto). Artificial intelligence models were used extensively during the reconstruction, extension, and critical revision of this work: \emph{Astra~6.3} (in its High and Medium modalities) assisted with mathematical exploration, proof strategies, analytical calculations (including Abel inversion, optimal-cover classification, multiplicity gap proofs, and non-radial perturbation constructions), and referee-level auditing, while \emph{Sol~6.2 Instant} assisted with rapid technical queries and structural organization. Symbolic and numerical scripts in Python (SymPy, NumPy, SciPy) were used to audit the $\mathbb{F}_2$ incidence matrices and verify integrals and perturbation bounds; every theorem, proposition, lemma, and corollary in the text is proved analytically.
 
-The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted inequality, vertex localization, the common optimum and the $(k,k)$ construction. The formal density is multiplied by $\pi$, which cancels in the bound. The full classification, Abel uniqueness, multiplicity gaps, collapse, the balanced partition criterion, stability and calibrated-measure theory remain analytical arguments. The author assumes responsibility for the mathematical content.
+The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted inequality, vertex localization, the common optimum and the $(k,k)$ construction. The formal density is multiplied by $\pi$, which cancels in the bound. The proofs of the two-origin formula, the three-distinct-origin theorem, the full classification, Abel uniqueness, the balanced partition criterion, stability and calibrated-measure results remain analytical. The author assumes responsibility for the mathematical content.
 
 \begingroup
 \small
