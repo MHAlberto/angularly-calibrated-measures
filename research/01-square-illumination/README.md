@@ -4,7 +4,7 @@
 
 [Paper](paper.pdf) · [LaTeX](latex/paper.tex) · [Advanced proof review](notes/review.md) · [Lean dependencies](notes/axioms.txt) · [Illustrated introduction](../00-square-primer/)
 
-For $n$ lights at boundary points of a square, the minimum common aperture is $\pi/(2n)$. For prescribed source multiplicities, Theorem 5.8 distinguishes equality of infima from the existence of an optimal arrangement.
+For $n$ lights at boundary points of a square, the minimum common aperture is $\pi/(2n)$. For prescribed source multiplicities, Theorem 5.8 distinguishes equality of infima from the existence of an optimal arrangement. Theorem 5.10 gives one finite algebraic rule for the value and attainment of every partition. Its use of classical real quantifier elimination is explained in the [verification notes](notes/review.md#theorem-510--one-rule-for-every-partition).
 
 | Question | Method | Evidence |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ For $n$ lights at boundary points of a square, the minimum common aperture is $\
 | What does the binary incidence matrix count? | Cell clipping and elimination | [Python](experiments/incidence.py) |
 | Can calibration survive a non-radial perturbation? | Polynomial moments | [Exact rational check](experiments/kernel.py) |
 
-[Partition table through n = 10](notes/partitions.csv) · [Complete proof of Theorem 5.8](lean/ACMGI/Criterion.lean) · [General formula](lean/ACMGI/Algebraic.lean)
+[Partition table through n = 10](notes/partitions.csv) · [Complete proof of Theorem 5.8](lean/ACMGI/Criterion.lean) · [Universal criterion](lean/ACMGI/Universal.lean) · [Finite endpoint rule](lean/ACMGI/Selection.lean)
 
 ## Reproduction
 

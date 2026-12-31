@@ -19,6 +19,7 @@ All names below belong to the namespace `ACMGI`. Points are complex numbers and 
 | 5.8, both directions, strict gap and nonattainment | `balanced_criterion`, `all_partitions`, `strict_gap`, `odd_gap`, `no_attainment` | [Criterion](../lean/ACMGI/Criterion.lean) |
 | Arbitrary splits and reserved blocks | `split_upper`, `reserve_block` | [Loads](../lean/ACMGI/Loads.lean), [Shield](../lean/ACMGI/Shield.lean) |
 | Polynomial characterization for every partition | `score_iff`, `alphaFor_formula` | [Algebraic](../lean/ACMGI/Algebraic.lean) |
+| 5.10, universal threshold and endpoint selection | `universal_partition`, `finite_partition_formula` | [Proof scope](#theorem-510--one-rule-for-every-partition) |
 | 5.9, including attainment | `four_visits`, `three_distinct_minimum`, `three_distinct_optimum` | [Visits](../lean/ACMGI/Visits.lean) |
 | Distinct sources, upper bound and limit | `distinct_upper`, `distinct_asymptotic` | [Distinct](../lean/ACMGI/Distinct.lean) |
 | 6.1, both estimates | `radial_stability`, `euclidean_stability` | [Stability](../lean/ACMGI/Stability.lean) |
@@ -104,6 +105,20 @@ If the limit is a diagonal split, each half takes exactly $n/2$ lights. A labell
 The [polynomial test](../lean/ACMGI/Algebraic.lean) uses a distinct boundary point per block and one unit axis per lamp. For displacement $v$ and axis $u$, require $v\cdot u\ge 0$ and $(v\cdot u)^2\ge c^2\|v\|^2$. At zero displacement the test is automatic. Otherwise it is equivalent to angular distance at most $\arccos c$ for $0\le c\le1$. A right angle is feasible in every family. Continuity along widths decreasing to the infimum now gives $\alpha_\lambda=2\arccos(\sup C_\lambda)$ for the set of feasible scores. This is an exact reformulation with real quantifiers. No quantifier elimination or numerical optimizer is assumed.
 
 The [CSV](partitions.csv) lists all partitions through ten. Both endpoint columns are multiples of $\pi$. An equality sign gives the exact infimum. A less-than sign gives a strict lower bound and an inclusive upper bound. The subset column lists the smaller side of a best split. Its weight $K$ maximizes the smaller load. For a nontrivial partition the two bounds are $\pi/(4K)$ and $\pi/[2(n-m_r)]$, where $m_r$ is the smallest part. In the [split](../lean/ACMGI/Loads.lean) the surplus lamps repeat directions. In the [shielded fan](../lean/ACMGI/Shield.lean) all lamps in the smallest block aim back at the fan apex. In both cases widening permits the blocks to separate. The enumeration is a Python calculation using the proved formulas. Individual CSV rows have no separate Lean certificates.
+
+## Theorem 5.10 — One rule for every partition
+
+Given any list of positive multiplicities, the algorithm returns an algebraic number $b$ and a Boolean flag. The answer is $2\arccos b$ radians. The flag says whether some configuration with exactly those multiplicities attains it. The list enters only through the assignment of lamps to shared point variables. There is no branch on the number of origins, parity or the subset sums.
+
+### Proof and verification boundary
+
+1. [Universal](../lean/ACMGI/Universal.lean) converts the circular beam test into two linear inequalities in the target coordinates. The identity between squared norms, the dot product and the determinant proves the conversion. A dark point must violate one side of every beam strictly. Choosing one violation for each lamp gives $2^n$ possible lists. Each list can be tested independently.
+2. [Projection](../lean/ACMGI/Projection.lean) eliminates a coordinate from simultaneous strict inequalities on the closed unit interval. A row of positive slope supplies a lower bound and a row of negative slope an upper bound. Check that each row is positive somewhere on the interval and every lower bound lies below every upper bound. The midpoint of the extreme bounds supplies a witness. Applying this twice gives `eliminate_square`. Its use in `finite_cover_test` eliminates the universal real point variable entirely.
+3. The remaining formula `certified L c` is existential over real variables with finite Boolean conditions. It keeps the strict inequalities for distinct origins. The theorem `universal_partition` proves the cutoff, the exact aperture and the attainment test unconditionally for each partition of a positive integer.
+4. **External theorem.** Effective real quantifier elimination produces a univariate sign formula. Use any correct procedure, for example [Collins and Hong (1991)](https://doi.org/10.1016/S0747-7171(08)80152-6). Split at all distinct interior real roots of the nonzero polynomials, adding 0 and 1. The truth value is constant between cuts. The formalization does not implement or verify this general elimination procedure.
+5. [Selection](../lean/ACMGI/Selection.lean) takes the finite cuts and a proof of constancy on their open cells as `Chart L R`. The cutoff must be a cut because otherwise a single cell would contain scores on both sides with different truth values. The right endpoint of the last passing cell is the cutoff. The proof of `finite_partition_formula` tests the endpoint separately, so a collision at the limit cannot create a false claim of attainment.
+
+This is an exact finite algorithm in the mathematical sense. Its intermediate polynomials can grow rapidly. The [catalogue](partitions.csv) uses the simpler bounds and exact special cases. It does not claim that general quantifier elimination has been run on those entries.
 
 ## Independent check of the non-radial example
 

@@ -1,3 +1,4 @@
+import ACMGI.Selection
 import ACMGI.Shield
 import ACMGI.Criterion
 import ACMGI.Algebraic
@@ -61,3 +62,12 @@ import ACMGI.Rigidity
 #print axioms ACMGI.alphaFor_formula
 #print axioms ACMGI.shield_upper
 #print axioms ACMGI.reserve_block
+#print axioms ACMGI.eliminate_unit
+#print axioms ACMGI.eliminate_square
+#print axioms ACMGI.support_test
+#print axioms ACMGI.misses_iff
+#print axioms ACMGI.finite_cover_test
+#print axioms ACMGI.certified_iff
+#print axioms ACMGI.universal_partition
+#print axioms ACMGI.endpoint_rule
+#print axioms ACMGI.finite_partition_formula

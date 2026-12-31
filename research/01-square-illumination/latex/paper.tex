@@ -116,7 +116,7 @@
 
 \begin{quotation}\small\noindent
 \textbf{Abstract.}
-We determine the least common aperture $\alpha_n(Q)=\pi/(2n)$ of $n$ boundary floodlights covering the unit square and the least total aperture $\angcost(Q)=\pi/2$. A radial measure on the inscribed disk yields a position-weighted inequality. We derive its density by Abel inversion, classify the equality cases and distinguish attainment from equality of infima. For a partition with at least two parts, the infimum equals $\alpha_n(Q)$ exactly when the parts admit two groups of equal sum. For two distinct origins with multiplicities $m\ge k\ge1$ the exact value is $\min\{\pi/(2m),\pi/(4k)\}$. Three pairwise distinct origins require aperture $\pi/4$. We also prove quantitative concentration near the vertices and construct an infinite-dimensional family of non-radial extremal calibrated densities.
+We determine the least common aperture $\alpha_n(Q)=\pi/(2n)$ of $n$ boundary floodlights covering the unit square and the least total aperture $\angcost(Q)=\pi/2$. A radial measure on the inscribed disk yields a position-weighted inequality. We derive its density by Abel inversion, classify the equality cases and distinguish attainment from equality of infima. For a partition with at least two parts, the infimum equals $\alpha_n(Q)$ exactly when the parts admit two groups of equal sum. For two distinct origins with multiplicities $m\ge k\ge1$ the exact value is $\min\{\pi/(2m),\pi/(4k)\}$. Three pairwise distinct origins require aperture $\pi/4$. For every multiplicity partition we give a finite algebraic rule for the optimum and its attainment. We also prove quantitative concentration near the vertices and construct an infinite-dimensional family of non-radial extremal calibrated densities.
 
 \medskip\noindent
 \textbf{Keywords:} Angular illumination; floodlight covering; unit square; Abel integral equation; calibrated measures; geometric rigidity; quantitative stability.
@@ -1199,6 +1199,151 @@ Each sector occurs in at most one pair. From any boundary point distinct from th
 
 For $n=3$, a fan gives $30^\circ$ for $(3)$. The other two partitions, $(2,1)$ and $(1,1,1)$, both have minimum $45^\circ$ by \thm{m1-gap} and \thm{111}. At $n=4$, $(4)$ and $(2,2)$ attain $22.5^\circ$, while $(2,1,1)$ and $(1,1,1,1)$ approach it without attaining it. The remaining partition $(3,1)$ has minimum $30^\circ$.
 
+\subheading{A single rule for all multiplicity partitions}
+The half-sum test decides equality with the global bound. We now give a rule
+for the value itself. Its input is the list of positive integers
+$\lambda=(m_1,\ldots,m_r)$, with $n=\sum_j m_j$. The same construction
+applies when $r=1$, when all $m_j=1$, and when the infimum is not attained.
+It uses exact real algebraic arithmetic. Its cost can be large.
+
+\begin{theorem}[Universal algebraic endpoint rule]\label{thm:universal}
+For every $\lambda\vdash n$ with $n\ge1$, the construction below produces
+a Boolean combination $\Phi_\lambda(c)$ of univariate integer polynomial
+sign tests. List the distinct roots in $(0,1)$ of its nonzero polynomials
+in increasing order and adjoin the endpoints.
+\[
+  0=\rho_0<\rho_1<\cdots<\rho_N=1 .
+\]
+Then the following finite maximum exists and belongs to $(0,1)$.
+\[
+  \beta_\lambda=
+    \max\left\{\rho_j:1\le j\le N,\quad
+          \Phi_\lambda\!\left(\frac{\rho_{j-1}+\rho_j}{2}\right)
+          \right\}.
+\]
+For every partition, without further hypotheses,
+\[
+ \boxed{\displaystyle \alpha_\lambda(Q)=2\arccos\beta_\lambda},
+ \qquad
+ \boxed{\displaystyle \alpha_\lambda(Q)\in E_\lambda
+               \ \Longleftrightarrow\ \Phi_\lambda(\beta_\lambda)}.
+\]
+In particular $\cos(\alpha_\lambda(Q)/2)$ is a real algebraic number.
+The endpoint and the attainment decision are independent of the choice of
+a correct quantifier elimination procedure.
+\end{theorem}
+
+\begin{proof}
+\textit{1. Encode the partition.}
+Use the lamp index set $J=\{(j,i):1\le j\le r,\ 1\le i\le m_j\}$.
+Introduce a boundary point $P_j$ per block and a unit axis $u_k$ per
+$k\in J$. Impose $P_j\in[0,1]^2$, with at least one coordinate equal to
+$0$ or $1$, and $\norm{P_j-P_l}^2>0$ for $j\ne l$. These strict signs
+prevent accidental mergers. All lamps in a block use the very same pair
+of point variables.
+
+Let $c\ge0$, $s>0$ and $s^2+c^2=1$. These are the cosine and sine of the
+half-aperture for widths in $(0,\pi]$. This range suffices because every
+partition admits width $\pi/2$ and the weighted inequality excludes zero.
+For $k=(j,i)$ put $v=X-P_j$. The identity
+\[
+ (u_k\cdot v)^2+\det(u_k,v)^2=\norm v^2
+\]
+turns the earlier squared test into
+$|c\det(u_k,v)|\le s(u_k\cdot v)$. This holds also at $v=0$.
+Consequently $X$ is dark precisely when there exists a choice
+$\sigma\in\{-1,1\}^J$ for which all $n$ inequalities
+\[
+ f_k(X)=\sigma_k c\det(u_k,X-P_j)-s\,u_k\cdot(X-P_j)>0
+ \qquad(k=(j,i)\in J)
+\]
+hold simultaneously. The strict inequality keeps points on a beam edge lit.
+
+\textit{2. Eliminate both coordinates of the target.}
+Here is the elementary elimination used twice in the construction.
+For a finite list $a_i x+b_i>0$ there is a common $x\in[0,1]$ precisely when
+\begin{align*}
+ b_i+\max(a_i,0)&>0 &&\text{for every }i,\\
+ a_i b_j-a_j b_i&>0 &&\text{whenever }a_i>0>a_j .
+\end{align*}
+Indeed positive slopes give strict lower bounds $-b_i/a_i$ and negative
+slopes give strict upper bounds. The first test compares them with the
+endpoints and handles zero slopes. The second compares every lower bound
+with every upper bound. Include $0$ among the lower bounds and $1$ among
+the upper bounds. The largest lower bound is strictly below the smallest
+upper bound, so their midpoint works. The converse follows by substitution.
+
+For each $\sigma$ write $f_i=A_i x+B_i y+D_i$. Apply the test first to $x$.
+The resulting list in $y$ consists of
+\[
+ B_i y+D_i+\max(A_i,0)>0,\qquad
+ (A_iB_j-A_jB_i)y+A_iD_j-A_jD_i>0\quad(A_i>0>A_j).
+\]
+Apply the same test to $y$. Call the resulting Boolean condition
+$H_\sigma$. It says that at least one point of the closed square is dark
+with the selected violations. Thus coverage is the finite conjunction
+$\bigwedge_{\sigma}\neg H_\sigma$.
+
+\textit{3. Eliminate the placement variables.}
+Conjoin coverage with the constraints in step 1 and existentially quantify
+$s$, the $2r$ point coordinates and the $2n$ axis coordinates. Only $c$
+remains free. Maxima and conditional rows can be expanded by sign cases.
+Before elimination of the placement variables every polynomial has total
+degree at most nine. Indeed $A_i,B_i$ have degree at most two and $D_i$ at
+most three. The first projection produces degrees at most four and five
+for slopes and constants, respectively. The last cross-products therefore
+have degree at most nine.
+
+Apply effective quantifier elimination over the real closed field of real
+numbers, for instance by cylindrical algebraic decomposition
+\cite{CollinsHong1991}. Clear rational denominators by positive factors.
+This produces $\Phi_\lambda$ with precisely the feasible scores as its
+truth set. This step proves finiteness of the rule. It gives no small
+running-time bound.
+
+\textit{4. Locate the endpoint.}
+Write $b=\cos(\alpha_\lambda(Q)/2)$. The bounds
+$\pi/(2n)\le\alpha_\lambda(Q)\le\pi/2$ give $0<b<1$.
+Every $0\le c<b$ is feasible by widening a cover sufficiently close to
+the infimum. Every $c>b$ is infeasible. At $c=b$ feasibility means exactly
+attainment. Each polynomial has constant sign between consecutive roots,
+so $\Phi_\lambda$ is constant on each such interval. The number $b$ cannot
+be inside any interval, since that would give the same truth value on both
+sides of $b$. Thus $b$ is a root, and it is the right endpoint of the last
+interval whose midpoint passes. Testing the endpoint itself proves the
+second assertion. Any additional cuts leave that endpoint unchanged.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1cm,font=\small]
+\foreach \y/\kind in {1/Attained,0/Unattained}{
+  \draw[slate,line width=.9pt] (0,\y)--(8,\y);
+  \draw[teal,line width=2pt] (0,\y)--(5,\y);
+  \foreach \x in {0,1.5,3,5,6.8,8} \draw[ink] (\x,\y-.08)--(\x,\y+.08);
+  \foreach \x in {.75,2.25,4} \fill[teal] (\x,\y) circle(2pt);
+  \foreach \x in {5.9,7.4} \draw[rust,thick] (\x-.055,\y-.07)--(\x+.055,\y+.07)
+       (\x+.055,\y-.07)--(\x-.055,\y+.07);
+  \node[left] at (-.2,\y) {\kind};
+}
+\fill[teal] (5,1) circle(3pt);
+\draw[teal,thick,fill=white] (5,0) circle(3pt);
+\node[above] at (5,1.12) {$\beta_\lambda$};
+\node[below] at (0,-.08) {$0$};
+\node[below] at (8,-.08) {$1$};
+\node[below] at (4,-.08) {last passing midpoint};
+\end{tikzpicture}
+\figtext{endpoint}{A schematic sign chart. The ticks are algebraic cuts.
+The dots inside the intervals mark feasible samples and the crosses mark
+infeasible samples. The same last passing interval gives the same infimum
+in both rows. Only the filled or open endpoint distinguishes attainment.}
+\end{center}
+
+The rule returns a root specified by an integer polynomial and an isolating
+interval. It does not assert that every optimum is a rational multiple
+of $\pi$. Finding a simpler expression in the parts $m_j$ remains a
+separate question.
+
+
 \subheading{Computational audit of the $\mathbb{F}_2$ incidence discretization}
 Prior experimental work examined a linear system $Mx=\mathbf{1}$ over $\mathbb{F}_2$ associated with vertex sectors, reporting kernel dimension $5$ with $8$ weight-two solutions for $n=2$ and kernel dimension $3$ with $4$ weight-three solutions for $n=3$. To verify what this system counts, consider at each vertex $V_k\in\verts$ the $n$ elementary sectors of aperture $\pi/(2n)$ partitioning the inward right angle, yielding $4n$ candidate sectors whose $4(n-1)$ interior dividing rays partition $(0,1)^2$ into polygonal cells. Let $M$ be the binary cell-sector incidence matrix.
 
@@ -1393,7 +1538,7 @@ and the inequalities at nonvertex sources.
 Several questions about the square remain open beyond the results established above.
 
 \begin{openproblem}[General multiplicity partitions]\label{prob:general-lambda}
-Determine the exact values in the strict-gap cases of \thm{balance} with $n\ge5$ and at least three origins. For instance, is the upper bound $\pi/8$ sharp for $(3,1,1)$?
+Find a direct formula in the parts $m_j$ for the strict-gap cases of \thm{balance} that avoids the general elimination step in \thm{universal}. For instance, is the upper bound $\pi/8$ sharp for $(3,1,1)$?
 \end{openproblem}
 
 \begin{openproblem}[Odd distinct sources and separated sources]\label{prob:asymptotics}
@@ -1428,7 +1573,7 @@ A corner count settles the three-distinct-source case. Connectedness of projecte
 \subheading{Declaration on the use of artificial intelligence}
 This article was developed with substantial assistance from artificial intelligence systems, documented transparently as follows. The original problem formulation, the conjecture $\alpha_n(Q)=\pi/(2n)$, the radial density \eqref{eq:density}, the weighted angular inequality \eqref{eq:weighted}, and the initial multiplicity framework originate from the author's earlier manuscript \emph{Angular Illumination of the Square, Convex Polygons, and Polyhedra} (M.H.\ Alberto). Artificial intelligence models were used extensively during the reconstruction, extension, and critical revision of this work: \emph{Astra~6.3} (in its High and Medium modalities) assisted with mathematical exploration, proof strategies, analytical calculations (including Abel inversion, optimal-cover classification, multiplicity gap proofs, and non-radial perturbation constructions), and referee-level auditing, while \emph{Sol~6.2 Instant} assisted with rapid technical queries and structural organization. Symbolic and numerical scripts in Python (SymPy, NumPy, SciPy) were used to audit the $\mathbb{F}_2$ incidence matrices and verify integrals and perturbation bounds; every theorem, proposition, lemma, and corollary in the text is proved analytically.
 
-The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted bound, vertex localization, the common optimum, the two-origin formula and the three-distinct-origin minimum. It also establishes both directions of \thm{balance}, nonattainment of the global aperture with three or more origins, the algebraic formula for every partition, the distinct-source asymptotic, both stability estimates and equality of the primal and dual values. Both the split and the reserved-block bounds are verified. The disk density in the intermediate calculations is scaled by $\pi$ and is rescaled for duality. The full geometric classification, Abel uniqueness and the full structure of the maximizing measures remain outside this formal verification. The author assumes responsibility for the mathematical content.
+The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted bound, vertex localization, the common optimum, the two-origin formula and the three-distinct-origin minimum. It also establishes both directions of \thm{balance}, nonattainment of the global aperture with three or more origins, the algebraic formula for every partition, the distinct-source asymptotic, both stability estimates and equality of the primal and dual values. Both the split and the reserved-block bounds are verified. For \thm{universal}, Lean verifies the finite coverage test, the threshold characterization and the endpoint rule given a correct sign chart. The existence and effective construction of the chart use classical real quantifier elimination outside Lean. The disk density in the intermediate calculations is scaled by $\pi$ and is rescaled for duality. The full geometric classification, Abel uniqueness and the full structure of the maximizing measures remain outside this formal verification. The author assumes responsibility for the mathematical content.
 
 \begingroup
 \small
@@ -1446,6 +1591,10 @@ P. Bose, L. J. Guibas, A. Lubiw, M. Overmars, D. Souvaine, and J. Urrutia.
 \href{https://doi.org/10.1142/S0218195997000090}{The floodlight problem}.
 \emph{International Journal of Computational Geometry \& Applications} \textbf{7} (1997), 153--163.
 
+\bibitem{CollinsHong1991}
+G. E. Collins and H. Hong.
+\href{https://doi.org/10.1016/S0747-7171(08)80152-6}{Partial cylindrical algebraic decomposition for quantifier elimination}.
+\emph{Journal of Symbolic Computation} \textbf{12} (1991), 299--328.
 \bibitem{EOUX1995}
 V. Estivill-Castro, J. O'Rourke, J. Urrutia, and D. Xu.
 [Illumination of polygons with vertex lights].
