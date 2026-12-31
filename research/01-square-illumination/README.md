@@ -6,6 +6,8 @@
 
 For $n$ lights at boundary points of a square, the minimum common aperture is $\pi/(2n)$. For prescribed source multiplicities, Theorem 5.8 distinguishes equality of infima from the existence of an optimal arrangement. Theorem 5.10 gives one finite algebraic rule for the value and attainment of every partition. Its use of classical real quantifier elimination is explained in the [verification notes](notes/review.md#theorem-510--one-rule-for-every-partition).
 
+**Theorem 5.11** expresses $\cos(\alpha_\lambda/2)$ as a weighted inclusion–exclusion sum. All partitions of $n$ use the same finite incidence tables. [Formula and proof scope](notes/review.md#theorem-511--multiplicity-formula) · [Lean theorem](lean/ACMGI/Uniform.lean) · [Counting tests](experiments/test_counting.py)
+
 | Question | Method | Evidence |
 | --- | --- | --- |
 | How small can the angles be? | Weighted disk measure | [Lean](lean/ACMGI/Rigidity.lean) |
@@ -28,7 +30,7 @@ Run these commands from this directory with pdfLaTeX, elan and Python 3.10 or ne
 python experiments/incidence.py
 python experiments/kernel.py
 python experiments/partitions.py --through 10
-python experiments/test_partitions.py
+python -m unittest discover -s experiments -p "test_*.py"
 ```
 
 Lean and Mathlib are pinned to 4.28.0. The [verification guide](notes/review.md#checked-by-lean) maps English declarations to the manuscript and records outstanding claims. The Python scripts depend only on the standard library.

@@ -116,7 +116,18 @@
 
 \begin{quotation}\small\noindent
 \textbf{Abstract.}
-We determine the least common aperture $\alpha_n(Q)=\pi/(2n)$ of $n$ boundary floodlights covering the unit square and the least total aperture $\angcost(Q)=\pi/2$. A radial measure on the inscribed disk yields a position-weighted inequality. We derive its density by Abel inversion, classify the equality cases and distinguish attainment from equality of infima. For a partition with at least two parts, the infimum equals $\alpha_n(Q)$ exactly when the parts admit two groups of equal sum. For two distinct origins with multiplicities $m\ge k\ge1$ the exact value is $\min\{\pi/(2m),\pi/(4k)\}$. Three pairwise distinct origins require aperture $\pi/4$. For every multiplicity partition we give a finite algebraic rule for the optimum and its attainment. We also prove quantitative concentration near the vertices and construct an infinite-dimensional family of non-radial extremal calibrated densities.
+How does the least common aperture of boundary lamps covering a square
+depend on the numbers of lamps at their distinct origins? We prove that
+the unrestricted optimum for $n$ lamps is $\pi/(2n)$ and that the least
+total aperture is $\pi/2$. A measure on the inscribed disk gives a sharp
+lower bound and locates the sources in equality cases. For a partition
+with more than one part, the unrestricted infimum persists exactly when
+some subset of the parts sums to $n/2$. For arbitrary multiplicities we
+derive a finite inclusion--exclusion formula. Its algebraic weights and
+incidence tables depend only on $n$. A single polynomial $G_n$ records the cosines of all optimal half-apertures, with each partition selecting one coefficient.
+We give an explicit construction of these tables, distinguish attainment
+from approximation, and derive stability estimates and non-radial
+maximizing measures.
 
 \medskip\noindent
 \textbf{Keywords:} Angular illumination; floodlight covering; unit square; Abel integral equation; calibrated measures; geometric rigidity; quantitative stability.
@@ -128,11 +139,29 @@ We determine the least common aperture $\alpha_n(Q)=\pi/(2n)$ of $n$ boundary fl
 % ============================================================================
 \heading{1}{Introduction}
 % ============================================================================
-Place $n$ directional floodlights along the perimeter of the unit square $Q=[0,1]^2$. Each floodlight illuminates the intersection of $Q$ with a closed angular wedge emanating from its boundary location; multiple lights may occupy the same point, and their directions may be chosen independently. What is the smallest common aperture $\alpha_n(Q)$ for which $n$ floodlights cover $Q$, and what is the smallest total aperture $\angcost(Q)$ achievable by any finite cover?
+A square room has six lamps. How narrow can their beams be if every
+point must receive light? At a single corner the answer is $15^\circ$.
+The same width works with three lamps at each end of a diagonal. Now
+require three distinct mounting points, carrying three, two and one lamps.
+The infimum is still $15^\circ$, but no such arrangement attains it.
+Moving one lamp to change the counts to four, one and one raises the
+infimum strictly. All three outcomes occur with the same number of lamps.
 
-An elementary construction places all $n$ sources at a single vertex of $Q$ and subdivides the interior right angle $\pi/2$ into $n$ equal sectors of aperture $\pi/(2n)$. Convexity ensures that these sectors cover $Q$, giving $\alpha_n(Q)\le\pi/(2n)$ and $\angcost(Q)\le\pi/2$. When $n=2k$ is even, a second construction splits $Q$ along a diagonal and assigns $k$ equal sectors of aperture $\pi/(4k)$ to each endpoint of that diagonal, attaining the same bound. The central question is whether any arrangement—allowing unequal apertures, interior edge placements, or intricate overlaps across three or four sides—can beat the total angular budget $\pi/2$.
+We study this dependence on multiplicities for the unit square $Q=[0,1]^2$.
+A lamp emits a closed angular sector from a point on the boundary.
+Its orientation is free. We ask for the infimum $\alpha_\lambda(Q)$ of
+the common aperture when the numbers of lamps sharing each origin form
+the partition $\lambda\vdash n$. We also allow the origins to be chosen
+without multiplicity constraints, giving $\alpha_n(Q)$, and allow unequal
+widths when minimizing the total angular cost $\angcost(Q)$.
 
-For one and two lights, tangent cones and the circumcircle suffice (\prop{elem12}). For three lights, testing the corners alone can give a false positive (\fig{intro-overview}(b)). Adding small neighborhoods of the corners yields a sharp test when the three origins are distinct (\thm{111}). To handle arbitrary finite covers, we construct a positive Borel measure $\mu$ of mass $\pi/2$ with $\mu(S\cap Q)\le a$ for each boundary sector $S$ of aperture $a$ (\fig{intro-overview}(c)).
+Two elementary observations motivate the proof. First, a corner fan
+divides the right angle into $n$ equal parts, so the total cost need never
+exceed $\pi/2$. Second, checking the four corners alone can miss a dark
+region, as in \fig{intro-overview}(b). A lower bound must constrain what
+happens inside the square. We build a measure of mass $\pi/2$ on the
+inscribed disk such that a beam of aperture $a$ captures mass at most $a$.
+Adding this estimate over the lamps proves optimality of the fan.
 
 \vspace{6pt}
 \noindent\begin{minipage}{\linewidth}
@@ -190,14 +219,30 @@ For one and two lights, tangent cones and the circumcircle suffice (\prop{elem12
 \end{minipage}
 \vspace{6pt}
 
-This calibration viewpoint turns an elementary covering problem into a problem in integral geometry and analysis. Ordinary Lebesgue area fails to calibrate the square tightly because rays from a vertex have lengths varying between $1$ and $\sqrt{2}$. Passing to the inscribed disk $D$ of the centered square $[-1,1]^2$ and demanding that every ray from a vertex carry unit angular mass leads directly to an Abel integral equation. Inverting this equation produces an explicit, unique radial density $\rho(z)$ on $D$ whose boundary singularity $(1-\norm{z}^2)^{-1/2}$ compensates for shrinking chord lengths near tangency. Remarkably, the same density automatically yields a \emph{position-weighted} angular inequality (\thm{main}) that penalizes every source away from the vertices by the factor $\norm{P_i-O}/\norm{V-O}$.
-
-Equality forces the positive sectors to partition the open disk up to sets of measure zero. A transition chord then forces either a fan at one vertex or a diagonal split between opposite vertices (\thm{classification}). For equal apertures this leaves four configurations for odd $n$ and eight for even $n$. In \sect{5} we also determine the optimum for every pair of multiplicities and characterize the partitions for which the global infimum survives a distinctness constraint. Section~\ref{sec:6} gives stability estimates, strong duality and explicit non-radial examples.
+\subheading{Why the disk appears}
+Ordinary area assigns different masses to equally wide beams at a corner.
+A ray close to a side travels about one unit and a diagonal ray travels
+$\sqrt2$ units. We therefore move to the inscribed disk of the centred
+square $[-1,1]^2$ and ask for a radial density giving unit mass per
+radian at a vertex. The resulting Abel equation has a unique radial
+solution in the class of \thm{abel-unique}. Its singularity at the circle
+compensates for shrinking chords near tangency. At other boundary points
+the same density yields a sharper bound, with efficiency factor
+$\norm{P_i-O}/\norm{V-O}$ (\thm{main}).
+The proof has three stages. Sections~\ref{sec:3} and~\ref{sec:4} construct
+the measure and prove the weighted inequality. Section~\ref{sec:5} explains
+which partitions preserve the optimum (\thm{balance}), how to decide
+attainment (\thm{universal}), and how to evaluate all partitions of a fixed
+size by changing the exponents in a single counting formula (\thm{count}).
+Section~\ref{sec:6} studies near equality and the freedom in choosing the
+measure.
 
 \subheading{Relation to prior literature}
-Floodlight illumination has a rich history in computational geometry; see Urrutia's survey \cite{Urrutia2000}. Four contributions are particularly relevant, and each differs from the problem studied here in essential ways.
+The distinction between prescribing the sources and prescribing the target
+is central to floodlight problems. Urrutia \cite{Urrutia2000} surveys the
+geometric setting.
 
-Bose, Guibas, Lubiw, Overmars, Souvaine, and Urrutia \cite{Bose1997} proved that $n$ floodlights at prescribed points in the plane with given apertures $a_i\le\pi$ can illuminate the entire plane $\mathbb{R}^2$ if and only if $\sum_{i=1}^n a_i\ge 2\pi$. In our model the target $Q$ is bounded and the source positions on $\partial Q$ are optimization variables; boundedness reduces the threshold from $2\pi$ to $\pi/2$ and creates the distance-to-center efficiency weight.
+Bose, Guibas, Lubiw, Overmars, Souvaine, and Urrutia \cite{Bose1997} proved that $n$ floodlights at prescribed points in the plane with given apertures $a_i\le\pi$ can illuminate the entire plane $\mathbb{R}^2$ if and only if $\sum_{i=1}^n a_i\ge 2\pi$. For the square the boundary locations are variables. The sharp total cost is $\pi/2$, and the efficiency of a lamp depends on its distance from the centre.
 
 Closest to our setting is the two-floodlight problem of Estivill-Castro and Urrutia \cite{EU1995}, who minimized $a_1+a_2$ over two boundary floodlights covering a convex $m$-gon (obtaining an $O(m^2)$ algorithm and a two-gap construction for cyclic polygons; see also \cite{EOUX1995} for vertex lights in simple polygons). For the square, their optimum is $\pi/2$. Our weighted inequality shows that allowing arbitrarily many floodlights cannot improve upon this two-light total, and settles the square case of the Estivill-Castro--Urrutia problem \cite{Urrutia2000} asking whether the apices of an optimal $k$-floodlight cover of a convex polygon must lie at vertices.
 
@@ -205,9 +250,11 @@ O'Rourke, Shermer, and Streinu \cite{OSS1995} showed that while any three vertex
 
 More recently, Alegr\'ia, Mantas, Papadopoulou, Savi\'c, Seara, and Suderland \cite{Alegria2026} studied uniform floodlight illumination through Voronoi diagrams of rotating rays, where each floodlight is anchored at a vertex and aligned with a prescribed edge ray (recovering the Brocard angle). Freeing both positions and orientations yields strictly smaller optimal apertures on the square (for instance, $\pi/8$ rather than $\pi/4$ when $n=4$) and a different extremal geometry.
 
-The present article reconstructs, verifies, and substantially extends the square portion of an earlier manuscript by the author, intentionally confining the investigation to the square so as to develop its full analytic and geometric structure before pursuing polygonal or higher-dimensional generalizations in subsequent work.
+The present paper develops the square problem from an earlier manuscript
+by the author. Restricting the target to a square lets us treat the
+multiplicity constraint and the loss of distinctness in limiting covers
+within the same model.
 
-% ============================================================================
 \clearpage
 \heading{2}{Geometric Foundations and Elementary Bounds}
 % ============================================================================
@@ -550,13 +597,16 @@ Three rays based at vertices can contain all four corners while covering zero ar
 % ============================================================================
 \heading{3}{Calibration and the Radial Density via Abel Inversion}
 % ============================================================================
-To obtain a lower bound valid for every finite cover $\{S_1,\dots,S_n\}$ of $Q$, we seek a finite positive Borel measure $\mu$ on $Q$ satisfying two properties:
-\begin{enumerate}
-\setlength{\itemsep}{2pt}
-\item[(i)] \emph{Calibration:} $\mu(S\cap Q)\le a$ for every closed sector $S$ with apex $P\in\partial Q$ and aperture $a\in[0,2\pi]$;
-\item[(ii)] \emph{Sharp total mass:} $\mu(Q)=\pi/2$.
-\end{enumerate}
-Whenever such a measure exists, finite subadditivity yields $\pi/2=\mu(Q)\le\sum_{i=1}^n\mu(S_i\cap Q)\le\sum_{i=1}^n a_i$ in a single stroke.
+A measure can convert a covering problem into an inequality. We want a
+finite positive Borel measure $\mu$ on $Q$ such that
+\[
+  \mu(Q)=\pi/2,\qquad
+  \mu(S\cap Q)\le a
+  \quad\text{for every boundary sector $S$ of aperture $a$.}
+\]
+The second condition is called calibration.
+
+Whenever such a measure exists, finite subadditivity yields $\pi/2=\mu(Q)\le\sum_{i=1}^n\mu(S_i\cap Q)\le\sum_{i=1}^n a_i$.
 
 Why does ordinary two-dimensional Lebesgue measure fail to produce the sharp constant? On $Q=[0,1]^2$, consider $\mu_c=c\,\mathrm{d}z$. A narrow sector of aperture $a$ at $V_0=(0,0)$ aimed symmetrically about the diagonal $y=x$ consists of rays of length $\sqrt{2}+O(a)$, so its area is $\frac{1}{2}(\sqrt{2})^2 a + O(a^2) = a + O(a^2)$. Calibration therefore forces $c\le 1$, which gives $\mu_1(Q)=\area(Q)=1<\pi/2$. The loss arises because rays from a vertex have non-uniform length inside $Q$: diagonal rays reach distance $\sqrt{2}$, whereas rays near the edges reach only distance $1$, so a constant density assigns far less mass per radian near the edges than along the diagonal.
 
@@ -668,7 +718,11 @@ Positivity on $D$ is immediate. Passing to polar coordinates about $O$ and setti
 % ============================================================================
 \heading{4}{The Fundamental Weighted Angular Inequality}
 % ============================================================================
-Although $\rho$ was designed to calibrate rays from the four vertices, its radial symmetry makes it even stronger at non-vertex boundary points. Work in the normalized square $Q=[-1,1]^2$ with center $O=(0,0)$ and inscribed open disk $D$. Let $p\in\partial Q$ be any boundary source and set $R:=\norm{p}\in[1,\sqrt{2}]$, with $R=\sqrt{2}$ precisely at the four vertices $(\pm 1,\pm 1)$.
+The density from \sect{3} gives unit angular mass at a corner. As a source
+moves into an open side its efficiency decreases. To quantify this loss,
+work in $Q=[-1,1]^2$ with centre $O=(0,0)$ and open inscribed disk $D$.
+Write $R=\norm p$ for a source $p\in\partial Q$. Then $1\le R\le\sqrt2$,
+and only the four vertices have $R=\sqrt2$.
 
 Consider a ray $\{p+tu:t\ge 0\}$ in a unit direction $u\in S^1$ that meets $D$. Let $H$ be the foot of the perpendicular from $O$ to the line $\{p+tu:t\in\mathbb{R}\}$, and put
 \[
@@ -820,7 +874,10 @@ Geometrically, moving a source inward along an edge from a vertex ($R=\sqrt{2}$)
 % ============================================================================
 \heading{5}{Classification of Optimal Covers and Multiplicity Gaps}
 % ============================================================================
-\thm{main} shows that vertex placement is \emph{necessary} for optimality, but it is far from sufficient: sectors placed at vertices can still waste angle outside $Q$ or overlap inside $D$. Tracing all equality conditions in the proof of \thm{main} yields a complete classification of optimal covers for arbitrary positive apertures.
+By \thm{main}, every lamp of positive width in an optimal cover starts at
+a vertex. To classify the covers we must still determine how their beams
+meet inside the disk. We then turn to prescribed multiplicities, where
+several distinct origins may approach a single vertex in the limit.
 
 \begin{theorem}[Complete classification of optimal covers]\label{thm:classification}
 Let $\mathcal{S}=\{S_1,\dots,S_n\}$ be an admissible cover of $Q=[0,1]^2$ with positive apertures $a_1,\dots,a_n>0$ satisfying $\sum_{i=1}^n a_i=\pi/2$. Then every sector $S_i$ has apex in $\verts$, lies inside the closed inward quadrant at its apex, and $\mathcal{S}$ belongs to one of exactly two geometric types:
@@ -1066,40 +1123,6 @@ For $(4,1,1)$ one has $K_\lambda=2$. The strict gap and the shielded fan
 together give $\pi/12<\alpha_{(4,1,1)}(Q)\le\pi/10$. This example explains
 why a good split bound need not be the best available bound.
 
-\subheading{An exact algebraic formulation for all partitions}
-One can also describe the value for each fixed $\lambda$ by a single real
-optimization problem with polynomial constraints. This formulation separates
-the issue of computing a value from the issue of attaining it.
-Assign one point $P_j$ to each block and one unit vector $u_{ji}$ to each
-lamp $1\le i\le m_j$. For a candidate $0\le c\le1$, require
-\[
- \begin{aligned}
- &P_j\in\partial Q,\qquad \|P_j-P_k\|^2>0\quad(j\ne k),
-    \qquad u_{ji}\cdot u_{ji}=1,\\
- &\forall X\in Q\quad\bigvee_{j,i}
- \left[D_{ji}(X)\ge0\ \land\
-  D_{ji}(X)^2\ge c^2\|X-P_j\|^2\right],
- \qquad D_{ji}(X)=u_{ji}\cdot(X-P_j).
- \end{aligned}
-\]
-Let $C_\lambda$ be the set of $c$ for which these choices exist. Then
-\[
- \boxed{\displaystyle\alpha_\lambda(Q)=2\arccos\bigl(\sup C_\lambda\bigr).}
-\]
-Indeed, at the apex both inequalities hold. Elsewhere division by the
-positive distance gives $\cos\theta\ge c$, where $\theta\in[0,\pi]$ is the
-angle to the beam axis. The sign test removes the backwards cone introduced
-by squaring. Thus the feasible common width is $2\arccos c$. Widths above
-$\pi$ can be discarded since a corner lamp of width $\pi/2$ suffices and all
-other prescribed origins can be placed at distinct boundary points. Cosine
-decreases continuously on $[0,\pi/2]$, so widths approaching the infimum give
-scores approaching the supremum, even when two blocks collide in the limit.
-
-For $(3,1,1)$ a width strictly below $\pi/8$ is therefore possible precisely
-when the displayed constraints admit $c>\cos(\pi/16)$. This is a finite
-formula over the reals for each fixed partition. The universal quantifier
-over $X$ is essential. Checking a grid alone cannot certify the formula.
-
 There is a second bound for every $r>1$. Reserve a smallest block at
 $V_2$ and aim all its lamps at $V_0$. Use the other $n-m_r$ lamps in a
 full fan at $V_0$. The same neighbourhood argument applies because the
@@ -1114,6 +1137,42 @@ $\pi/16$ while the shield gives $\pi/14$. In contrast, for $(6,2,2)$ the
 two bounds agree at $\pi/16$. Table~\ref{tab:partitions} gives representative
 families. The accompanying enumeration through $n=10$ records 80 exact
 values and 58 intervals among 138 partitions.
+
+\subheading{An exact algebraic formulation for all partitions}
+The split and fan constructions give upper bounds. For an exact test,
+write $c$ for the cosine of half the common aperture. Increasing $c$
+narrows every beam. This change of variable lets us use polynomial
+inequalities throughout the feasibility test.
+
+Assign one point $P_j$ to each block and one unit vector $u_{ji}$ to each
+lamp $1\le i\le m_j$. For a candidate $0\le c\le1$, require
+\[
+ \begin{aligned}
+ &P_j\in\partial Q,\qquad \|P_j-P_k\|^2>0\quad(j\ne k),
+    \qquad u_{ji}\cdot u_{ji}=1,\\
+ &\forall X\in Q\quad\bigvee_{j,i}
+ \left[D_{ji}(X)\ge0\ \land\
+  D_{ji}(X)^2\ge c^2\|X-P_j\|^2\right],
+ \qquad D_{ji}(X)=u_{ji}\cdot(X-P_j).
+ \end{aligned}
+\]
+Let $C_\lambda$ be the set of $c$ for which these choices exist. Then
+\[
+ \alpha_\lambda(Q)=2\arccos\bigl(\sup C_\lambda\bigr).
+\]
+Indeed, at the apex both inequalities hold. Elsewhere division by the
+positive distance gives $\cos\theta\ge c$, where $\theta\in[0,\pi]$ is the
+angle to the beam axis. The sign test removes the backwards cone introduced
+by squaring. Thus the feasible common width is $2\arccos c$. Widths above
+$\pi$ can be discarded since a corner lamp of width $\pi/2$ suffices and all
+other prescribed origins can be placed at distinct boundary points. Cosine
+decreases continuously on $[0,\pi/2]$, so widths approaching the infimum give
+scores approaching the supremum, even when two blocks collide in the limit.
+
+For $(3,1,1)$ a width strictly below $\pi/8$ is therefore possible precisely
+when the displayed constraints admit $c>\cos(\pi/16)$. This is a finite
+formula over the reals for each fixed partition. The universal quantifier
+over $X$ enforces coverage of the entire square. The proof of \thm{universal} replaces it by finitely many sign tests.
 
 \begin{table}[!htbp]
 \centering
@@ -1200,10 +1259,9 @@ Each sector occurs in at most one pair. From any boundary point distinct from th
 For $n=3$, a fan gives $30^\circ$ for $(3)$. The other two partitions, $(2,1)$ and $(1,1,1)$, both have minimum $45^\circ$ by \thm{m1-gap} and \thm{111}. At $n=4$, $(4)$ and $(2,2)$ attain $22.5^\circ$, while $(2,1,1)$ and $(1,1,1,1)$ approach it without attaining it. The remaining partition $(3,1)$ has minimum $30^\circ$.
 
 \subheading{A single rule for all multiplicity partitions}
-The half-sum test decides equality with the global bound. We now give a rule
+The half-sum test decides equality with the global bound. We next give a rule
 for the value itself. Its input is the list of positive integers
-$\lambda=(m_1,\ldots,m_r)$, with $n=\sum_j m_j$. The same construction
-applies when $r=1$, when all $m_j=1$, and when the infimum is not attained.
+$\lambda=(m_1,\ldots,m_r)$, with $n=\sum_j m_j$. The construction applies even when the infimum is not attained.
 It uses exact real algebraic arithmetic. Its cost can be large.
 
 \begin{theorem}[Universal algebraic endpoint rule]\label{thm:universal}
@@ -1223,10 +1281,10 @@ Then the following finite maximum exists and belongs to $(0,1)$.
 \]
 For every partition, without further hypotheses,
 \[
- \boxed{\displaystyle \alpha_\lambda(Q)=2\arccos\beta_\lambda},
+ \alpha_\lambda(Q)=2\arccos\beta_\lambda,
  \qquad
- \boxed{\displaystyle \alpha_\lambda(Q)\in E_\lambda
-               \ \Longleftrightarrow\ \Phi_\lambda(\beta_\lambda)}.
+ \alpha_\lambda(Q)\in E_\lambda
+               \ \Longleftrightarrow\ \Phi_\lambda(\beta_\lambda).
 \]
 In particular $\cos(\alpha_\lambda(Q)/2)$ is a real algebraic number.
 The endpoint and the attainment decision are independent of the choice of
@@ -1344,8 +1402,297 @@ of $\pi$. Finding a simpler expression in the parts $m_j$ remains a
 separate question.
 
 
-\subheading{Computational audit of the $\mathbb{F}_2$ incidence discretization}
-Prior experimental work examined a linear system $Mx=\mathbf{1}$ over $\mathbb{F}_2$ associated with vertex sectors, reporting kernel dimension $5$ with $8$ weight-two solutions for $n=2$ and kernel dimension $3$ with $4$ weight-three solutions for $n=3$. To verify what this system counts, consider at each vertex $V_k\in\verts$ the $n$ elementary sectors of aperture $\pi/(2n)$ partitioning the inward right angle, yielding $4n$ candidate sectors whose $4(n-1)$ interior dividing rays partition $(0,1)^2$ into polygonal cells. Let $M$ be the binary cell-sector incidence matrix.
+\subheading{A combinatorial formula in the multiplicities}
+\label{sec:count}
+Fix $n$. Can the geometry be treated once, before we know which lamps
+will share an origin? The answer is yes. We construct a common finite
+set of angular cuts and a finite incidence table for each intervening
+interval. Changing the partition then changes only the number of rows
+to choose and the exponents in a product. The tables are large. Their
+purpose is to give an exact formula and to isolate its combinatorial part.
+
+\begin{theorem}[Weighted inclusion--exclusion]\label{thm:count}
+For each $n\ge1$ there are real algebraic numbers
+$0=\rho_0<\rho_1<\cdots<\rho_M=1$, finite sets $P_i,T_i$, and nonnegative
+integers $a_i(p,S)$ for $p\in P_i$ and $S\subseteq T_i$. All are specified
+below from $n$ alone. For every partition $\lambda=(m_1,\ldots,m_r)\vdash n$
+define
+\begin{equation}\label{eq:counts}
+ N_i(\lambda)=
+ \sum_{f:\{1,\ldots,r\}\hookrightarrow P_i}
+ \ \sum_{S\subseteq T_i}(-1)^{|S|}
+          \prod_{j=1}^r a_i(f(j),S)^{m_j}.
+\end{equation}
+Each $N_i(\lambda)$ is a nonnegative integer. With $[E]=1$ when $E$ holds
+and $[E]=0$ otherwise, the common aperture is
+\begin{equation}\label{eq:count-formula}
+ \alpha_\lambda(Q)=
+ 2\arccos\!\left(\sum_{i=1}^{M}(\rho_i-\rho_{i-1})
+                   [N_i(\lambda)>0]\right).
+\end{equation}
+Equivalently, put $J_\lambda=\sum_{i=1}^{M}[N_i(\lambda)>0]$. Then
+$\alpha_\lambda(Q)=2\arccos\rho_{J_\lambda}$.
+\end{theorem}
+
+The integer $J_\lambda$ is a combinatorial expression in the parts.
+In particular the order of the parts has no effect, since a permutation
+merely reindexes the injections in \eqref{eq:counts}. The weights are
+universal for the square at size $n$. They are algebraic constants and need
+not be rational. No entry in the construction requires an optimal aperture
+as input.
+
+\subheading{What the integers count}
+Write $c_i=(\rho_{i-1}+\rho_i)/2$. At this score take a finite set $P_i$
+of boundary points and a finite set $U_i$ of unit directions. A candidate
+lamp is a pair $(p,u)\in P_i\times U_i$. It illuminates $X\in Q$ when
+\[
+ u\cdot(X-p)\ge0,\qquad
+ (u\cdot(X-p))^2\ge c_i^2\norm{X-p}^2 .
+\]
+We specify the sets in \lem{catalogue}. For now assume two properties.
+Feasibility is constant on each open score interval, for every partition.
+Whenever a cover exists at its midpoint, a cover of the same type exists
+using just the candidate lamps.
+
+Let $T_i$ consist of all subsets $D\subseteq P_i\times U_i$ whose lamps
+miss at least one common point of $Q$. This finite family can be constructed
+using only sign tests. For each $D$ apply the two coordinate eliminations
+in the proof of \thm{universal} to the lamps of $D$, with
+$s=\sqrt{1-c_i^2}$. Include $D$ if any choice of violated sides passes.
+In particular the empty set belongs to $T_i$.
+
+A selected list of lamps fails to cover $Q$ exactly when it is contained
+in some $D\in T_i$. Indeed, if the list misses a point, its own set of
+distinct lamps is one such $D$. Conversely any list drawn entirely from
+$D$ misses a point common to $D$. Define the integer
+\[
+ a_i(p,S)=\#\{u\in U_i:(p,u)\in D\ \text{for every }D\in S\}.
+\]
+For $S=\varnothing$ all directions are allowed. These integers depend only
+on the incidence of the candidate lamps with the sets $D$.
+
+\begin{proof}[Proof of \thm{count} given the two sampling properties]
+Fix an injection $f$. For each $D\in T_i$ the bad event is that every
+selected lamp belongs to $D$. To meet all the bad events indexed by $S$,
+each lamp in block $j$ must choose one of $a_i(f(j),S)$ directions.
+The choices are independent, and repeats are allowed. Hence the number
+of lists meeting all those events is the product in \eqref{eq:counts}.
+Inclusion--exclusion removes every list that misses a point. Summing over
+injections counts exactly the labelled covers of type $\lambda$ in the
+finite table. The block labels matter to the count, but only its positivity
+enters the aperture.
+
+Let $b=\cos(\alpha_\lambda(Q)/2)$. The first sampling property forces
+$b$ to be a cut, since every smaller nonnegative score is feasible and
+every larger score is infeasible. By the second property $N_i(\lambda)>0$
+precisely for the intervals to the left of $b$. Their lengths sum to $b$.
+This proves both forms of the formula. No test at $b$ was used, so the
+proof includes infima that are never attained.
+\end{proof}
+
+\subheading{One polynomial for all partitions of a given size}
+It is possible to remove even the sum over injections from the statement
+of the answer. Give $x_h$ weight $h$, and put
+$d_h=\#\{j:m_j=h\}$. The monomial $x^\lambda=\prod_{h=1}^n x_h^{d_h}$
+records the partition without labelling equal parts. Form the polynomial
+\[
+ F_{n,i}(x)=
+ \sum_{S\subseteq T_i}(-1)^{|S|}
+ \prod_{p\in P_i}\left(1+\sum_{h=1}^n a_i(p,S)^h x_h\right).
+\]
+Terms of weight greater than $n$ may be discarded during multiplication.
+Let $\operatorname{supp}_n F$ denote the sum of the monomials of weight $n$
+with positive coefficient in $F$, each taken once. Define
+\[
+ G_n(x)=\sum_{i=1}^M(\rho_i-\rho_{i-1})\,\operatorname{supp}_n F_{n,i}(x).
+\]
+The desired aperture is determined by a single coefficient.
+\begin{equation}\label{eq:coefficient}
+ \alpha_\lambda(Q)=2\arccos\!\left([x^\lambda]\,G_n(x)\right).
+\end{equation}
+Indeed, in the factor for $p$, the constant term leaves that origin unused
+and the term indexed by $h$ assigns exactly $h$ lamps to it. A product can
+use each origin at most once. Labelling the blocks of each size gives
+\[
+ \left(\prod_{h=1}^n d_h!\right)[x^\lambda]F_{n,i}=N_i(\lambda).
+\]
+The factorials are positive, so testing the coefficient for positivity
+recovers exactly the indicator in \eqref{eq:count-formula}. For instance,
+$(3,1,1,1,1)$ selects $x_3 x_1^4$ in $G_7$ and $(3,2,2)$ selects
+$x_3 x_2^2$ in the very same polynomial. Neither the cuts nor the incidence
+tables depend on which coefficient is requested.
+
+\subheading{A counting example on the square}
+Use a deliberately small table at aperture $\pi/4$. Take $p=(0,0)$,
+$q=(1,1)$ and three available axes, at $22.5^\circ$, $67.5^\circ$ and
+$202.5^\circ$ from the positive horizontal axis. At $p$ the first axis
+covers the lower triangle $y\le x$ and the second covers the upper triangle
+$y\ge x$. At $q$ only the third axis illuminates more than the apex, and
+it covers the upper triangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.35,font=\small]
+\foreach \k/\labeltext in {0/{$p,\ 22.5^\circ$},1/{$p,\ 67.5^\circ$},2/{$q,\ 202.5^\circ$}}{
+\begin{scope}[shift={({1.95*\k},0)}]
+\ifnum\k=0
+ \fill[peach] (0,0)--(1,0)--(1,1)--cycle;
+ \draw[rbeam,->] (0,0)--(.86,.3562);
+\else
+ \fill[sea] (0,0)--(0,1)--(1,1)--cycle;
+ \ifnum\k=1
+  \draw[beam,->] (0,0)--(.3562,.86);
+ \else
+  \draw[beam,->] (1,1)--(.14,.6438);
+ \fi
+\fi
+\draw[edge] (0,0) rectangle (1,1);
+\draw[slate] (0,0)--(1,1);
+\ifnum\k=2 \fill[ink] (1,1) circle(.8pt);
+\else \fill[ink] (0,0) circle(.8pt);\fi
+\node[below=3pt] at (.5,0) {\labeltext};
+\end{scope}}
+\end{tikzpicture}
+\figtext{count-demo}{The three useful choices in the example. The other
+three point out of the square. The upper triangle has two suppliers and the
+lower triangle has only one.}
+\end{center}
+
+Only the maximal forbidden sets matter here. Let $D_1$ consist of lamps
+that miss the interior of the lower triangle and $D_2$ of those that miss
+the interior of the upper one. Every failed list is contained in at least
+one of them. We may therefore use just these two tests.
+\[
+\begin{array}{c|rrrr}
+ S & \varnothing & \{D_1\} & \{D_2\} & \{D_1,D_2\}\\ \hline
+ a(p,S)&3&2&2&1\\
+ a(q,S)&3&3&2&2
+\end{array}
+\]
+For three lamps at $p$ and one at $q$, the contribution is
+$3^3\cdot3-2^3\cdot3-2^3\cdot2+1^3\cdot2=43$.
+Reversing the rows gives $19$, hence $62$ labelled covers for $(3,1)$.
+For $(2,2)$ each assignment contributes $81-36-16+4=33$, hence $66$
+labelled covers. Only the exponents have changed. This example illustrates
+the counting identity at a fixed width. It does not determine either
+optimal aperture.
+
+\subheading{Universal constants without solving any partition}
+Here is an explicit choice of the constants in \thm{count}. The deliberately
+generous bounds keep the proof independent of optimizations in real
+quantifier elimination. Put
+\[
+ d=4n+3,\qquad B_k=16^{\,6^{d-k}}\quad(1\le k\le d).
+\]
+Let $\mathcal P_k$ contain all nonzero polynomials in $k$ ordered variables
+with integer coefficients, total degree at most $B_k$ and sum of absolute
+coefficients at most $2^{B_k}$. This is a finite list determined by $n$.
+The cuts are $0,1$ and all distinct real roots in $(0,1)$ of polynomials
+in $\mathcal P_1$.
+
+For a midpoint $c_i$ the following finite prescription gives the rows
+and columns. Use the coordinate order
+\[
+ c,\quad (p_{\ell,x},p_{\ell,y})_{\ell=1}^n,\quad
+ (u_{\ell,x},u_{\ell,y})_{\ell=1}^n,\quad X_x,X_y .
+\]
+Start with $c=c_i$. For each $k=2,\ldots,d-2$, retain every extension of
+each prefix by one of the following numbers. Specialize $\mathcal P_k$
+at the prefix, discarding identically zero polynomials. Take every
+distinct real root, every midpoint of consecutive roots, and one point
+one unit beyond each extreme root. If there are no roots take just zero.
+Let $P_i$ consist of all boundary point pairs appearing in the point slots
+of the resulting tuples. Let $U_i$ consist of all unit vectors appearing in
+the axis slots. Discard duplicate pairs. All choices are algebraic and
+finite. Equivalently, take all tuples of length $d-2$ whose coordinates
+satisfy these prefix conditions. This describes a finite set without
+reference to feasibility for any particular partition.
+
+\begin{lemma}[Uniform sampling]\label{lem:catalogue}
+The cuts and candidate lamps just defined have both sampling properties
+used in \thm{count}, simultaneously for every partition of $n$.
+\end{lemma}
+\begin{proof}
+We give the projection argument because an arbitrary finite grid can lose
+a narrow dark region or a configuration with coincident lamp directions.
+The principle is cylindrical decomposition \cite{CollinsHong1991}.
+
+\textit{Control of roots.}
+Suppose all signs from $\mathcal P_{k-1}$ are constant on a connected
+base cell. Write $B=B_k$. For any polynomial in $\mathcal P_k$, regard
+the last variable as the univariate argument. All coefficient polynomials
+belong to $\mathcal P_{k-1}$ unless zero. Thus the degree after specialization
+is fixed, or the polynomial vanishes identically throughout the cell.
+Discard the latter. For two remaining nonconstant polynomials use their
+Sylvester matrix, and for each polynomial of degree at least two also use
+the matrix with its derivative. Take the truncations corresponding to the
+actual degrees on the cell.
+
+Every minor is zero identically or lies in $\mathcal P_{k-1}$. Indeed its
+order is at most $2B$, its degree at most $2B^2$, and its coefficient
+sum in absolute value is at most
+\[
+ (2B)!\,(B\,2^B)^{2B}\le 2^{B^6}.
+\]
+The bound follows by expanding the determinant and using submultiplicativity
+of the coefficient norm. Both bounds fit $B_{k-1}=B^6$. Consequently the
+matrix ranks are constant. The nullity of a Sylvester matrix is the degree
+of the greatest common divisor. To see this, divide the two polynomials
+by their common divisor. A relation between the original polynomials of
+the prescribed degree bounds must be a multiple of the coprime relation,
+with the multiplier of degree below the degree of the common divisor.
+
+For a polynomial and its derivative this fixes the number of distinct
+complex roots. Locally, surround those roots by disjoint small disks.
+Continuity of the multiset of roots \cite{NathansonRoss2022} keeps the
+multiplicity in each disk fixed. No root can split since the total number
+of distinct roots is fixed. Real roots stay real by conjugation.
+For a pair of polynomials the common-divisor degree prevents a shared
+root from separating, since distinct roots cannot newly meet in these
+disjoint disks. Thus the ordered real roots of the whole list vary
+continuously, with the same incidences throughout the connected cell.
+Their graphs and the open strips between them are connected, and each
+polynomial has constant sign on each such piece. The stated sampling
+rule visits every piece above a sampled base point.
+
+\textit{Application to the square.}
+Use $n$ labelled lamps, with one point variable per lamp. Express any
+prescribed coincidences by coordinate equalities and distinctness by
+positive squared distances. The boundary, unit-vector and cone tests
+above use only polynomials of degree at most four with coefficient sums
+below $2^{16}$. Thus the same list $\mathcal P_d$ handles every choice
+of blocks. Lift first through the placement coordinates and then through
+the two target coordinates. The truth of coverage is constant on each
+placement cell, since the same target cells lie above every point of that
+cell and each has constant signs. Existence of a covering placement is
+therefore constant over each open score interval. This proves the first
+property.
+
+At the chosen midpoint, a feasible placement belongs to a cell represented
+by one of the retained tuples. Its representative has exactly the same
+coincidences, distinctness and coverage. Its rows and columns occur in
+$P_i$ and $U_i$. Recombining rows and columns can only add candidates, and
+the tests defining $T_i$ check every resulting list against the whole
+square. This proves the second property.
+\end{proof}
+
+\subheading{Scope of the formula}
+The finite sum removes placement variables and any partition-specific
+elimination from the evaluation of $\lambda$. The universal tables are
+much too large for routine computation. A simpler formula in terms of
+subset sums alone would be stronger computationally. For example, let
+$\delta_\lambda=\min_{I}|n-2\sum_{j\in I}m_j|$. Since $2K_\lambda=
+n-\delta_\lambda$, the two upper bounds above combine to give
+\[
+ \alpha_\lambda(Q)\le
+ \frac{\pi}{2\bigl(n-\min\{\delta_\lambda,m_r\}\bigr)}
+ \qquad(r>1).
+\]
+This is exact when $\delta_\lambda=0$ and for every two-block partition
+by \thm{m1-gap}. The inclusion--exclusion formula does not imply equality
+in this simpler estimate.
+
+\subheading{A separate finite experiment with vertex fans}
+The tables in \thm{count} are complete for a fixed size. A much smaller experiment uses only the rays of the four corner fans. It can test the classification on this restricted set. Earlier experiments examined a linear system $Mx=\mathbf{1}$ over $\mathbb{F}_2$ associated with vertex sectors, reporting kernel dimension $5$ with $8$ weight-two solutions for $n=2$ and kernel dimension $3$ with $4$ weight-three solutions for $n=3$. To verify what this system counts, consider at each vertex $V_k\in\verts$ the $n$ elementary sectors of aperture $\pi/(2n)$ partitioning the inward right angle, yielding $4n$ candidate sectors whose $4(n-1)$ interior dividing rays partition $(0,1)^2$ into polygonal cells. Let $M$ be the binary cell-sector incidence matrix.
 
 Reconstructing $M$ computationally for $n=1,\dots,6$ (Table~\ref{tab:f2}) confirms the reported values for $n=2$ and $n=3$ and reveals a clean parity law: for odd $n$, $\dim\ker_{\mathbb{F}_2}(M)=3$ (spanned by differences of the $4$ single-vertex fans), whereas for even $n$, the two diagonal splits contribute $2$ additional independent null vectors, raising the nullity to $5$. Importantly, an $\mathbb{F}_2$-solution of $Mx=\mathbf{1}$ only enforces that each cell is covered an \emph{odd} number of times; verifying $Mx=\mathbf{1}$ over $\mathbb{R}$ confirms that every Hamming-weight-$n$ $\mathbb{F}_2$-solution in Table~\ref{tab:f2} is in fact an exact geometric partition. Nevertheless, $M$ restricts attention to $4n$ pre-selected vertex sectors; it is \thm{classification}, not the finite matrix audit, that establishes completeness across all continuous placements and orientations.
 Compare cells across each dividing ray away from intersections. In a kernel vector, adjacent coefficients at its vertex agree unless another ray coincides with it. Only diagonals coincide, and only for even $n$. Thus odd $n$ gives four fan coefficients with one sum constraint. Even $n$ gives eight half-fan coefficients, two independent equations equating jumps across the diagonals, and one independent constraint on a reference cell. These suffice since a generic path crosses one line at a time. The nullities are $3$ and $5$.
@@ -1371,7 +1718,7 @@ $6$ & $84$ & $24$ & $19$ & $5$ & $8$ & $8$ (types $(6)$ and $(3,3)$) \\
 % ============================================================================
 \heading{6}{Rigidity, Quantitative Stability and Calibrated Measures}
 % ============================================================================
-The weighted inequality \eqref{eq:weighted} governs not only exact optima, but also near-optimal covers and the dual space of calibrated measures.
+The slack in \eqref{eq:weighted} measures how much aperture can be spent away from the vertices. We first quantify this loss, then ask which other measures could prove the same sharp bound.
 
 \subheading{Quantitative vertex-concentration stability}
 If a cover has total aperture within $\varepsilon$ of $\pi/2$, almost all of its angular budget must concentrate near the four vertices.
@@ -1535,10 +1882,14 @@ and the inequalities at nonvertex sources.
 
 \heading{7}{Open Problems}
 % ============================================================================
-Several questions about the square remain open beyond the results established above.
+The counting formula determines the value in principle. Its size raises
+a more specific question about the arithmetic of the parts.
 
-\begin{openproblem}[General multiplicity partitions]\label{prob:general-lambda}
-Find a direct formula in the parts $m_j$ for the strict-gap cases of \thm{balance} that avoids the general elimination step in \thm{universal}. For instance, is the upper bound $\pi/8$ sharp for $(3,1,1)$?
+\begin{openproblem}[A smaller combinatorial formula]\label{prob:general-lambda}
+Can one replace the universal algebraic tables in \thm{count} by a formula
+using only elementary integer statistics of $\lambda$? In particular, for
+$r>1$, when is the upper bound $\pi/[2(n-\min\{\delta_\lambda,m_r\})]$
+sharp? Even the instance $(3,1,1)$ asks whether $\pi/8$ can be improved.
 \end{openproblem}
 
 \begin{openproblem}[Odd distinct sources and separated sources]\label{prob:asymptotics}
@@ -1568,17 +1919,43 @@ Given a closed subset $\Gamma\subset\partial Q$ (such as a single edge, two adja
 % ============================================================================
 \heading{8}{Concluding Remarks and Declaration on the Use of Artificial Intelligence}
 % ============================================================================
-A corner count settles the three-distinct-source case. Connectedness of projected segments controls two arbitrary source groups. For unrestricted covers the calibrated disk accounts for all directions simultaneously. Its equality cases fix the geometry of optimal covers, while the compactness argument separates an actual optimum from a limit of covers whose origins collide.
+The six-lamp example illustrates three different questions. The total
+mass of the calibrated disk fixes the unrestricted width. The subset sums
+of a partition decide whether that width can be approached. Counting
+the occupied vertices decides whether it can be attained. For widths
+above the unrestricted optimum, \eqref{eq:count-formula} gives an exact
+finite expression at the cost of large universal tables. Reducing those
+tables is a natural next step.
 
 \subheading{Declaration on the use of artificial intelligence}
-This article was developed with substantial assistance from artificial intelligence systems, documented transparently as follows. The original problem formulation, the conjecture $\alpha_n(Q)=\pi/(2n)$, the radial density \eqref{eq:density}, the weighted angular inequality \eqref{eq:weighted}, and the initial multiplicity framework originate from the author's earlier manuscript \emph{Angular Illumination of the Square, Convex Polygons, and Polyhedra} (M.H.\ Alberto). Artificial intelligence models were used extensively during the reconstruction, extension, and critical revision of this work: \emph{Astra~6.3} (in its High and Medium modalities) assisted with mathematical exploration, proof strategies, analytical calculations (including Abel inversion, optimal-cover classification, multiplicity gap proofs, and non-radial perturbation constructions), and referee-level auditing, while \emph{Sol~6.2 Instant} assisted with rapid technical queries and structural organization. Symbolic and numerical scripts in Python (SymPy, NumPy, SciPy) were used to audit the $\mathbb{F}_2$ incidence matrices and verify integrals and perturbation bounds; every theorem, proposition, lemma, and corollary in the text is proved analytically.
+The author formulated the problem and developed the radial density,
+the weighted inequality and the multiplicity framework in the earlier
+manuscript \emph{Angular Illumination of the Square, Convex Polygons,
+and Polyhedra}. The author used AI assistance for proof exploration,
+calculation, drafting, revision and Lean formalization. The earlier
+draft of this paper credits \emph{Astra~6.3} and
+\emph{Sol~6.2 Instant}. The accompanying Python scripts check incidence
+counts, polynomial identities and the partition tables. The author
+assumes responsibility for the mathematics.
 
-The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted bound, vertex localization, the common optimum, the two-origin formula and the three-distinct-origin minimum. It also establishes both directions of \thm{balance}, nonattainment of the global aperture with three or more origins, the algebraic formula for every partition, the distinct-source asymptotic, both stability estimates and equality of the primal and dual values. Both the split and the reserved-block bounds are verified. For \thm{universal}, Lean verifies the finite coverage test, the threshold characterization and the endpoint rule given a correct sign chart. The existence and effective construction of the chart use classical real quantifier elimination outside Lean. The disk density in the intermediate calculations is scaled by $\pi$ and is rescaled for duality. The full geometric classification, Abel uniqueness and the full structure of the maximizing measures remain outside this formal verification. The author assumes responsibility for the mathematical content.
+\subheading{Formal verification}
+Lean~4.28.0 with Mathlib~v4.28.0 verifies the weighted bound, vertex
+localization, the common optimum, the two-origin and three-distinct-origin
+minima, the balance criterion, nonattainment with three or more origins
+at the global value, both general upper bounds, the distinct-source
+asymptotic, stability and the equality of the primal and dual values.
 
+For \thm{universal}, Lean checks coverage and endpoint selection given
+a valid sign chart. For \thm{count}, it proves the count, the weighted
+sum and the existence by choice of a common finite catalogue. The
+explicit construction in \lem{catalogue}, the coefficient identity
+\eqref{eq:coefficient}, the complete geometric classification, Abel
+uniqueness and the structure of maximizing measures are proved on paper.
+The verification notes map each formal claim to its Lean declaration.
 \begingroup
 \small
-\begin{thebibliography}{9}
-\setlength{\itemsep}{4pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 
 \bibitem{Alegria2026}
 C. Alegr\'ia, I. Mantas, E. Papadopoulou, M. Savi\'c, C. Seara, and M. Suderland.
@@ -1610,6 +1987,10 @@ R. Gorenflo and S. Vessella.
 \emph{Abel Integral Equations: Analysis and Applications}.
 Lecture Notes in Mathematics \textbf{1461}, Springer-Verlag, Berlin, 1991.
 
+\bibitem{NathansonRoss2022}
+M. B. Nathanson and D. A. Ross.
+\href{https://arxiv.org/abs/2206.13013}{Continuity of the roots of a polynomial}.
+Preprint, 2022.
 \bibitem{OSS1995}
 J. O'Rourke, T. Shermer, and I. Streinu.
 \href{https://cccg.ca/proceedings/1995/Paper26.pdf}{Illuminating convex polygons with vertex floodlights}.

@@ -1,3 +1,4 @@
+import ACMGI.Uniform
 import ACMGI.Selection
 import ACMGI.Shield
 import ACMGI.Criterion
@@ -71,3 +72,15 @@ import ACMGI.Rigidity
 #print axioms ACMGI.universal_partition
 #print axioms ACMGI.endpoint_rule
 #print axioms ACMGI.finite_partition_formula
+#print axioms ACMGI.count_identity
+#print axioms ACMGI.count_positive
+#print axioms ACMGI.Alphabet.dark_test
+#print axioms ACMGI.Alphabet.hits_iff
+#print axioms ACMGI.Alphabet.count_iff
+#print axioms ACMGI.Catalogue.cell_value
+#print axioms ACMGI.Catalogue.sum_eq_threshold
+#print axioms ACMGI.Catalogue.multiplicity_formula
+#print axioms ACMGI.finite_partitions
+#print axioms ACMGI.common_samples
+#print axioms ACMGI.catalogue_exists
+#print axioms ACMGI.uniform_multiplicity_formula

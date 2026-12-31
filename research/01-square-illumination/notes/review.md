@@ -21,6 +21,7 @@ All names below belong to the namespace `ACMGI`. Points are complex numbers and 
 | Polynomial characterization for every partition | `score_iff`, `alphaFor_formula` | [Algebraic](../lean/ACMGI/Algebraic.lean) |
 | 5.10, universal threshold and endpoint selection | `universal_partition`, `finite_partition_formula` | [Proof scope](#theorem-510--one-rule-for-every-partition) |
 | 5.9, including attainment | `four_visits`, `three_distinct_minimum`, `three_distinct_optimum` | [Visits](../lean/ACMGI/Visits.lean) |
+| 5.11, inclusion–exclusion and a common finite catalogue | `count_identity`, `uniform_multiplicity_formula` | [Proof map](#theorem-511--multiplicity-formula) |
 | Distinct sources, upper bound and limit | `distinct_upper`, `distinct_asymptotic` | [Distinct](../lean/ACMGI/Distinct.lean) |
 | 6.1, both estimates | `radial_stability`, `euclidean_stability` | [Stability](../lean/ACMGI/Stability.lean) |
 | Primal and dual attainment and equality | `total_minimum`, `dual_maximum`, `strong_duality` | [Duality](../lean/ACMGI/Duality.lean) |
@@ -120,6 +121,29 @@ Given any list of positive multiplicities, the algorithm returns an algebraic nu
 
 This is an exact finite algorithm in the mathematical sense. Its intermediate polynomials can grow rapidly. The [catalogue](partitions.csv) uses the simpler bounds and exact special cases. It does not claim that general quantifier elimination has been run on those entries.
 
+## Theorem 5.11 — Multiplicity formula
+
+The article gives a weighted sum and a coefficient form. In the second form write $x^\lambda=\prod_j x_{m_j}$. Then $[x^\lambda]G_n$ is the cosine of the optimal half-aperture. The variables record block sizes, so a repeated part contributes a repeated factor. Two different partitions of the same total use exactly the same polynomial.
+
+### Formal proof map
+
+| Module | Mathematical argument |
+| --- | --- |
+| [Incidence](../lean/ACMGI/Incidence.lean) | Fix an injection of the block labels into the rows. The number of lists missing all tests in a subset is a product of powers because choices of columns are independent. Expanding inclusion–exclusion gives one for each covering list and zero otherwise. The result is positive precisely when a list exists. |
+| [Alphabet](../lean/ACMGI/Alphabet.lean) | A forbidden subset consists of candidate lamps all missing a common point. Every failed list supplies such a subset by forgetting repetitions. Conversely containment in one witnesses failure. The finite sign test from Theorem 5.10 determines these subsets. If the placement alphabet supplies representatives for feasible configurations, a positive count is equivalent to feasibility. |
+| [Combinatorial](../lean/ACMGI/Combinatorial.lean) | Feasibility is constant between adjacent cuts. The feasible intervals form an initial segment. Each contribution is the increment of the cut coordinate truncated at the threshold. Telescoping gives the threshold, independently of endpoint attainment. |
+| [Uniform](../lean/ACMGI/Uniform.lean) | A labelled partition of $n$ has at most $n$ parts, each at most $n$. Encode it by a bounded length and a zero-padded vector. There are finitely many such partitions. Choose witnesses for all feasible types at each sample score, take the union of their lamps and order the joint cuts. One catalogue works for all types. |
+
+### What the existence theorem supplies
+
+The unconditional Lean declaration `ACMGI.uniform_multiplicity_formula` proves that a common finite catalogue exists for every positive size. The proof in Lean uses the unknown thresholds as cuts and classical choice for witnesses. It cannot be used to compute the thresholds. The weighted sum theorem `Catalogue.multiplicity_formula` applies to **any** valid catalogue.
+
+The constructive argument in Lemma 5.12 is separate. It specifies the cuts using all integer polynomials under explicit bounds in $n$. At each level the next coefficient and Sylvester-minor bounds fit inside the preceding level. Sign-invariant cells therefore give the required placement witnesses. This construction uses no optimal apertures as inputs. It is proved mathematically, outside Lean. Its size makes it unsuitable for generating the table through ten.
+
+The product polynomial follows by choosing at most one block per origin. Label assignments multiply each coefficient by the factorial of the number of blocks of each size. This coefficient identity is proved on paper. The [independent test](../experiments/test_counting.py) compares direct enumeration, the alternating sum and polynomial multiplication for all 256 binary tables with two origins, two directions and two targets, across seven multiplicity patterns. It also reproduces Figure 15. These are checks of the combinatorial identity, not numerical validation of the universal sampling bound.
+
+An elementary identity involving only subset sums, the minimum part and integer arithmetic remains open. The discrepancy expression in the paper is an upper bound.
+
 ## Independent check of the non-radial example
 
 The [exact script](../experiments/kernel.py) uses the nine monomials $U^i W^j$ with $i+2j\le4$, where $U=x^2+y^2$ and $W=x^2y^2$. After the common factor $B^{5/2}$ is removed, each even chord monomial contributes
@@ -144,6 +168,7 @@ The perturbation itself changes sign. Positivity is required of the **perturbed 
 From the article directory, run the following commands.
 
 ~~~sh
+python -m unittest discover -s experiments -p "test_*.py"
 python experiments/incidence.py
 python experiments/kernel.py
 python experiments/partitions.py --through 10 > notes/partitions.csv
