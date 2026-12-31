@@ -1,3 +1,6 @@
+import ACMGI.Shield
+import ACMGI.Criterion
+import ACMGI.Algebraic
 import ACMGI.Distinct
 import ACMGI.Balanced
 import ACMGI.Stability
@@ -40,3 +43,21 @@ import ACMGI.Rigidity
 #print axioms ACMGI.radial_calibrated
 #print axioms ACMGI.dual_maximum
 #print axioms ACMGI.strong_duality
+#print axioms ACMGI.halfSplit_iff
+#print axioms ACMGI.split_upper
+#print axioms ACMGI.Tight.privatePoint
+#print axioms ACMGI.Tight.no_overlap
+#print axioms ACMGI.Tight.vertex_load
+#print axioms ACMGI.limiting_cover
+#print axioms ACMGI.Approaches.no_fan
+#print axioms ACMGI.halfSplit_necessary
+#print axioms ACMGI.balanced_criterion
+#print axioms ACMGI.all_partitions
+#print axioms ACMGI.strict_gap
+#print axioms ACMGI.odd_gap
+#print axioms ACMGI.no_attainment
+#print axioms ACMGI.score_iff
+#print axioms ACMGI.score_supremum
+#print axioms ACMGI.alphaFor_formula
+#print axioms ACMGI.shield_upper
+#print axioms ACMGI.reserve_block

@@ -208,38 +208,204 @@ More recently, Alegr\'ia, Mantas, Papadopoulou, Savi\'c, Seara, and Suderland \c
 The present article reconstructs, verifies, and substantially extends the square portion of an earlier manuscript by the author, intentionally confining the investigation to the square so as to develop its full analytic and geometric structure before pursuing polygonal or higher-dimensional generalizations in subsequent work.
 
 % ============================================================================
+\clearpage
 \heading{2}{Geometric Foundations and Elementary Bounds}
 % ============================================================================
-Let $Q=[0,1]^2$ denote the closed unit square, with center $O=(\frac{1}{2},\frac{1}{2})$, boundary $\partial Q$, and vertex set $\verts=\{V_0,V_1,V_2,V_3\}$ ordered counterclockwise as $V_0=(0,0)$, $V_1=(1,0)$, $V_2=(1,1)$, and $V_3=(0,1)$.
+We work in $Q=[0,1]^2$. Its boundary $\partial Q$ consists of the four closed sides.
+The vertices, in counterclockwise order, are $V_0=(0,0)$, $V_1=(1,0)$,
+$V_2=(1,1)$ and $V_3=(0,1)$. Write $\verts=\{V_0,V_1,V_2,V_3\}$ and
+$O=(1/2,1/2)$. We measure angles counterclockwise from the positive horizontal
+axis. A full turn measures $2\pi$ radians.
 
-\begin{definition}[Angular sectors and admissible covers]
-A \emph{closed angular sector} (or \emph{floodlight}) of \emph{apex} $P\in\mathbb{R}^2$, \emph{orientation} $\phi\in\mathbb{R}/2\pi\mathbb{Z}$, and \emph{aperture} $a\in[0,2\pi]$ is the set
+\begingroup\renewcommand{\thetheorem}{\thesection.\arabic{theorem}a}\begin{definition}[A closed angular sector]\label{def:beam}
+Choose an apex $P$, a starting direction $\phi$ and an aperture $0\le a\le 2\pi$.
+Write $e(\theta)=(\cos\theta,\sin\theta)$. The sector is
 \[
-  S(P,\phi,a) := \{P\}\cup\bigl\{P + t(\cos\theta,\sin\theta) : t\ge 0,\ \theta\in[\phi,\phi+a]\bigr\}.
+ S(P,\phi,a)=\{P+t\,e(\phi+s):t\ge0,\ 0\le s\le a\}.
 \]
-An \emph{admissible cover} of $Q$ of size $n$ is a finite family $\mathcal{S}=\{S_1,\dots,S_n\}$ of closed angular sectors $S_i=S(P_i,\phi_i,a_i)$ with $P_i\in\partial Q$ such that $Q\subseteq\bigcup_{i=1}^n S_i$. Sources may coincide and orientations are independent.
-\end{definition}
+Here $s$ turns the ray and $t$ moves along it. Replacing $\phi$ by $\phi+2\pi$
+gives the same sector. The illuminated part of the square is $S(P,\phi,a)\cap Q$.
+\end{definition}\endgroup
 
-\begin{definition}[Optimal apertures and multiplicity partitions]
-For each integer $n\ge 1$, define the \emph{least common aperture} and the \emph{minimum total angular cost} by
-\begin{align*}
-  \alpha_n(Q) &:= \inf\bigl\{a\ge 0 : Q \text{ admits a cover } \{S_1,\dots,S_n\} \text{ with } a_1=\dots=a_n=a\bigr\},\\
-  \angcost(Q) &:= \inf\Bigl\{\sum_{i=1}^n a_i : n\ge 1,\ \{S_1,\dots,S_n\} \text{ is an admissible cover of } Q\Bigr\}.
-\end{align*}
-An admissible cover is \emph{optimal} if $\sum_{i=1}^n a_i=\angcost(Q)$. Given an integer partition $\lambda=(m_1,\dots,m_r)\vdash n$ with $m_1\ge\dots\ge m_r\ge 1$ and $\sum_{j=1}^r m_j=n$, a cover has \emph{multiplicity type} $\lambda$ if there exist $r$ pairwise distinct points $P_1,\dots,P_r\in\partial Q$ such that exactly $m_j$ sectors have apex $P_j$. We put
+\begin{center}
+\begin{tikzpicture}[scale=3,font=\small]
+\begin{scope}
+\fill[mist] (0,0)--(15:1.47) arc(15:55:1.47)--cycle;
+\draw[slate,dashed] (0,0)--(1.52,0);
+\draw[beam,->] (0,0)--(15:1.58) node[right] {$\phi$};
+\draw[beam,->] (0,0)--(55:1.58) node[above] {$\phi+a$};
+\draw[rbeam] (0,0)--(35:1.11) node[midway,above] {$t$};
+\draw[rbeam,->] (15:.49) arc(15:55:.49);
+\node at (35:.60) {$a$};
+\fill[rust] (35:1.11) circle(.65pt) node[right] {$X$};
+\fill[ink] (0,0) circle(.65pt) node[below] {$P$};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+\fill[mist] (0,0)--(1,{tan(15)})--(1,1)--({1/tan(55)},1)--cycle;
+\draw[edge] (0,0) rectangle (1,1);
+\draw[beam] (1,{tan(15)})--(0,0)--({1/tan(55)},1);
+\fill[ink] (0,0) circle(.65pt) node[below] {$P$};
+\node at (.71,.55) {$S\cap Q$};
+\end{scope}
+\end{tikzpicture}
+\figtext{beam-model}{The same beam before and after clipping to the square.
+Here $\phi=15^\circ$ and $a=40^\circ$. The point $X$ has direction $35^\circ$,
+so it lies $20^\circ$ inside the sweep. The rays continue indefinitely.}
+\end{center}
+
+\noindent\textbf{Definition 2.1b (Admissible cover).}
+Take an indexed family $\mathcal S=(S_i)_{i=1}^n$, with
+$S_i=S(P_i,\phi_i,a_i)$ and $P_i\in\partial Q$. It is an admissible cover if
 \[
-  \alpha_\lambda(Q) := \inf\bigl\{a\ge 0 : Q \text{ admits a cover of type } \lambda \text{ with common aperture } a\bigr\}.
+ \text{for every }X\in Q\text{ there is an }i\text{ with }X\in S_i.
 \]
-\end{definition}
+The order of the quantifiers matters. Different points may use different lights.
+A lamp covers its own apex ($t=0$), both limiting rays count, and several lamps
+may share an apex. Aperture zero gives a single ray.
 
-Every Euclidean similarity $T(z)=\kappa U z + w$ ($\kappa>0$, $U\in O(2)$, $w\in\mathbb{R}^2$) preserves angles and maps closed sectors to closed sectors of identical aperture; hence $\alpha_n$, $\angcost$, and $\alpha_\lambda$ are similarity-invariant. Moreover, the dihedral symmetry group $D_4$ of $Q$ acts on admissible covers while preserving apertures, total cost, and multiplicity types.
+\begin{center}
+\begin{tikzpicture}[scale=2.65,font=\small]
+\foreach \d/\ang/\txt in {0/45/Complete,2/38/Incomplete}{
+\begin{scope}[shift={(\d,0)}]
+\fill[mist] (0,0)--(1,0)--(1,{tan(\ang)})--cycle;
+\fill[peach] (0,0)--(0,1)--({tan(\ang)},1)--cycle;
+\draw[edge] (0,0) rectangle (1,1);
+\draw[beam] (0,0)--(1,{tan(\ang)});
+\draw[rbeam] (0,0)--({tan(\ang)},1);
+\fill[ink] (.5,.5) circle(.8pt);
+\node[below=3pt] at (.5,0) {\txt\ ($\ang^\circ$ each)};
+\end{scope}}
+\end{tikzpicture}
+\figtext{cover-model}{Two beams share $V_0$. On the left the centre belongs to both.
+On the right its direction is $45^\circ$, strictly between $38^\circ$ and
+$52^\circ$, so even this single point disproves coverage.}
+\end{center}
 
+\clearpage
+\begingroup\renewcommand{\thetheorem}{\thesection.\arabic{theorem}a}\begin{definition}[Common aperture]\label{def:common}
+Fix $n\ge1$. Write $\mathcal C_n$ for the admissible covers with $n$ lights. Put
+\[
+ \alpha_n(Q)=\inf\{a\in[0,2\pi]:\exists\,\mathcal S\in\mathcal C_n,\
+                         a_i=a\ \text{for all }i\}.
+\]
+The quantity being minimized is the width of one beam when all widths agree.
+\end{definition}\endgroup
+
+\noindent\textbf{Definition 2.2b (Total angular cost).}
+Allow both the number of lights and their individual apertures to vary. Put
+\[
+ \angcost(Q)=\inf\left\{\sum_{i=1}^n a_i:n\ge1,\ \mathcal S\in\mathcal C_n\right\}.
+\]
+A cover attaining this value is optimal for total cost.
+\begin{center}
+\begin{tikzpicture}[scale=2.6,font=\small]
+\foreach \d/\lo/\hi/\txt in {0/30/60/{$30^\circ+30^\circ+30^\circ$},2.4/15/45/{$15^\circ+30^\circ+45^\circ$}}{
+\begin{scope}[shift={(\d,0)}]
+\fill[sea] (0,0) rectangle (1,1);
+\fill[peach] (0,0)--(1,0)--(1,{tan(\lo)})--cycle;
+\fill[mist] (0,0)--(0,1)--({1/tan(\hi)},1)--cycle;
+\draw[beam] (1,{tan(\lo)})--(0,0)--({1/tan(\hi)},1);
+\draw[edge] (0,0) rectangle (1,1);
+\node[below=2pt] at (.5,0) {\txt};
+\end{scope}}
+\end{tikzpicture}
+\figtext{cost-model}{Both fans cost $90^\circ$. Only the left fan is a candidate
+for the common-aperture problem with three lamps.}
+\end{center}
+
+\noindent\textbf{Definition 2.2c (Multiplicity type).}
+Group the lamps by their actual origins. Sort the group sizes to obtain
+$\lambda=(m_1,\ldots,m_r)$ with $m_1\ge\cdots\ge m_r\ge1$ and
+$\sum_j m_j=n$. We write $\lambda\vdash n$. There must be exactly $r$
+distinct origins. Define
+\[
+ E_\lambda=\{a\in[0,2\pi]:\text{a cover of type }\lambda
+                    \text{ exists with every }a_i=a\},\qquad
+ \alpha_\lambda(Q)=\inf E_\lambda .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.73,font=\small]
+\foreach \d/\a/\b/\c/\lab in {0/4/0/0/{(4)},2/3/1/0/{(3,1)},4/2/2/0/{(2,2)},6/2/1/1/{(2,1,1)}}{
+\begin{scope}[shift={(\d,0)}]
+\draw[edge] (0,0) rectangle (1,1);
+\foreach \x/\y/\m in {0/0/\a,1/1/\b,0/1/\c}{
+\ifnum\m>0 \node[circle,fill=teal,text=white,minimum size=5mm,inner sep=1pt] at (\x,\y) {\m};\fi}
+\node at (.5,-.43) {$\lab$};
+\end{scope}}
+\end{tikzpicture}
+\figtext{types-model}{Four examples with four lamps. A number counts lamps at that point.
+These drawings specify only the origins. A fifth type puts one lamp at each vertex.}
+\end{center}
+
+For example, a pair of distinct origins may approach one another. When they
+coincide the type changes. Thus an infimum can be approached arbitrarily closely
+without being attained in its own family. Since there are finitely many types,
+\[
+ \alpha_n(Q)=\min_{\lambda\vdash n}\alpha_\lambda(Q).
+\]
+Indeed each admissible equal-width cover belongs to exactly one type, so its
+width lies in the union of the sets $E_\lambda$.
+
+\clearpage
 \begin{proposition}[Single-vertex fan upper bound]\label{prop:upper}
-For every integer $n\ge 1$, $\angcost(Q)\le n\alpha_n(Q)\le \pi/2$, and in particular $\alpha_n(Q)\le \pi/(2n)$.
+For every integer $n\ge1$,
+$\angcost(Q)\le n\alpha_n(Q)\le\pi/2$. In particular $\alpha_n(Q)\le\pi/(2n)$.
 \end{proposition}
 \begin{proof}
-Place all $n$ sources at $V_0=(0,0)$ and set $S_k := S\bigl(V_0,(k-1)\frac{\pi}{2n},\frac{\pi}{2n}\bigr)$ for $k=1,\dots,n$. Every point $(x,y)\in Q\setminus\{V_0\}$ has polar angle $\operatorname{atan2}(y,x)\in[0,\pi/2]$, which lies in at least one interval $[(k-1)\frac{\pi}{2n},k\frac{\pi}{2n}]$, while $V_0$ belongs to every $S_k$. Hence $Q\subseteq\bigcup_{k=1}^n S_k$.
+\textit{Step 1. Find the direction of a point.}
+Place the source at $V_0$. For $X=(x,y)\in Q\setminus\{V_0\}$ let
+$\rho=\sqrt{x^2+y^2}>0$. Dividing by $\rho$ gives a point on the unit circle,
+since $(x/\rho)^2+(y/\rho)^2=1$. Both coordinates are nonnegative. Hence there
+is a unique angle $\theta\in[0,\pi/2]$ with
+\[
+ \cos\theta=x/\rho,\qquad \sin\theta=y/\rho,\qquad X=V_0+\rho\,e(\theta).
+\]
+Equivalently $\theta=\arccos(x/\rho)$. This also handles $x=0$ and $y=0$,
+which give $\pi/2$ and $0$ respectively.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.2,font=\small]
+\draw[edge] (0,0) rectangle (1,1);
+\draw[slate,dashed] (0,.6)--(.8,.6)--(.8,0);
+\draw[beam] (0,0)--(.8,.6) node[midway,above] {$\rho$};
+\draw[arcmark] (.23,0) arc(0:36.87:.23);
+\node at (18:.32) {$\theta$};
+\fill[rust] (.8,.6) circle(.7pt) node[above] {$X$};
+\node[below] at (.8,0) {$x$};\node[left] at (0,.6) {$y$};
+\node[below left] at (0,0) {$V_0$};
+\begin{scope}[shift={(2.15,0)}]
+\fill[mist] (0,0)--(1,{tan(30)})--(1,1)--({tan(30)},1)--cycle;
+\draw[edge] (0,0) rectangle (1,1);
+\draw[beam] (1,{tan(30)})--(0,0)--({tan(30)},1);
+\draw[rbeam,dashed] (0,0)--(.8,.6);
+\fill[rust] (.8,.6) circle(.7pt);
+\node at (.8,.22) {$S_1$};\node at (.79,.87) {$S_2$};\node at (.22,.8) {$S_3$};
+\end{scope}
+\end{tikzpicture}
+\figtext{direction-model}{With $X=(4/5,3/5)$ we have $\rho=1$. Since
+$1/2<3/5<\sqrt3/2$, the direction lies strictly between $30^\circ$ and
+$60^\circ$. The middle lamp covers $X$ when $n=3$.}
+\end{center}
+
+\textit{Step 2. Locate the lamp.}
+Set $h=\pi/(2n)$ and $S_k=S(V_0,(k-1)h,h)$ for $1\le k\le n$.
+Choose the smallest $k\ge1$ for which $\theta\le kh$. Such a $k$ exists
+because $nh=\pi/2$. For $k>1$ minimality gives $(k-1)h<\theta$.
+For $k=1$ use $0\le\theta$. Thus $(k-1)h\le\theta\le kh$ in both cases,
+so $X\in S_k$. At a dividing ray either adjacent lamp suffices.
+The excluded point $V_0$ belongs to every lamp by definition.
+
+\textit{Step 3. Compare the costs.}
+The fan makes $h$ feasible, hence $n\alpha_n(Q)\le nh=\pi/2$.
+Conversely, every feasible common width $a$ gives a cover of cost $na$,
+so $\angcost(Q)\le na$. Taking the infimum over $a$ gives
+$\angcost(Q)\le n\alpha_n(Q)$, even before we know whether the infimum is attained.
 \end{proof}
+
+Every similarity $T(z)=\kappa Uz+w$ with $\kappa>0$ and $U\in O(2)$ transports
+covers bijectively, preserving apertures and coincidences of origins. A reflection
+exchanges the roles of the two bounding rays. Thus all three quantities are
+similarity-invariant, and in particular invariant under the symmetries $D_4$ of $Q$.
 
 In the single-vertex fan at $V_0$, the $n-1$ interior dividing rays at angles $\theta_k=k\pi/(2n)$ ($k=1,\dots,n-1$) meet the far boundary at $(1,\tan\theta_k)$ for $\theta_k\le\pi/4$ and at $(\cot\theta_k,1)$ for $\theta_k\ge\pi/4$. For $n=1,2,3,4,5,6,8,10$, this produces covers of common apertures $\frac{\pi}{2}, \frac{\pi}{4}, \frac{\pi}{6}, \frac{\pi}{8}, \frac{\pi}{10}, \frac{\pi}{12}, \frac{\pi}{16}, \frac{\pi}{20}$ (\fig{small-n}). For even $n=2k$, an equally efficient cover splits $Q$ along a diagonal and divides each $\pi/4$ half-square into $k$ equal sectors from its opposite vertex (\fig{four-and-bad}(b)). By contrast, shrinking opposite sectors below $\pi/4$ leaves an unilluminated diagonal strip (\fig{four-and-bad}(c)), and placing sectors at adjacent vertices forces redundant overlap (\fig{four-and-bad}(d)).
 
@@ -818,7 +984,136 @@ For example $(3,2,1)$ admits the split $3=2+1$, while $(4,1,1)$ admits none.
 The first has infimum $\pi/12$ without attainment. The second has a strictly larger infimum.
 The argument is qualitative and gives no numerical size for a strict gap.
 
-For general partitions $\lambda=(m_1,\dots,m_r)\vdash n$ ($m_1\ge\dots\ge m_r$), a single-vertex fan using $m_1$ lights gives $\alpha_\lambda(Q)\le\pi/(2m_1)$, an opposite-vertex diagonal split using $m_1$ and $m_2$ lights ($r\ge 2$) gives $\alpha_\lambda(Q)\le\pi/(4m_2)$, and clustering all but one group near $V_0$ while placing a single shielding light at $V_2$ yields $\alpha_\lambda(Q)\le\pi/(2(n-m_r))$ whenever $m_r=1$. Table~\ref{tab:partitions} summarizes the resulting bounds across representative partition families for $n=1,\dots,10$.
+\subheading{A shorter route to the multiplicity obstruction}
+The formal proof of \thm{balance} uses only the following consequence of
+equality. Every occupied vertex in an optimal equal-width cover carries at
+least half the lamps. Here is a direct argument, independent of the full
+geometric classification.
+
+Let $D$ be the open inscribed disk. Each lamp has a private point in $D$,
+a point reached by no other lamp. Otherwise the remaining lamps would cover
+$D$ with cost strictly below its calibrated mass $\pi/2$. Likewise, two
+lamps cannot share an open subset of $D$, since any such set has positive
+mass. Fix an occupied vertex $P$. By symmetry take $P=V_0$ and parametrize
+the segment between the adjacent side midpoints by
+\[
+ X(t)=\bigl((1-t)/2,t/2\bigr),\qquad 0\le t\le1.
+\]
+Each inward direction meets this segment exactly once. For $0<t<1$ the point
+$X(t)$ lies in $D$. The diagonal corresponds to $t=1/2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.65,font=\small]
+\draw[edge] (0,0) rectangle (1,1);
+\fill[mist] (.5,.5) circle (.5);
+\draw[teal] (.5,.5) circle (.5);
+\draw[slate,dashed] (0,0)--(1,1);
+\draw[rbeam] (0,0)--(1,.32);
+\draw[teal,line width=1.6pt] (0,.5)--(.25,.25);
+\draw[rust,line width=1.6pt] (.25,.25)--(.5,0);
+\fill[ink] (.25,.25) circle (.6pt);
+\fill[ink] (.37879,.12121) circle (.6pt);
+\node[left] at (0,.5) {$X(1)$};
+\node[below] at (.5,0) {$X(0)$};
+\node[below left] at (0,0) {$P$};
+\draw[slate,<-] (.26,.26)--(.37,.57) node[above] {$X(1/2)$};
+\draw[slate,<-] (.395,.12)--(.81,.10) node[right] {$X(t)$};
+\end{tikzpicture}
+\figtext{half-cut}{The two open halves of the segment represent two angular
+intervals of $45^\circ$ each. The red ray meets the segment at $t=8/33$.
+Only the diagonal can pass through another vertex while crossing $D$.}
+\end{center}
+
+On each open half of the parameter interval consider two properties of a ray.
+First, some point in $D$ on it escapes all lamps based away from $P$.
+Second, some point in $D$ on it lies strictly inside a lamp based away from
+$P$. Each property is open in $t$, by continuity at its witness. They cannot
+hold together. A small open patch around the first witness must be supplied
+by lamps at $P$. Dilate this patch about $P$ to the second witness and shrink
+the original patch if needed. The resulting open patch would be covered twice.
+The properties exhaust each half. Indeed, if all points of the chord are
+covered from elsewhere, discard the finitely many intersections with boundary
+rays from other vertices. No such ray is collinear with this chord.
+
+A private point supplies the first property on at least one open half, since
+a small perturbation avoids the diagonal. Connectedness gives that property
+on the entire half. The lamps at $P$ therefore cover its full range of
+directions, including the endpoints by closedness. This costs at least
+$\pi/4$, proving the assertion. Thus there are at most two occupied vertices,
+and if there are two their lamp counts are equal. This also proves
+nonattainment of the global value with three or more distinct origins.
+
+\subheading{How to bound an arbitrary multiplicity type}
+Choose any division of the blocks into two nonempty groups. Let their lamp
+counts be $s$ and $n-s$, and put $k=\min(s,n-s)$. At opposite vertices use
+$k$ lamps on each half of the diagonal split. A surplus lamp repeats a beam
+at its assigned vertex. Each point, including each apex, is reached by a lamp
+based elsewhere. After widening the beams by any sufficiently small positive
+amount, compactness permits the blocks to separate along the two horizontal
+edges while preserving coverage. To see the uniformity, for each point choose
+one such lamp. The strict angular inequality persists on a neighbourhood of
+that point for all sufficiently small displacements. A finite subcover gives
+a common displacement tolerance. Consequently
+\[
+ K_\lambda=\max_{I\subseteq\{1,\ldots,r\}}
+    \min\left(\sum_{j\in I}m_j,\ n-\sum_{j\in I}m_j\right),
+ \qquad
+ \frac{\pi}{2n}\le\alpha_\lambda(Q)\le\frac{\pi}{4K_\lambda}
+ \quad(r>1).
+\]
+For $(3,2,1)$ the choice $3=2+1$ gives $K_\lambda=3$, hence $\pi/12$.
+For $(4,1,1)$ one has $K_\lambda=2$. The strict gap and the shielded fan
+together give $\pi/12<\alpha_{(4,1,1)}(Q)\le\pi/10$. This example explains
+why a good split bound need not be the best available bound.
+
+\subheading{An exact algebraic formulation for all partitions}
+One can also describe the value for each fixed $\lambda$ by a single real
+optimization problem with polynomial constraints. This formulation separates
+the issue of computing a value from the issue of attaining it.
+Assign one point $P_j$ to each block and one unit vector $u_{ji}$ to each
+lamp $1\le i\le m_j$. For a candidate $0\le c\le1$, require
+\[
+ \begin{aligned}
+ &P_j\in\partial Q,\qquad \|P_j-P_k\|^2>0\quad(j\ne k),
+    \qquad u_{ji}\cdot u_{ji}=1,\\
+ &\forall X\in Q\quad\bigvee_{j,i}
+ \left[D_{ji}(X)\ge0\ \land\
+  D_{ji}(X)^2\ge c^2\|X-P_j\|^2\right],
+ \qquad D_{ji}(X)=u_{ji}\cdot(X-P_j).
+ \end{aligned}
+\]
+Let $C_\lambda$ be the set of $c$ for which these choices exist. Then
+\[
+ \boxed{\displaystyle\alpha_\lambda(Q)=2\arccos\bigl(\sup C_\lambda\bigr).}
+\]
+Indeed, at the apex both inequalities hold. Elsewhere division by the
+positive distance gives $\cos\theta\ge c$, where $\theta\in[0,\pi]$ is the
+angle to the beam axis. The sign test removes the backwards cone introduced
+by squaring. Thus the feasible common width is $2\arccos c$. Widths above
+$\pi$ can be discarded since a corner lamp of width $\pi/2$ suffices and all
+other prescribed origins can be placed at distinct boundary points. Cosine
+decreases continuously on $[0,\pi/2]$, so widths approaching the infimum give
+scores approaching the supremum, even when two blocks collide in the limit.
+
+For $(3,1,1)$ a width strictly below $\pi/8$ is therefore possible precisely
+when the displayed constraints admit $c>\cos(\pi/16)$. This is a finite
+formula over the reals for each fixed partition. The universal quantifier
+over $X$ is essential. Checking a grid alone cannot certify the formula.
+
+There is a second bound for every $r>1$. Reserve a smallest block at
+$V_2$ and aim all its lamps at $V_0$. Use the other $n-m_r$ lamps in a
+full fan at $V_0$. The same neighbourhood argument applies because the
+reserved block covers the apex and the fan covers every other point.
+The reserved block may have any positive size. Combining both constructions,
+\[
+ \alpha_\lambda(Q)\le
+ \min\left\{\frac{\pi}{4K_\lambda},\frac{\pi}{2(n-m_r)}\right\}.
+\]
+For example $(5,2,2)$ gives $K_\lambda=4$ and $n-m_r=7$, so the split gives
+$\pi/16$ while the shield gives $\pi/14$. In contrast, for $(6,2,2)$ the
+two bounds agree at $\pi/16$. Table~\ref{tab:partitions} gives representative
+families. The accompanying enumeration through $n=10$ records 80 exact
+values and 58 intervals among 138 partitions.
 
 \begin{table}[!htbp]
 \centering
@@ -836,7 +1131,7 @@ $(1,\dots,1)$ ($n=2k\ge 4$) & No & $\alpha_{(1,\dots,1)}=\frac{\pi}{2n}$ (not at
 $(1,\dots,1)$ ($n\ge 3$ odd) & No & $\frac{\pi}{2n}< \alpha_{(1,\dots,1)}\le \frac{\pi}{2(n-1)}$ & Shielded clustering (\prop{collapse}(1)); $n=3$ is \thm{111}. \\
 $(n-2,2)$ ($n\ge 5$) & No & $\alpha_{(n-2,2)}=\min\!\bigl(\frac{\pi}{2(n-2)},\frac{\pi}{8}\bigr)$ & Two-origin formula (\thm{m1-gap}). \\
 $(n-2,1,1)$ ($n\ge 4$) & No & $\frac{\pi}{2n}\le \alpha_{(n-2,1,1)}\le \frac{\pi}{2(n-1)}$ & Cluster $n-1$ lights in two blocks as in \prop{collapse}(1). Equality on the left only for $n=4$. \\
-Balanced $(k,\dots,k)$ ($r\ge 3$) & No & $\frac{\pi}{2rk}\le \alpha_\lambda\le \frac{\pi}{4k}$ & Equality $\frac{\pi}{2rk}$ (not attained) for even $r$ (\prop{collapse}(2)). \\
+Equal parts $(k,\dots,k)$ ($r\ge 3$) & No & $\frac{\pi}{2rk}\le \alpha_\lambda\le \frac{\pi}{4k}$ & Equality $\frac{\pi}{2rk}$ (not attained) for even $r$ (\prop{collapse}(2)). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1133,7 +1428,7 @@ A corner count settles the three-distinct-source case. Connectedness of projecte
 \subheading{Declaration on the use of artificial intelligence}
 This article was developed with substantial assistance from artificial intelligence systems, documented transparently as follows. The original problem formulation, the conjecture $\alpha_n(Q)=\pi/(2n)$, the radial density \eqref{eq:density}, the weighted angular inequality \eqref{eq:weighted}, and the initial multiplicity framework originate from the author's earlier manuscript \emph{Angular Illumination of the Square, Convex Polygons, and Polyhedra} (M.H.\ Alberto). Artificial intelligence models were used extensively during the reconstruction, extension, and critical revision of this work: \emph{Astra~6.3} (in its High and Medium modalities) assisted with mathematical exploration, proof strategies, analytical calculations (including Abel inversion, optimal-cover classification, multiplicity gap proofs, and non-radial perturbation constructions), and referee-level auditing, while \emph{Sol~6.2 Instant} assisted with rapid technical queries and structural organization. Symbolic and numerical scripts in Python (SymPy, NumPy, SciPy) were used to audit the $\mathbb{F}_2$ incidence matrices and verify integrals and perturbation bounds; every theorem, proposition, lemma, and corollary in the text is proved analytically.
 
-The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted bound, vertex localization, the common optimum, the two-origin formula and the three-distinct-origin minimum. It also establishes sufficiency for balanced partitions, the distinct-source asymptotic, both stability estimates and equality of the primal and dual values. The disk density in the intermediate calculations is scaled by $\pi$ and is rescaled for duality. The full classification, necessity of balance, general nonattainment, Abel uniqueness and the full structure of the maximizing measures remain outside this formal verification. The author assumes responsibility for the mathematical content.
+The accompanying Lean~4.28.0 project with Mathlib~v4.28.0 verifies the weighted bound, vertex localization, the common optimum, the two-origin formula and the three-distinct-origin minimum. It also establishes both directions of \thm{balance}, nonattainment of the global aperture with three or more origins, the algebraic formula for every partition, the distinct-source asymptotic, both stability estimates and equality of the primal and dual values. Both the split and the reserved-block bounds are verified. The disk density in the intermediate calculations is scaled by $\pi$ and is rescaled for duality. The full geometric classification, Abel uniqueness and the full structure of the maximizing measures remain outside this formal verification. The author assumes responsibility for the mathematical content.
 
 \begingroup
 \small

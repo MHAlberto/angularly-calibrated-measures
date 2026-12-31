@@ -9,7 +9,7 @@ This introduction uses the model of [ACMGI-001](../01-square-illumination/). The
 | Two ten-degree beams | Areas are $\tan(10^\circ)/2$ and $1-\tan(40^\circ)$ | The first is about 0.0882, the second about 0.1609. |
 | A uniform disk of mass $\pi/2$ | Along a diameter from a vertex the distances are $\sqrt2-1$ and $\sqrt2+1$ | The moment is $\sqrt2$, too large for calibration. |
 | A midpoint source | $90^\circ-30^\circ/\sqrt2=68.7868\ldots^\circ$ | This is a necessary bound for the other lights. It does not guarantee coverage. |
-| Six lights in three blocks | $3=2+1$ but no subset of $(4,1,1)$ sums to three | Theorem 5.8 of ACMGI-001, analytical proof. |
+| Six lights in three blocks | $3=2+1$ but no subset of $(4,1,1)$ sums to three | [Theorem 5.8](../01-square-illumination/lean/ACMGI/Criterion.lean) of ACMGI-001, verified in Lean. |
 
 ## Reading Figure 13
 

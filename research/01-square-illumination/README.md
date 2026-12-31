@@ -16,6 +16,8 @@ For $n$ lights at boundary points of a square, the minimum common aperture is $\
 | What does the binary incidence matrix count? | Cell clipping and elimination | [Python](experiments/incidence.py) |
 | Can calibration survive a non-radial perturbation? | Polynomial moments | [Exact rational check](experiments/kernel.py) |
 
+[Partition table through n = 10](notes/partitions.csv) · [Complete proof of Theorem 5.8](lean/ACMGI/Criterion.lean) · [General formula](lean/ACMGI/Algebraic.lean)
+
 ## Reproduction
 
 Run these commands from this directory with pdfLaTeX, elan and Python 3.10 or newer.
@@ -25,6 +27,8 @@ Run these commands from this directory with pdfLaTeX, elan and Python 3.10 or ne
 (cd lean && lake exe cache get && lake build)
 python experiments/incidence.py
 python experiments/kernel.py
+python experiments/partitions.py --through 10
+python experiments/test_partitions.py
 ```
 
-Lean and Mathlib are pinned to 4.28.0. The [verification guide](notes/review.md#checked-by-lean) maps English declarations to the manuscript and records outstanding claims. The two Python scripts depend only on the standard library.
+Lean and Mathlib are pinned to 4.28.0. The [verification guide](notes/review.md#checked-by-lean) maps English declarations to the manuscript and records outstanding claims. The Python scripts depend only on the standard library.

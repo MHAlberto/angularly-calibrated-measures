@@ -16,7 +16,9 @@ All names below belong to the namespace `ACMGI`. Points are complex numbers and 
 | Common optimum and small cases | `square_optimum`, `one_light` through `four_lights` | [Optimum](../lean/ACMGI/Optimum.lean) |
 | Equal groups at opposite vertices | `balanced_optimum` | [Opposite](../lean/ACMGI/Opposite.lean) |
 | 5.5, including attainment | `two_origin_bound`, `two_origin_minimum`, `two_origin_optimum` | [TwoOrigins](../lean/ACMGI/TwoOrigins.lean) |
-| 5.8, sufficient direction | `balanced_infimum` | [Balanced](../lean/ACMGI/Balanced.lean) |
+| 5.8, both directions, strict gap and nonattainment | `balanced_criterion`, `all_partitions`, `strict_gap`, `odd_gap`, `no_attainment` | [Criterion](../lean/ACMGI/Criterion.lean) |
+| Arbitrary splits and reserved blocks | `split_upper`, `reserve_block` | [Loads](../lean/ACMGI/Loads.lean), [Shield](../lean/ACMGI/Shield.lean) |
+| Polynomial characterization for every partition | `score_iff`, `alphaFor_formula` | [Algebraic](../lean/ACMGI/Algebraic.lean) |
 | 5.9, including attainment | `four_visits`, `three_distinct_minimum`, `three_distinct_optimum` | [Visits](../lean/ACMGI/Visits.lean) |
 | Distinct sources, upper bound and limit | `distinct_upper`, `distinct_asymptotic` | [Distinct](../lean/ACMGI/Distinct.lean) |
 | 6.1, both estimates | `radial_stability`, `euclidean_stability` | [Stability](../lean/ACMGI/Stability.lean) |
@@ -28,7 +30,7 @@ The chord and ray integrals bound the mass of a sector by its aperture times the
 
 For a balanced partition, assign whole blocks to the two ends of a diagonal. Each point has a supplying lamp whose apex differs from that point. Widening the beams gives an open neighborhood of valid perturbations at each point. Compactness of the square gives one tolerance for all points. Separate the blocks along horizontal edges within this tolerance and let the widening tend to zero. For distinct sources use a fan of n lamps and one extra lamp aimed back at its apex. Multiplying the resulting upper bound by n+1 gives (π/2)(1+1/n), which tends to the universal lower bound.
 
-**Remaining work.** The chord calculation does not establish signed Abel uniqueness. Vertex localization does not classify transitions or count all equality cases. The alternative proof of 5.5 bypasses the standalone angular lemma 5.4. General nonattainment and the necessity direction of 5.8 still require proofs. Dual attainment leaves the structural properties of maximizers and the infinite-dimensional perturbation argument open in Lean. The incidence experiments remain separate.
+**Remaining work.** The chord calculation does not establish signed Abel uniqueness. Vertex localization does not classify transitions or count all equality cases. The alternative proof of 5.5 bypasses the standalone angular lemma 5.4. Dual attainment leaves the structural properties of maximizers and the infinite-dimensional perturbation argument open in Lean. The incidence experiments remain separate.
 
 ## Analytical checks and revisions
 
@@ -87,6 +89,22 @@ If the limit is a diagonal split, each half takes exactly $n/2$ lights. A labell
 | $(4,1,1)$ | Neither 4 nor any subset of the ones can give 3 | Strict gap |
 | $(1,1,1)$ | Odd total | Minimum $45^\circ$ by Theorem 5.9 |
 
+### Lean proof of necessity
+
+1. [Loads](../lean/ACMGI/Loads.lean) represents whole-block assignments by a function to a two-element set. Summing the sizes assigned to a pole gives the number of lamp indices in its fibre. A balanced assignment is equivalent to a subset with twice its weight equal to the total. The doubled identity avoids integer division for odd totals.
+2. [Private](../lean/ACMGI/Private.lean) uses the open inscribed disk, which carries the full calibrated mass. Removing any lamp reduces the budget, so that lamp has a private point. A nonempty open overlap in the disk would have positive mass, contradicting equality.
+3. [Crossing](../lean/ACMGI/Crossing.lean) fixes a vertex and considers rays through the disk. Away from the diagonal there are two open alternatives. Either some point on the ray escapes every other vertex or some point is interior to a beam based elsewhere. The alternatives exhaust the chord because only finitely many points lie on those other boundary rays. They are disjoint because dilation about the fixed vertex would carry an open patch supplied by that vertex into an open overlap.
+4. [Diamond](../lean/ACMGI/Diamond.lean) parametrizes directions by the segment joining adjacent side midpoints. A private point and openness give a private direction off the diagonal. Connectedness propagates that alternative to a whole half of the segment. Closedness adds its endpoints, which subtend a quarter of a straight angle. Thus each occupied vertex in an optimal cover carries at least half the lamps.
+5. [Limits](../lean/ACMGI/Limits.lean) extracts a single convergent subsequence of all labelled positions and axes. A missed point in the limit would eventually be missed by every lamp, contradicting coverage. Blocks persist even if different blocks merge.
+6. [NoFan](../lean/ACMGI/NoFan.lean) rules out collapse to a single vertex. Each lamp must eventually cover its own fixed private point from the limiting cover. From any sufficiently close off-vertex origin the displacement to that point has nonpositive dot product with the displacement back to the vertex. A beam narrower than a right angle cannot reach both. The lamps exactly at the vertex must then cover a neighbourhood there and spend at least a right angle. At most $n-1$ lamps are available, a contradiction.
+7. [Criterion](../lean/ACMGI/Criterion.lean) collects the blocks landing at one limiting vertex. Their total and its complement must each be at least half the lamps. This proves necessity. With three distinct occupied vertices the same count is impossible, proving nonattainment of the global value. The one-block case is included separately in `all_partitions`.
+
+### All partitions
+
+The [polynomial test](../lean/ACMGI/Algebraic.lean) uses a distinct boundary point per block and one unit axis per lamp. For displacement $v$ and axis $u$, require $v\cdot u\ge 0$ and $(v\cdot u)^2\ge c^2\|v\|^2$. At zero displacement the test is automatic. Otherwise it is equivalent to angular distance at most $\arccos c$ for $0\le c\le1$. A right angle is feasible in every family. Continuity along widths decreasing to the infimum now gives $\alpha_\lambda=2\arccos(\sup C_\lambda)$ for the set of feasible scores. This is an exact reformulation with real quantifiers. No quantifier elimination or numerical optimizer is assumed.
+
+The [CSV](partitions.csv) lists all partitions through ten. Both endpoint columns are multiples of $\pi$. An equality sign gives the exact infimum. A less-than sign gives a strict lower bound and an inclusive upper bound. The subset column lists the smaller side of a best split. Its weight $K$ maximizes the smaller load. For a nontrivial partition the two bounds are $\pi/(4K)$ and $\pi/[2(n-m_r)]$, where $m_r$ is the smallest part. In the [split](../lean/ACMGI/Loads.lean) the surplus lamps repeat directions. In the [shielded fan](../lean/ACMGI/Shield.lean) all lamps in the smallest block aim back at the fan apex. In both cases widening permits the blocks to separate. The enumeration is a Python calculation using the proved formulas. Individual CSV rows have no separate Lean certificates.
+
 ## Independent check of the non-radial example
 
 The [exact script](../experiments/kernel.py) uses the nine monomials $U^i W^j$ with $i+2j\le4$, where $U=x^2+y^2$ and $W=x^2y^2$. After the common factor $B^{5/2}$ is removed, each even chord monomial contributes
@@ -113,6 +131,7 @@ From the article directory, run the following commands.
 ~~~sh
 python experiments/incidence.py
 python experiments/kernel.py
+python experiments/partitions.py --through 10 > notes/partitions.csv
 (cd lean && lake build)
 ~~~
 
